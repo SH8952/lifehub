@@ -334,6 +334,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-03 (2) — hreflang x-default 정리 (응답 헤더 Link 제거, 사용자 승인 후 진행)
+
+- 원인: 페이지 `<head>`의 hreflang은 이미 정확(x-default → `/ko/…`, `src/lib/seo.ts`)했으나, next-intl 미들웨어가 응답 헤더(`Link`)에 자동으로 붙이는 hreflang의 x-default만 접두사 없는 `/tool/<id>`(→ 307로 `/ko/…` 이동)를 가리킴. 헤더와 본문 신호가 어긋나 `/tool/…` 주소가 발견·색인되던 것으로 판단(가설).
+- 변경: `src/i18n/routing.ts`에 `alternateLinks: false` 1줄(+주석). 백업 `_backups/xdefault-header_122406`.
+- 위험 점검: 본문 hreflang 부재 페이지가 없는지 확인 — 도구 231개 중 226개는 `pageAlternates`, 미니게임 5개(cannon-hill, open-run, poop-dodge, tile-connect, water-balloon-battle)는 공용 `miniGameMetadata`로 라이브 HTML에 자기 canonical·x-default 확인. 사이트맵·canonical·리디렉션 동작은 변경 없음.
+- 로컬 검증(라이브 미접촉): 9개 페이지 유형(홈·도구 3종·카테고리·소개·문의·개인정보·이용약관) × 4개 언어 = 36개 모두 본문 hreflang 5종(en/es/ja/ko/x-default) 완비, x-default = `/ko/…`, 응답 헤더 Link 없음. `/`→`/ko`, `/tool/bmi`→`/ko/tool/bmi` 307 유지. 오류 0.
+- 기대 효과: 푸시 후 구글이 재크롤링하면서 `/tool/…`(접두사 없음) 발견·리디렉션 항목이 점차 정리됨(재크롤링 속도에 의존).
+
 ## 2026-12-03 — 서치 콘솔 업데이트 분석 (보고서 11/30 기준, 조사만·코드 변경 없음)
 
 - 입력: Coverage·Drilldown·Valid 내보내기(12/03) + 화면 캡처. 비교 기준 11/23 보고서.
