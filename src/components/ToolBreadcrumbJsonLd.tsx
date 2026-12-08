@@ -1,5 +1,5 @@
 import { SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
-import { allTools } from "@/lib/tools-data";
+import { allTools, koOnlyFlatTools } from "@/lib/tools-data";
 import { categories } from "@/app/[locale]/page";
 import { BackLink } from "@/components/back-link";
 
@@ -23,7 +23,7 @@ export default function ToolBreadcrumbJsonLd({
   toolId: string;
 }) {
   const key = NAME_KEY[locale as keyof typeof NAME_KEY] ?? "name";
-  const tool = allTools.find((t) => t.id === toolId);
+  const tool = allTools.find((t) => t.id === toolId) ?? koOnlyFlatTools.find((t) => t.id === toolId);
   if (!tool) return null;
 
   const items: { name: string; url: string }[] = [

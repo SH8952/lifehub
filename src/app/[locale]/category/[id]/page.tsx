@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { categories } from "../../page";
 import { SITE_URL, pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 import { Card, CardContent } from "@/components/ui/card";
-import { categoryToolsMap } from "@/lib/tools-data";
+import { categoryToolsMap, toolsForLocale } from "@/lib/tools-data";
 import { BackLink } from "@/components/back-link";
 
 // 날짜별 도구 순서 순환(홈페이지 "오늘의 도구"와 같은 방식, UTC 기준 하루 단위).
@@ -79,7 +79,7 @@ export default async function CategoryPage({
     es: "descriptionEs",
   } as const)[locale as "en" | "ko" | "ja" | "es"] ?? "description";
 
-  const baseTools = categoryToolsMap[id] || [];
+  const baseTools = toolsForLocale(id, locale);
   // 하루가 바뀔 때마다 시작 위치가 이동하는 순환(회전) 정렬 — 원래 순서·구성은 그대로 유지.
   // 한 번에 6칸 이상 이동해 화면 첫 부분에 보이는 도구가 매일 눈에 띄게 달라지도록 하되,
   // 이동 칸 수는 도구 개수와 서로소가 되도록 골라 모든 시작 위치가 순서대로 한 바퀴 돕니다.

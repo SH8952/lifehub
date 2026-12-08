@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
-import { categoryToolsMap } from "@/lib/tools-data";
+import { categoryToolsMap, koOnlyMiniGames, KO_ONLY_TOOL_IDS } from "@/lib/tools-data";
 import { toolLastmod } from "@/lib/tool-lastmod";
 
 const CATEGORY_IDS = ["life-health", "finance", "fun-entertainment", "mini-games", "image-media", "document-pdf", "dev-it", "utility"];
@@ -265,7 +265,9 @@ function latest(dates: (string | undefined)[]): string | undefined {
 }
 const HOME_LASTMOD = latest(Object.values(toolLastmod));
 const categoryLastmod = (categoryId: string) =>
-  latest((categoryToolsMap[categoryId] ?? []).map((t) => toolLastmod[t.id]));
+  latest(
+    [...(categoryToolsMap[categoryId] ?? []), ...(categoryId === "mini-games" ? koOnlyMiniGames : [])].map((t) => toolLastmod[t.id])
+  );
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -302,7 +304,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
 
-    for (const toolId of TOOL_IDS) {
+    // 한국어로만 공개한 게임은 한국어 주소만 사이트맵에 넣는다.
+    const toolIds = locale === "ko" ? [...TOOL_IDS, ...KO_ONLY_TOOL_IDS] : TOOL_IDS;
+    for (const toolId of toolIds) {
       entries.push({
         url: `${SITE_URL}/${locale}/tool/${toolId}`,
         ...(toolLastmod[toolId] ? { lastModified: toolLastmod[toolId] } : {}),

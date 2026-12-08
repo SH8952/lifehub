@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import GameFrame from "@/components/mini-game/GameFrame";
-import { categoryToolsMap, nameKeyMap } from "@/lib/tools-data";
+import { isKoOnlyTool, nameKeyMap, toolsForLocale } from "@/lib/tools-data";
 import {
   MINI_GAME_COMMON,
   MINI_GAME_TEXT,
@@ -22,10 +23,16 @@ export async function miniGameMetadata(
 ): Promise<Metadata> {
   const { locale } = await params;
   const d = MINI_GAME_TEXT[slug][toMiniGameLocale(locale)];
+  // 한국어로만 공개한 게임: 다른 언어 주소는 열리지 않으므로(404) 메타데이터를 만들지 않고,
+  // 한국어 페이지의 hreflang 에는 한국어와 x-default 만 둔다.
+  if (isKoOnlyTool(slug) && locale !== "ko") return {};
+  const koUrl = `${SITE_URL}/ko/tool/${slug}`;
   return {
     title: d.title,
     description: d.subtitle,
-    alternates: pageAlternates(locale, `/tool/${slug}`),
+    alternates: isKoOnlyTool(slug)
+      ? { canonical: koUrl, languages: { ko: koUrl, "x-default": koUrl } }
+      : pageAlternates(locale, `/tool/${slug}`),
     openGraph: {
       title: d.title,
       description: d.subtitle,
@@ -42,12 +49,13 @@ export default async function MiniGamePage({
   slug: MiniGameSlug;
 }) {
   const { locale } = await params;
+  if (isKoOnlyTool(slug) && locale !== "ko") notFound();
   setRequestLocale(locale);
   const lang = toMiniGameLocale(locale);
   const d = MINI_GAME_TEXT[slug][lang];
   const c = MINI_GAME_COMMON[lang];
   const nameKey = nameKeyMap[lang];
-  const others = (categoryToolsMap["mini-games"] ?? []).filter((t) => t.id !== slug);
+  const others = toolsForLocale("mini-games", locale).filter((t) => t.id !== slug);
 
   const jsonLdFaq = {
     "@context": "https://schema.org",

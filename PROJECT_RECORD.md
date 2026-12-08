@@ -334,6 +334,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-08 — 미니게임 4종 추가 (알까기·둥실 배구·방울방울 소동·노릇노릇 붕어빵), 한국어 먼저 공개
+- 배경: 레트로 한국 게임을 조사해 독립 프로토타입 4종을 만들고(`game/<이름>-prototype/`), 사용자가 클로드 데스크탑 아티팩트로 직접 테스트해 정상 동작을 확인한 뒤 「미니 게임」 카테고리에 기존 5종과 같은 방식으로 반영하라고 요청. 언어 범위는 사용자가 "한국어만 먼저 공개"로 선택.
+- 구성: `public/games/{alkkagi,float-volley,bubble-trap,bungeoppang-bake}.html`(프로토타입 복사본, 구글 폰트 링크 → 로컬 `@font-face`(`/games/fonts/gaegu-*.woff2`), `noindex`) + `src/app/[locale]/tool/<slug>/page.tsx` 4개(공용 `MiniGamePage`) + `src/lib/mini-games-data.ts`(슬러그·한국어 문구·FAQ).
+- 한국어 전용 장치: `tools-data.ts`에 `koOnlyMiniGames`/`KO_ONLY_TOOL_IDS`/`isKoOnlyTool`/`toolsForLocale` 추가(기존 `categoryToolsMap`은 그대로). `MiniGamePage`는 ko 외 로케일에서 `notFound()`, canonical·hreflang은 ko/x-default만, 사이트맵은 ko에만 추가, 카테고리 목록은 `toolsForLocale`로 ko에서만 9종 노출(en/ja/es는 기존 5종). `tool-lastmod.ts`에는 4줄만 추가(`build_lastmod.py`가 무관한 18개 날짜를 바꿔 되돌린 뒤 수동 추가). `tool-pub-dates.ts`는 RSS가 `categoryToolsMap`만 읽으므로 의도적으로 미변경.
+- 검증: `tsc --noEmit` 0건, 전체 `next build` 성공 후 `next start`로 확인 — ko 4종 200, en/ja/es 404, 기존 poop-dodge는 4개 언어 모두 200, 사이트맵에는 ko URL만, 게임 HTML 200·폰트 로드·콘솔 오류 없음, 제목/canonical/hreflang/JSON-LD/빵부스러기 정상.
+- 알려진 한계: 홈 도구 수·검색·관련 도구·RSS·llms.txt에는 4종이 포함되지 않음(한국어 먼저 공개 방침). 게임 내부 문구는 한국어뿐. 확장 방법: 4종을 `categoryToolsMap["mini-games"]`로 옮기고 `koOnly()`를 실제 번역으로 교체한 뒤 `KO_ONLY_*`를 제거.
+- 백업: `_backups/minigames-ko-publish_before_20261208_111424`, `_backups/PROJECT_RECORD_pre_minigames1208.md`. 임시 파일 `_backups/_tmp_build_src_1208.tar`(18MB, git 무시)는 사용자 삭제 대상. 상세: 프로젝트 문서 `claude/lifehub-minigames-ko-publish-2026-12-08.md`.
+
 ## 2026-12-04 — 주간 효과 보고서 체계 도입 (기준선 문서 작성 + 월요일 12:00 예약, 사이트 코드 변경 없음)
 - 배경: ExifLens 주간 효과 보고서 체계를 lifehub에 맞게 조정해 적용하라는 요청. 첫 보고 12/7(월), 대상 기간 11/30~12/6.
 - 작업: 서치콘솔(URL 접두어 속성)을 Chrome으로 직접 읽어 기준선 확정(28일 클릭 6·노출 약 1,880·CTR 0.3%·순위 43.5, 7일 클릭 1·노출 249, 색인 362/미색인 666 중 발견됨 642·리디렉션 20·크롤링됨 4). git log로 대조한 결과 11/30~12/4 푸시 작업은 12/3의 GSC 분석 기록과 x-default 수정 2건이며, ko 해설 40개·IndexNow·네이버 등록·비밀번호/QR 개선은 11/26~27 작업이라 "측정 대상(기간 이전 작업)"으로 분류.

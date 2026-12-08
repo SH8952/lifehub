@@ -2632,3 +2632,71 @@ export const allTools: FlatTool[] = Object.entries(categoryToolsMap).flatMap(
 );
 
 export const totalToolsCount = allTools.length;
+
+// ───────────────────────────────────────────────────────────
+// 한국어로만 먼저 공개한 미니 게임 (2026-12-08).
+// 영어·일본어·스페인어 번역이 끝나기 전까지는 categoryToolsMap 에 넣지 않고 따로 둔다.
+//  - 한국어(ko) 카테고리 목록·"다른 미니 게임" 링크·사이트맵에만 나온다 (toolsForLocale, sitemap.ts).
+//  - 다른 언어 주소로 들어오면 MiniGamePage 가 404 를 낸다.
+// 번역을 마치면 이 배열의 항목을 categoryToolsMap["mini-games"] 로 옮기고, mini-games-data.ts 의 koOnly() 와 KO_ONLY_MINI_GAME_SLUGS 를 정리하면 된다.
+// (nameEn/Ja/Es 와 description 번역은 그때를 위해 미리 써 둔 것이며, 지금은 화면에 나오지 않는다.)
+export const koOnlyMiniGames: ToolInfo[] = [
+  {
+    "id": "alkkagi",
+    "name": "알까기",
+    "nameEn": "Alkkagi (Stone Flick)",
+    "nameJa": "アルカギ（石はじき）",
+    "nameEs": "Alkkagi (Choque de Piedras)",
+    "description": "돌을 끌어당겼다 놓아 튕겨서 상대 돌을 판 밖으로 밀어내는 AI 대전 게임",
+    "descriptionEn": "Pull back and flick your stones to knock the AI's stones off the board",
+    "descriptionJa": "石を引っ張ってはじき、相手の石を盤の外へ押し出すAI対戦ゲーム",
+    "descriptionEs": "Estira y suelta tus piedras para sacar las de la IA fuera del tablero"
+  },
+  {
+    "id": "float-volley",
+    "name": "둥실 배구",
+    "nameEn": "Floaty Volley",
+    "nameJa": "ふわふわバレー",
+    "nameEs": "Voleibol Flotante",
+    "description": "동글동글 캐릭터로 네트 너머 공을 주고받는 배구 대전, 컴퓨터와 겨루거나 둘이서 즐겨요",
+    "descriptionEn": "Rally a ball over the net with round little characters, vs the computer or two players on one device",
+    "descriptionJa": "丸いキャラクターでネット越しにボールを打ち合うバレー対戦、コンピューターまたは2人で",
+    "descriptionEs": "Voleibol con personajes redondos: juega contra la computadora o de dos jugadores en un mismo dispositivo"
+  },
+  {
+    "id": "bubble-trap",
+    "name": "방울방울 소동",
+    "nameEn": "Bubble Trap Rumble",
+    "nameJa": "バブル大騒動",
+    "nameEs": "Líos de Burbujas",
+    "description": "방울을 불어 심술쟁이들을 가두고 터뜨려 과일로 바꾸는 한 화면 액션 게임",
+    "descriptionEn": "A one-screen action game: blow bubbles to trap grumpy enemies and pop them into fruit",
+    "descriptionJa": "シャボン玉で意地悪な敵を閉じ込めて割り、フルーツに変える1画面アクション",
+    "descriptionEs": "Acción en una pantalla: atrapa enemigos gruñones en burbujas y revienta para convertirlos en fruta"
+  },
+  {
+    "id": "bungeoppang-bake",
+    "name": "노릇노릇 붕어빵",
+    "nameEn": "Golden Fish-Bread Stand",
+    "nameJa": "こんがりたい焼き屋",
+    "nameEs": "Puesto de Pescaditos Dorados",
+    "description": "붕어빵을 딱 맞게 굽고 뒤집어 손님에게 건네는 타이밍 게임",
+    "descriptionEn": "A timing game: bake and flip fish-shaped pastries just right and serve your customers",
+    "descriptionJa": "たい焼きをちょうどよく焼いて返し、お客さんに渡すタイミングゲーム",
+    "descriptionEs": "Juego de tiempo: hornea y da la vuelta a los pasteles con forma de pez justo a tiempo y sírveselos a los clientes"
+  }
+];
+
+export const KO_ONLY_TOOL_IDS: string[] = koOnlyMiniGames.map((t) => t.id);
+
+export const koOnlyFlatTools: FlatTool[] = koOnlyMiniGames.map((t) => ({ ...t, categoryId: "mini-games" }));
+
+export function isKoOnlyTool(id: string): boolean {
+  return KO_ONLY_TOOL_IDS.includes(id);
+}
+
+/** 카테고리의 도구 목록. 한국어일 때만 한국어 전용 미니 게임이 미니 게임 카테고리 끝에 붙는다. */
+export function toolsForLocale(categoryId: string, locale: string): ToolInfo[] {
+  const base = categoryToolsMap[categoryId] ?? [];
+  return categoryId === "mini-games" && locale === "ko" ? [...base, ...koOnlyMiniGames] : base;
+}
