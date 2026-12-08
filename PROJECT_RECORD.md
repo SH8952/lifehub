@@ -342,6 +342,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 - 알려진 한계: 홈 도구 수·검색·관련 도구·RSS·llms.txt에는 4종이 포함되지 않음(한국어 먼저 공개 방침). 게임 내부 문구는 한국어뿐. 확장 방법: 4종을 `categoryToolsMap["mini-games"]`로 옮기고 `koOnly()`를 실제 번역으로 교체한 뒤 `KO_ONLY_*`를 제거.
 - 백업: `_backups/minigames-ko-publish_before_20261208_111424`, `_backups/PROJECT_RECORD_pre_minigames1208.md`. 임시 파일 `_backups/_tmp_build_src_1208.tar`(18MB, git 무시)는 사용자 삭제 대상. 상세: 프로젝트 문서 `claude/lifehub-minigames-ko-publish-2026-12-08.md`.
 
+## 2026-12-08 — 미니게임 3종 추가 (눈싸움 대작전·통통 공 모험·쉬는 시간 놀이터), 한국어 먼저 공개
+- 배경: 4종에 이어 독립 프로토타입 3종(`game/{snowfight,bounce,minipack}-prototype/`)을 만들고, 사용자가 테스트한 뒤 사이트 반영(한국어 먼저 공개)을 요청.
+- 구성: `public/games/{snow-fight,bounce-quest,break-playground}.html`(프로토타입 복사본, 구글 폰트 링크 → 로컬 `@font-face`, `noindex`) + `src/app/[locale]/tool/<slug>/page.tsx` 3개 + `mini-games-data.ts`(슬러그·`KO_ONLY_MINI_GAME_SLUGS`·한국어 문구/FAQ) + `tools-data.ts`(`koOnlyMiniGames`에 3종 추가) + `tool-lastmod.ts` 3줄. 한국어 전용 장치(404·hreflang·사이트맵·카테고리 목록)는 4종 때 만든 것을 그대로 사용.
+- 글꼴 보정: `public/games/fonts/gaegu-400/700.woff2`가 사용 글자만 담은 부분 글꼴이라(552자) 신규 게임 글자와, 이전 4종에서도 빠져 있던 글자(예: 붕·빵)가 기본 글꼴로 나오는 문제를 확인. 구글 폰트 원본에서 현재 게임 9종의 모든 글자(703자)로 다시 만듦(400: 약 99KB, 700: 약 158KB). 게임 문구를 바꾸면 다시 만들어야 함.
+- 검증: `tsc --noEmit` 0건, 전체 `next build` 성공(클라우드에서 사본으로 빌드) 후 `next start`로 확인 — ko 3종 200, en/ja/es 404, 기존 poop-dodge·alkkagi 동작 그대로(alkkagi ko 200/타 언어 404), 사이트맵에는 ko URL만, ko 카테고리 12종·en 카테고리 5종, 게임 HTML 200·폰트 로드·noindex·콘솔 오류 없음, 제목/canonical/hreflang(ko·x-default)/JSON-LD 정상.
+- 알려진 한계: 홈 도구 수·검색·관련 도구·RSS·llms.txt에는 미포함(한국어 먼저 공개 방침). 게임 내부 문구는 한국어뿐. 확장 방법은 4종 때와 같음.
+- 백업: `_backups/minigames3-ko-publish_before_20261208_135212`, `_backups/PROJECT_RECORD_pre_minigames3_1208.md`. 임시 파일 `_backups/_tmp_build_src_1208b.tar`(18MB, git 무시)는 사용자 삭제 대상. 상세: 프로젝트 문서 `claude/lifehub-snowfight-prototype-2026-12-08.md`, `lifehub-bounce-prototype-…`, `lifehub-minipack-prototype-…`, `lifehub-minigames3-ko-publish-2026-12-08.md`.
+
 ## 2026-12-04 — 주간 효과 보고서 체계 도입 (기준선 문서 작성 + 월요일 12:00 예약, 사이트 코드 변경 없음)
 - 배경: ExifLens 주간 효과 보고서 체계를 lifehub에 맞게 조정해 적용하라는 요청. 첫 보고 12/7(월), 대상 기간 11/30~12/6.
 - 작업: 서치콘솔(URL 접두어 속성)을 Chrome으로 직접 읽어 기준선 확정(28일 클릭 6·노출 약 1,880·CTR 0.3%·순위 43.5, 7일 클릭 1·노출 249, 색인 362/미색인 666 중 발견됨 642·리디렉션 20·크롤링됨 4). git log로 대조한 결과 11/30~12/4 푸시 작업은 12/3의 GSC 분석 기록과 x-default 수정 2건이며, ko 해설 40개·IndexNow·네이버 등록·비밀번호/QR 개선은 11/26~27 작업이라 "측정 대상(기간 이전 작업)"으로 분류.

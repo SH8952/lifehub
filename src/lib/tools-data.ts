@@ -2684,6 +2684,39 @@ export const koOnlyMiniGames: ToolInfo[] = [
     "descriptionEn": "A timing game: bake and flip fish-shaped pastries just right and serve your customers",
     "descriptionJa": "たい焼きをちょうどよく焼いて返し、お客さんに渡すタイミングゲーム",
     "descriptionEs": "Juego de tiempo: hornea y da la vuelta a los pasteles con forma de pez justo a tiempo y sírveselos a los clientes"
+  },
+  {
+    "id": "snow-fight",
+    "name": "눈싸움 대작전",
+    "nameEn": "Snowball Showdown",
+    "nameJa": "雪合戦大作戦",
+    "nameEs": "Gran Batalla de Nieve",
+    "description": "눈덩이를 던져 친구들을 쓰러뜨리고 눈 요새 뒤에서 버티는 한 화면 눈싸움 게임",
+    "descriptionEn": "A one-screen snowball fight: dodge, throw and hide behind snow forts to beat tougher rivals each stage",
+    "descriptionJa": "雪玉を投げて友達を倒す1画面の雪合戦ゲーム。雪の砦に隠れて強い相手に挑戦",
+    "descriptionEs": "Pelea de bolas de nieve en una pantalla: esquiva, lanza y protégete tras los fuertes de nieve"
+  },
+  {
+    "id": "bounce-quest",
+    "name": "통통 공 모험",
+    "nameEn": "Bouncy Ball Quest",
+    "nameJa": "ぽんぽんボール冒険",
+    "nameEs": "Aventura de la Pelota Saltarina",
+    "description": "계속 튀는 공을 좌우로 굴려 구덩이와 가시를 넘어 깃발까지 가는 가로 스크롤 게임",
+    "descriptionEn": "A side-scrolling game: steer an always-bouncing ball past pits and spikes to the goal flag",
+    "descriptionJa": "弾み続けるボールを左右に動かし、穴やトゲを越えてゴールの旗を目指す横スクロールゲーム",
+    "descriptionEs": "Juego de desplazamiento lateral: guía una pelota que no deja de rebotar sobre fosos y pinchos hasta la bandera"
+  },
+  {
+    "id": "break-playground",
+    "name": "쉬는 시간 놀이터",
+    "nameEn": "Recess Playground",
+    "nameJa": "休み時間の遊び場",
+    "nameEs": "Parque del Recreo",
+    "description": "번개 반응·두더지 콩콩·숫자 순서 터치·정확히 맞추기, 짧은 손맛 놀이 네 가지 모음",
+    "descriptionEn": "Four quick tap games in one: lightning reaction, whack-a-mole, number order touch and exact-time stop",
+    "descriptionJa": "反射神経・もぐらたたき・数字タッチ・ぴったりストップの4つの短いゲーム集",
+    "descriptionEs": "Cuatro minijuegos rápidos: reflejos, topos, orden de números y parada exacta"
   }
 ];
 
