@@ -262,6 +262,20 @@ export default async function ZodiacFinderPage({
           }),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: d.faq.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
       <ToolBreadcrumbJsonLd locale={locale} toolId="zodiac-finder" />
       <ZodiacFinderClient
         signs={signs}

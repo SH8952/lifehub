@@ -14,6 +14,15 @@ export interface Section {
   note?: string;
 }
 
+export interface Source {
+  label: string;
+  url: string;
+  /** 이 자료가 뒷받침하는 내용을 한 줄로(선택). */
+  note?: string;
+}
+
 export interface Commentary {
   sections: Section[];
+  /** 사실·수치·표준을 다루는 도구에만 붙이는 외부 참고 자료. 열어서 확인한 자료만 넣는다. */
+  sources?: Source[];
 }

@@ -48,7 +48,7 @@ const content: Record<Locale, PageContent> = {
   ko: {
     title: "개인정보처리방침",
     subtitle: "LifeHub가 어떤 정보를 다루는지 안내합니다",
-    lastUpdated: "최종 수정일: 2026년 11월 12일",
+    lastUpdated: "최종 수정일: 2026년 12월 8일",
     sections: [
       {
         heading: "기본 원칙",
@@ -68,7 +68,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "제3자 서비스",
-        body: "웹사이트 이용 통계 분석을 위해 Google Analytics와 같은 제3자 분석 도구를 사용할 수 있습니다. 이러한 도구 역시 쿠키를 사용해 익명화된 이용 통계를 수집합니다.",
+        body: "현재 LifeHub는 Google Analytics 같은 외부 이용 통계 분석 도구를 사용하지 않습니다. 화면 하단에 표시되는 방문자 수는 접속 횟수만 합산하는 자체 집계이며, 이름이나 IP 주소처럼 개인을 식별하는 정보와 연결되지 않습니다.\n\n광고 게재를 위한 Google AdSense는 위의 '쿠키 및 광고' 항목에서 안내한 방식으로 사용됩니다. 앞으로 분석 도구를 도입하게 되면 이 방침에 먼저 반영하겠습니다.",
       },
       {
         heading: "아동의 개인정보",
@@ -95,7 +95,7 @@ const content: Record<Locale, PageContent> = {
   en: {
     title: "Privacy Policy",
     subtitle: "How LifeHub handles information",
-    lastUpdated: "Last updated: November 12, 2026",
+    lastUpdated: "Last updated: December 8, 2026",
     sections: [
       {
         heading: "Basic Principles",
@@ -115,7 +115,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "Third-Party Services",
-        body: "We may use third-party analytics tools, such as Google Analytics, to understand how the site is used. These tools also use cookies to collect anonymized usage statistics.",
+        body: "LifeHub does not currently use external analytics tools such as Google Analytics. The visitor numbers shown at the bottom of each page come from a simple in-house counter that only adds up visits and is not linked to names, IP addresses, or any other information that identifies you.\n\nGoogle AdSense is used for advertising as described in the cookies and advertising section above. If we introduce an analytics tool in the future, this policy will be updated first.",
       },
       {
         heading: "Children's Privacy",
@@ -142,7 +142,7 @@ const content: Record<Locale, PageContent> = {
   ja: {
     title: "プライバシーポリシー",
     subtitle: "LifeHubがどのような情報を扱うかについてご案内します",
-    lastUpdated: "最終更新日: 2026年11月12日",
+    lastUpdated: "最終更新日: 2026年12月8日",
     sections: [
       {
         heading: "基本方針",
@@ -162,7 +162,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "第三者サービス",
-        body: "サイトの利用状況を把握するため、Google Analyticsなどの第三者分析ツールを使用する場合があります。これらのツールもクッキーを使用して匿名化された利用統計を収集します。",
+        body: "LifeHubは現在、Google Analyticsなどの外部の利用統計分析ツールを使用していません。ページ下部に表示される訪問者数は、アクセス回数のみを合算する独自の集計であり、氏名やIPアドレスなど個人を特定する情報とは結び付けていません。\n\n広告配信にはGoogle AdSenseを使用しており、詳細は上記のクッキーと広告に関する項目をご覧ください。今後分析ツールを導入する場合は、先に本ポリシーへ反映します。",
       },
       {
         heading: "児童のプライバシー",
@@ -189,7 +189,7 @@ const content: Record<Locale, PageContent> = {
   es: {
     title: "Política de Privacidad",
     subtitle: "Cómo maneja LifeHub la información",
-    lastUpdated: "Última actualización: 12 de noviembre de 2026",
+    lastUpdated: "Última actualización: 8 de diciembre de 2026",
     sections: [
       {
         heading: "Principios básicos",
@@ -209,7 +209,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "Servicios de terceros",
-        body: "Podemos utilizar herramientas de análisis de terceros, como Google Analytics, para entender cómo se usa el sitio. Estas herramientas también utilizan cookies para recopilar estadísticas de uso anonimizadas.",
+        body: "Actualmente LifeHub no utiliza herramientas externas de análisis como Google Analytics. Las cifras de visitantes que aparecen al pie de cada página provienen de un contador propio que solo suma visitas y no se vincula con nombres, direcciones IP ni otra información que te identifique.\n\nGoogle AdSense se utiliza para la publicidad, como se explica en la sección de cookies y publicidad anterior. Si en el futuro incorporamos una herramienta de análisis, primero actualizaremos esta política.",
       },
       {
         heading: "Privacidad de menores",

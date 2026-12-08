@@ -1,6 +1,6 @@
 import { hash32, mulberry32 } from "@/lib/related-tools";
 import { koCommentaryLoaders } from "@/lib/ko-commentary";
-import type { Section, SectionKind } from "@/lib/ko-commentary/types";
+import type { Section, SectionKind, Source } from "@/lib/ko-commentary/types";
 
 // 한국어 도구 페이지의 "해설" 블록 (서버 컴포넌트 · 클라이언트 JS 없음, ko 전용).
 // 내용(계산 원리·예시·주의점·활용)은 도구마다 직접 쓴 데이터이고,
@@ -48,6 +48,28 @@ const HEADINGS: Record<SectionKind, string[]> = {
     "사용 장면 몇 가지",
   ],
 };
+
+const SOURCE_HEADINGS = ["참고한 자료", "더 알아보려면", "근거와 참고 자료", "함께 보면 좋은 자료"];
+
+function SourcesView({ sources, toolId }: { sources: Source[]; toolId: string }) {
+  const r = mulberry32(hash32(`kc|src|${toolId}`));
+  const heading = SOURCE_HEADINGS[Math.floor(r() * SOURCE_HEADINGS.length)];
+  return (
+    <section>
+      <h2 className="mb-3 text-lg font-bold">{heading}</h2>
+      <ul className="list-disc space-y-2 pl-5">
+        {sources.map((s, i) => (
+          <li key={i} className="text-sm leading-7 text-muted-foreground">
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-2">
+              {s.label}
+            </a>
+            {s.note ? <span> — {s.note}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 const P_CLS = "text-sm leading-7 text-muted-foreground";
 
@@ -201,6 +223,7 @@ export default async function KoCommentary({ locale, toolId }: { locale: string;
       {ordered.map(({ s, idx }) => (
         <SectionView key={idx} s={s} toolId={toolId} idx={idx} />
       ))}
+      {content.sources && content.sources.length > 0 && <SourcesView sources={content.sources} toolId={toolId} />}
     </div>
   );
 }

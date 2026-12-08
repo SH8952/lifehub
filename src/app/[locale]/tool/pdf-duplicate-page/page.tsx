@@ -3,6 +3,7 @@ import PdfDuplicatePage from "./PdfDuplicatePageClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfDuplicatePagePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-duplicate-page" />
       <PdfDuplicatePage initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-duplicate-page" />
       <RelatedTools locale={locale} toolId="pdf-duplicate-page" />
     </>
   );

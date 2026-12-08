@@ -62,7 +62,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "운영자 안내",
-        body: "LifeHub는 개인 개발자가 독립적으로 기획·개발·운영하고 있는 서비스입니다. 새로운 도구 제안이나 개선 의견은 언제든 환영합니다.",
+        body: "LifeHub는 개인 개발자 한 명이 기획부터 개발, 도구 해설 작성, 운영까지 직접 맡고 있는 서비스입니다. 도구 주제는 날짜 계산, 대출 이자, 사이즈 변환처럼 일상에서 실제로 마주치는 계산과 확인 작업에서 고르고, 직접 값을 넣어 보며 결과를 확인합니다.\n\n도구 해설과 예시는 AI 도구의 도움을 받아 작성하며, 운영자가 계산식과 수치, 표현을 확인한 뒤 게시합니다. 틀린 내용이나 오류를 발견하시면 아래 이메일로 알려 주세요. 확인한 뒤 해당 페이지를 수정합니다. 새로운 도구 제안이나 개선 의견도 언제든 환영합니다.",
       },
       {
         heading: "광고와 무료 운영 안내",
@@ -104,7 +104,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "About the Operator",
-        body: "LifeHub is planned, built, and operated independently by an individual developer. Suggestions for new tools or improvements are always welcome.",
+        body: "LifeHub is run by a single independent developer who handles everything from planning and development to writing the tool guides. Tool topics come from calculations and checks people actually run into in daily life, such as date math, loan interest, and size conversion, and each result is checked by entering real values by hand.\n\nThe guides and examples are written with the help of AI tools, and the operator checks the formulas, figures, and wording before publishing. If you find a mistake, please tell us at the email address below and we will review and correct the page. Suggestions for new tools or improvements are always welcome.",
       },
       {
         heading: "Free & Ad-Supported",
@@ -146,7 +146,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "運営者について",
-        body: "LifeHubは、個人開発者が独立して企画・開発・運営しているサービスです。新しいツールの提案や改善のご意見はいつでも歓迎いたします。",
+        body: "LifeHubは、個人開発者1人が企画・開発からツール解説の執筆、運営までを担っているサービスです。ツールのテーマは、日付の計算、ローン金利、サイズ変換など、日常で実際に出会う計算や確認作業から選び、自分で値を入力して結果を確かめています。\n\nツールの解説や例はAIツールの助けを借りて作成し、運営者が計算式・数値・表現を確認したうえで公開しています。誤りを見つけた場合は、下記のメールアドレスまでお知らせください。確認のうえ、該当ページを修正します。新しいツールの提案や改善のご意見もいつでも歓迎いたします。",
       },
       {
         heading: "無料運営と広告について",
@@ -188,7 +188,7 @@ const content: Record<Locale, PageContent> = {
       },
       {
         heading: "Sobre el operador",
-        body: "LifeHub es planificado, desarrollado y operado de forma independiente por un desarrollador individual. Las sugerencias de nuevas herramientas o mejoras siempre son bienvenidas.",
+        body: "LifeHub lo gestiona un único desarrollador independiente, que se encarga de todo, desde la planificación y el desarrollo hasta la redacción de las guías de cada herramienta. Los temas salen de cálculos y comprobaciones que la gente realmente necesita en el día a día, como operaciones con fechas, intereses de préstamos o conversión de tallas, y cada resultado se verifica introduciendo valores reales a mano.\n\nLas guías y los ejemplos se redactan con ayuda de herramientas de IA, y el operador revisa las fórmulas, las cifras y la redacción antes de publicarlas. Si encuentras un error, avísanos en el correo que aparece más abajo y revisaremos y corregiremos la página. Las sugerencias de nuevas herramientas o mejoras siempre son bienvenidas.",
       },
       {
         heading: "Gratuito y con publicidad",

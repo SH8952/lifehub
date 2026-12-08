@@ -3,6 +3,7 @@ import PdfGrayscale from "./PdfGrayscaleClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfGrayscalePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-grayscale" />
       <PdfGrayscale initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-grayscale" />
       <RelatedTools locale={locale} toolId="pdf-grayscale" />
     </>
   );

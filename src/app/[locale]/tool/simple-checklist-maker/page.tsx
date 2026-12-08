@@ -3,6 +3,7 @@ import SimpleChecklistMaker from "./SimpleChecklistMakerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function SimpleChecklistMakerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="simple-checklist-maker" />
       <SimpleChecklistMaker initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="simple-checklist-maker" />
       <RelatedTools locale={locale} toolId="simple-checklist-maker" />
     </>
   );

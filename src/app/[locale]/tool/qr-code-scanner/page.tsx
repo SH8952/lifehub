@@ -3,6 +3,7 @@ import QrCodeScanner from "./QrCodeScannerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function QrCodeScannerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="qr-code-scanner" />
       <QrCodeScanner initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="qr-code-scanner" />
       <RelatedTools locale={locale} toolId="qr-code-scanner" />
     </>
   );

@@ -334,6 +334,17 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 — 애드센스 준비 보강 1차 (방침 문구 정정·운영자 소개·FAQ 구조화 데이터·한국어 도구 해설 10개)
+- 배경: 12-08 애드센스 준비 점검 보고(프로젝트 문서 `claude/lifehub-adsense-precheck-audit-2026-12-08.md`)에서 나온 보강 항목을 사용자가 지시한 순서대로 진행. 수동 색인과 도메인 구매는 범위에서 제외. 대량 생산 느낌을 피하려고 도구마다 실제 코드 동작을 확인한 뒤 내용을 직접 작성.
+- 개인정보처리방침(4개 언어): 실제로는 Google Analytics 등 외부 분석 태그를 쓰지 않으므로 「제3자 서비스」 문구를 실제와 일치시킴(분석 도구 미사용·자체 방문자 수 집계는 접속 횟수만 합산·AdSense는 쿠키 항목에서 안내). 최종 수정일 2026-12-08로 갱신.
+- 소개 페이지(4개 언어): 「운영자 안내」를 보강(기획·개발·해설 작성·운영 주체, 도구 주제 선정 방식, 해설·예시는 AI 도구의 도움을 받고 운영자가 확인 후 게시한다는 내용, 오류 제보 시 확인 후 수정).
+- FAQPage 구조화 데이터: 화면에 FAQ가 있으나 JSON-LD가 없던 도구 173개(172개 + zodiac-finder)에 적용. `src/lib/faq-jsonld-loaders.ts`(도구 id → data.ts의 faq 로더, 이미 JSON-LD를 직접 넣은 도구는 제외) + `src/components/ToolFaqJsonLd.tsx`를 `ToolBreadcrumbJsonLd`에서 함께 출력. 로컬 빌드에서 ko·ja 도구 페이지의 JSON-LD 질문 467건이 화면 FAQ와 모두 일치, 중복 FAQPage 0건 확인. 미니게임 13종은 대상 아님.
+- 한국어 도구 해설 보강: 800자 미만 111개 중 가장 짧은 10개(rock-paper-scissors, birthday-compatibility, simple-checklist-maker, lorem-ipsum-generator, qr-code-scanner, image-border-frame, pdf-grayscale, image-brightness-contrast, random-team-divider, pdf-duplicate-page)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성(원리·실제 값 예시·주의점·활용). 페이지 본문이 약 430~660자 → 약 1,300~1,800자. 계산 로직은 각 도구 코드를 직접 읽고 반영(예: 생일 궁합은 날짜 해시 값, 이미지 필터는 브라우저 필터 기능). `Commentary` 형식에 `sources`(외부 참고 자료) 추가, 열어서 확인한 자료만 사용(MDN brightness·contrast, jsQR, Wikipedia Lorem ipsum·Fisher–Yates). 근거를 확인하지 못한 회색조 가중치의 위키 인용은 넣지 않고 도구 코드 기준으로만 기재.
+- 동의 배너(CMP): 코드 변경 없음. 분석 태그가 없고 광고 동의는 AdSense 「개인정보 보호 및 메시지」의 구글 인증 CMP로 처리하는 것이 맞아 사용자 계정 설정 사안으로 분리.
+- 검증: `tsc --noEmit` 0건, 전체 `next build` 성공(클라우드에서 사본으로 빌드, 1,011페이지), `next start` 확인 — 10개 도구 ko 200·FAQPage 1건, en 페이지 변화 없음, zodiac-finder FAQPage 1건, 모바일 화면 렌더링 확인.
+- 남은 작업: 800자 미만 한국어 도구 101개 순차 보강(사실·수치 도구는 공식 출처 확인 후 링크), 기존 해설 보유 도구의 출처 링크, 이후 일본어.
+- 백업: `_backups/adsense-prep_before_20261208_144948`. 임시 파일 `_backups/_tmp_build_src_1208c.tar`, `_backups/_tmp_src_1208d.tar`(git 무시)는 사용자 삭제 대상.
+
 ## 2026-12-08 — 미니게임 4종 추가 (알까기·둥실 배구·방울방울 소동·노릇노릇 붕어빵), 한국어 먼저 공개
 - 배경: 레트로 한국 게임을 조사해 독립 프로토타입 4종을 만들고(`game/<이름>-prototype/`), 사용자가 클로드 데스크탑 아티팩트로 직접 테스트해 정상 동작을 확인한 뒤 「미니 게임」 카테고리에 기존 5종과 같은 방식으로 반영하라고 요청. 언어 범위는 사용자가 "한국어만 먼저 공개"로 선택.
 - 구성: `public/games/{alkkagi,float-volley,bubble-trap,bungeoppang-bake}.html`(프로토타입 복사본, 구글 폰트 링크 → 로컬 `@font-face`(`/games/fonts/gaegu-*.woff2`), `noindex`) + `src/app/[locale]/tool/<slug>/page.tsx` 4개(공용 `MiniGamePage`) + `src/lib/mini-games-data.ts`(슬러그·한국어 문구·FAQ).

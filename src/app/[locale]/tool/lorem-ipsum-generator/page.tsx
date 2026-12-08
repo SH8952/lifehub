@@ -3,6 +3,7 @@ import LoremIpsumGenerator from "./LoremIpsumGeneratorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function LoremIpsumGeneratorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="lorem-ipsum-generator" />
       <LoremIpsumGenerator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="lorem-ipsum-generator" />
       <RelatedTools locale={locale} toolId="lorem-ipsum-generator" />
     </>
   );
