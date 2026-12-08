@@ -3,6 +3,7 @@ import TrendSlangQuiz from "./TrendSlangQuizClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function TrendSlangQuizPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="trend-slang-quiz" />
       <TrendSlangQuiz initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="trend-slang-quiz" />
       <RelatedTools locale={locale} toolId="trend-slang-quiz" />
     </>
   );

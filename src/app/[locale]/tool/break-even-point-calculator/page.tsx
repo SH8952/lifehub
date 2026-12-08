@@ -3,6 +3,7 @@ import BreakEvenPointCalculator from "./BreakEvenPointCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function BreakEvenPointCalculatorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="break-even-point-calculator" />
       <BreakEvenPointCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="break-even-point-calculator" />
       <RelatedTools locale={locale} toolId="break-even-point-calculator" />
     </>
   );

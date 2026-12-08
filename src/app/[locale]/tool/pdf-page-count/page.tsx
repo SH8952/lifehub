@@ -3,6 +3,7 @@ import PdfPageCount from "./PdfPageCountClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfPageCountPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-page-count" />
       <PdfPageCount initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-page-count" />
       <RelatedTools locale={locale} toolId="pdf-page-count" />
     </>
   );

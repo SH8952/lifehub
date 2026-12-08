@@ -3,6 +3,7 @@ import RecipeServingConverter from "./RecipeServingConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,6 +24,7 @@ export default async function RecipeServingConverterPage({ params }: { params: P
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="recipe-serving-converter" />
       <RecipeServingConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="recipe-serving-converter" />
       <RelatedTools locale={locale} toolId="recipe-serving-converter" />
     </>
   );

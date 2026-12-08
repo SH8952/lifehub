@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (4) — 애드센스 준비 보강 4차 (한국어 도구 해설 10개 추가, 출처 2건)
+- 배경: 3차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 81개 중 다음 10개(duplicate-line-remover, html-entity-converter, pdf-page-count, image-negative-filter, image-square-thumbnail, trend-slang-quiz, quit-smoking-savings, css-gradient-generator, recipe-serving-converter, break-even-point-calculator)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: 중복 줄 제거는 처음 등장 줄 유지·대소문자/공백 기본 ON·정렬은 localeCompare, HTML 엔티티는 5글자만 인코딩·디코딩은 브라우저 파서 사용·모드 전환 시 입력창이 예시로 교체됨, PDF 정보는 첫 페이지 크기만(pt→mm ×0.3527), 네거티브는 invert(1)·원본 형식 유지, 정사각 썸네일은 중앙 자르기·400/600/1080, 슬랭 퀴즈는 16문항 중 10개(영어 약어 12+이모지 4)·10초·레벨 3·6·9점 기준, 금연 계산기는 일수×하루 비용(1년·5년은 앞으로의 금액), CSS 그라디언트는 2색·각도 0~360, 레시피는 배율=목표÷원래·소수 둘째 자리, 손익분기점은 ceil(고정비÷공헌이익).
+- 출처(열어서 확인한 것만): css-gradient-generator → MDN linear-gradient(각도 방향·기본값), break-even-point-calculator → Wikipedia Break-even(공헌이익 정의; 수식 줄은 추출되지 않아 인용하지 않음).
+- 발견(수정 안 함): quit-smoking-savings는 시작일을 `new Date("YYYY-MM-DD")`(UTC 자정)로 읽어, 한국 시간 오전 9시 전에 오늘 날짜를 넣으면 diffDays가 -1이 되어 "시작일이 미래" 오류가 표시됨(Node로 재현). 코드 수정은 사용자 확인 후 진행.
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 71개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep4_before_20261208_152145`.
+
 ## 2026-12-09 (3) — 애드센스 준비 보강 3차 (한국어 도구 해설 10개 추가)
 - 배경: 2차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 91개 중 다음 10개(image-zip-download, svg-to-png, image-crop, image-to-gif, find-and-replace, image-mosaic-blur, nightmeal-roulette, whitespace-remover, image-duotone, business-card-pdf)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: ZIP은 필터 6종·JPG 0.9·기본 4종 선택, SVG→PNG는 1~4000px·비율 비연동·PNG 투명, 자르기는 비율 5종·위치 0~100, GIF는 2~10장·100~2000ms(50 단위)·첫 사진 크기 기준·흰 배경, 찾기·바꾸기는 `\b` 단어 단위가 한글에 맞지 않음·`$1` 미해석, 모자이크·블러는 실제로는 블러 0~40px(가장자리 반투명 현상은 Chromium에서 직접 측정: 20px에서 가장자리 알파 약 51%·모서리 약 30%), 야식 룰렛은 11분류×6=66메뉴·균등 추첨, 공백 정리는 처리 순서와 기본 옵션 3종, 듀오톤은 밝기 0.299/0.587/0.114 보간·항상 PNG, 명함 PDF는 html2canvas 4배(1360×756)→90×50mm 이미지 PDF(글자 선택 불가).

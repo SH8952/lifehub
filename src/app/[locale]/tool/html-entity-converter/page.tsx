@@ -3,6 +3,7 @@ import HtmlEntityConverter from "./HtmlEntityConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function HtmlEntityConverterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="html-entity-converter" />
       <HtmlEntityConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="html-entity-converter" />
       <RelatedTools locale={locale} toolId="html-entity-converter" />
     </>
   );

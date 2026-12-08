@@ -3,6 +3,7 @@ import CssGradientGenerator from "./CssGradientGeneratorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function CssGradientGeneratorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="css-gradient-generator" />
       <CssGradientGenerator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="css-gradient-generator" />
       <RelatedTools locale={locale} toolId="css-gradient-generator" />
     </>
   );

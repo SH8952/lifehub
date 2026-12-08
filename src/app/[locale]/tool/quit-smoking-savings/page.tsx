@@ -3,6 +3,7 @@ import QuitSmokingSavings from "./QuitSmokingSavingsClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function QuitSmokingSavingsPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="quit-smoking-savings" />
       <QuitSmokingSavings initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="quit-smoking-savings" />
       <RelatedTools locale={locale} toolId="quit-smoking-savings" />
     </>
   );
