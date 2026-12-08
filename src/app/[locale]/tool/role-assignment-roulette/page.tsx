@@ -3,6 +3,7 @@ import RoleAssignmentRoulette from "./RoleAssignmentRouletteClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function RoleAssignmentRoulettePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="role-assignment-roulette" />
       <RoleAssignmentRoulette initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="role-assignment-roulette" />
       <RelatedTools locale={locale} toolId="role-assignment-roulette" />
     </>
   );

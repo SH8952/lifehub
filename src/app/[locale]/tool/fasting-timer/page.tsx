@@ -3,6 +3,7 @@ import FastingTimer from "./FastingTimerClient";
 import { i18nData, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function FastingPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="fasting-timer" />
       <FastingTimer initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="fasting-timer" />
       <RelatedTools locale={locale} toolId="fasting-timer" />
     </>
   );

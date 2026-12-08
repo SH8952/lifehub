@@ -3,6 +3,7 @@ import CurrencyExchangeFeeCompare from "./CurrencyExchangeFeeCompareClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function CurrencyExchangeFeeComparePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="currency-exchange-fee-compare" />
       <CurrencyExchangeFeeCompare initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="currency-exchange-fee-compare" />
       <RelatedTools locale={locale} toolId="currency-exchange-fee-compare" />
     </>
   );

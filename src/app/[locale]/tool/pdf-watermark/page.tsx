@@ -3,6 +3,7 @@ import PdfWatermark from "./PdfWatermarkClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfWatermarkPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-watermark" />
       <PdfWatermark initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-watermark" />
       <RelatedTools locale={locale} toolId="pdf-watermark" />
     </>
   );

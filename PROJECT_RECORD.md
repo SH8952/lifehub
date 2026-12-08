@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (6) — 애드센스 준비 보강 6차 (한국어 도구 해설 10개 추가, 출처 2건)
+- 배경: 5차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 61개 중 다음 10개(timer-stopwatch, role-assignment-roulette, slug-generator, pdf-thumbnail-extract, tip-calculator, fasting-timer, subnet-calculator, salary-raise-calculator, currency-exchange-fee-compare, pdf-watermark)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: 타이머는 종료 예정 시각 기준·기본 5분·종료 시 문구만(소리 없음), 스톱워치 랩은 구간이 아닌 누적 시간, 역할 룰렛은 이름만 피셔-예이츠로 섞고 역할 순서는 유지·인원이 많으면 「-」, 슬러그는 NFKD 후 영문·숫자만 남겨 한글이 통째로 제거됨, PDF 썸네일은 1쪽만 2배 렌더링·형식은 업로드 시점에 확정, 팁 계산기는 비율 기본 15%·세금 미처리·잘못된 값은 조용히 무시, 단식 타이머는 16/18/20/23시간·비율 버튼을 누르면 시작 시각 초기화·24시간 지나면 저장 삭제, 서브넷 계산기는 /31·/32 사용 가능 호스트 0 표시, 연봉 계산기는 세전·월 인상액 단순 12분할, 환전 비교기는 원화 기준(매매기준율 입력은 계산에 미사용), PDF 워터마크는 Helvetica Bold(영문 전용)·글자 시작점 기준 회전·모든 페이지 적용.
+- 출처(열어서 확인한 것만): subnet-calculator → RFC 4632(CIDR), RFC 3021(/31 점대점 링크에서 두 주소 모두 호스트 주소로 해석).
+- 발견(수정 안 함): ① currency-exchange-fee-compare의 매매기준율 입력칸이 계산에 쓰이지 않고 결과 라벨이 「외화 환산액」이지만 실제는 원화 값. ② pdf-thumbnail-extract는 업로드 후 형식 버튼을 바꿔도 이미 만든 이미지는 그대로이고 저장 확장자만 바뀜. ③ pdf-watermark는 한글 입력 시 오류 안내 없이 처리가 멈출 수 있음. ④ tip-calculator는 잘못된 입력에 오류 문구가 없음. ⑤ subnet-calculator는 /31에서 사용 가능 호스트를 0으로 표시(RFC 3021과 차이). 코드·문구 수정은 사용자 확인 후 진행.
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 51개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep6_before_20261208_155107`.
+
 ## 2026-12-09 (5) — 애드센스 준비 보강 5차 (한국어 도구 해설 10개 추가, 출처 2건)
 - 배경: 4차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 71개 중 다음 10개(clipboard-history-viewer, number-baseball-game, chaotic-personality-test, contrast-checker, image-dpi-info, pdf-password-protect, name-fortune, image-meme-maker, image-rotate-filter, pdf-to-image)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: 클립보드는 최대 50개·직전 항목과만 중복 비교·텍스트만, 숫자 야구는 3·4자리(가능 648/4,536가지)·첫 자리 0 제외·이름은 업다운이나 규칙은 스트라이크/볼, 성격 테스트는 12문항×3선택지·8유형·동점 시 앞 순서 유형, 대비 검사기는 WCAG 공식(구 임계값 0.03928 사용)·#777 on 흰색 4.48:1, DPI 정보는 파일 DPI를 읽지 않고 픽셀÷DPI 계산, PDF 암호는 열기 암호 필수·소유자 암호 비면 열기 암호 사용·기본 권한(인쇄·복사 허용/편집 불가), 이름 운세는 이름+UTC 날짜 해시(실제 획수 아님)·1~49 지수, 밈 메이커는 글자 3~15%·영문 대문자화·92% 폭에서 줄바꿈, 회전·필터는 밝기·대비 −100~+100·원본 형식 유지, PDF→이미지는 2배 렌더링·쪽별 PNG(ZIP 없음).

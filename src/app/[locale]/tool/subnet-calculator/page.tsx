@@ -3,6 +3,7 @@ import SubnetCalculator from "./SubnetCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function SubnetCalculatorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="subnet-calculator" />
       <SubnetCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="subnet-calculator" />
       <RelatedTools locale={locale} toolId="subnet-calculator" />
     </>
   );

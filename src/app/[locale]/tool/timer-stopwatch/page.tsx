@@ -3,6 +3,7 @@ import TimerStopwatch from "./TimerStopwatchClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function TimerStopwatchPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="timer-stopwatch" />
       <TimerStopwatch initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="timer-stopwatch" />
       <RelatedTools locale={locale} toolId="timer-stopwatch" />
     </>
   );
