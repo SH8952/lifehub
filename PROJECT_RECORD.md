@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (5) — 애드센스 준비 보강 5차 (한국어 도구 해설 10개 추가, 출처 2건)
+- 배경: 4차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 71개 중 다음 10개(clipboard-history-viewer, number-baseball-game, chaotic-personality-test, contrast-checker, image-dpi-info, pdf-password-protect, name-fortune, image-meme-maker, image-rotate-filter, pdf-to-image)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: 클립보드는 최대 50개·직전 항목과만 중복 비교·텍스트만, 숫자 야구는 3·4자리(가능 648/4,536가지)·첫 자리 0 제외·이름은 업다운이나 규칙은 스트라이크/볼, 성격 테스트는 12문항×3선택지·8유형·동점 시 앞 순서 유형, 대비 검사기는 WCAG 공식(구 임계값 0.03928 사용)·#777 on 흰색 4.48:1, DPI 정보는 파일 DPI를 읽지 않고 픽셀÷DPI 계산, PDF 암호는 열기 암호 필수·소유자 암호 비면 열기 암호 사용·기본 권한(인쇄·복사 허용/편집 불가), 이름 운세는 이름+UTC 날짜 해시(실제 획수 아님)·1~49 지수, 밈 메이커는 글자 3~15%·영문 대문자화·92% 폭에서 줄바꿈, 회전·필터는 밝기·대비 −100~+100·원본 형식 유지, PDF→이미지는 2배 렌더링·쪽별 PNG(ZIP 없음).
+- 출처(열어서 확인한 것만): contrast-checker → W3C Understanding SC 1.4.3·1.4.6(대비율 공식, 가중치, 4.5/3/7/4.5 기준, 큰 글자 정의, 1~21, 0.04045 개정 노트).
+- 발견(수정 안 함): ① name-fortune ko 제목·설명이 "이름 획수"·"글자 수"를 쓰지만 실제는 이름+UTC 날짜 해시(1~49), 날짜는 한국 시간 오전 9시에 바뀜. ② number-baseball-game 제목이 "업다운"이나 실제 규칙은 스트라이크/볼. ③ contrast-checker 코드의 sRGB 임계값이 0.03928(2021년 5월 이전 값)이며 W3C는 실질 영향이 없다고 설명. 코드·문구 수정은 사용자 확인 후 진행.
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 61개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep5_before_20261208_153241`.
+
 ## 2026-12-09 (4) — 애드센스 준비 보강 4차 (한국어 도구 해설 10개 추가, 출처 2건)
 - 배경: 3차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 81개 중 다음 10개(duplicate-line-remover, html-entity-converter, pdf-page-count, image-negative-filter, image-square-thumbnail, trend-slang-quiz, quit-smoking-savings, css-gradient-generator, recipe-serving-converter, break-even-point-calculator)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: 중복 줄 제거는 처음 등장 줄 유지·대소문자/공백 기본 ON·정렬은 localeCompare, HTML 엔티티는 5글자만 인코딩·디코딩은 브라우저 파서 사용·모드 전환 시 입력창이 예시로 교체됨, PDF 정보는 첫 페이지 크기만(pt→mm ×0.3527), 네거티브는 invert(1)·원본 형식 유지, 정사각 썸네일은 중앙 자르기·400/600/1080, 슬랭 퀴즈는 16문항 중 10개(영어 약어 12+이모지 4)·10초·레벨 3·6·9점 기준, 금연 계산기는 일수×하루 비용(1년·5년은 앞으로의 금액), CSS 그라디언트는 2색·각도 0~360, 레시피는 배율=목표÷원래·소수 둘째 자리, 손익분기점은 ceil(고정비÷공헌이익).

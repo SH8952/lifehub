@@ -3,6 +3,7 @@ import PdfPasswordProtect from "./PdfPasswordProtectClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfPasswordProtectPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-password-protect" />
       <PdfPasswordProtect initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-password-protect" />
       <RelatedTools locale={locale} toolId="pdf-password-protect" />
     </>
   );

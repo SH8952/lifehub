@@ -3,6 +3,7 @@ import NumberBaseballGame from "./NumberBaseballGameClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function NumberBaseballGamePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="number-baseball-game" />
       <NumberBaseballGame initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="number-baseball-game" />
       <RelatedTools locale={locale} toolId="number-baseball-game" />
     </>
   );

@@ -3,6 +3,7 @@ import ClipboardHistoryViewer from "./ClipboardHistoryViewerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function ClipboardHistoryViewerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="clipboard-history-viewer" />
       <ClipboardHistoryViewer initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="clipboard-history-viewer" />
       <RelatedTools locale={locale} toolId="clipboard-history-viewer" />
     </>
   );
