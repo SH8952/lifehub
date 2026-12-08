@@ -3,6 +3,7 @@ import BusinessCardPdf from "./BusinessCardPdfClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function BusinessCardPdfPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="business-card-pdf" />
       <BusinessCardPdf initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="business-card-pdf" />
       <RelatedTools locale={locale} toolId="business-card-pdf" />
     </>
   );

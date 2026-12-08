@@ -334,6 +334,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (3) — 애드센스 준비 보강 3차 (한국어 도구 해설 10개 추가)
+- 배경: 2차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 91개 중 다음 10개(image-zip-download, svg-to-png, image-crop, image-to-gif, find-and-replace, image-mosaic-blur, nightmeal-roulette, whitespace-remover, image-duotone, business-card-pdf)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: ZIP은 필터 6종·JPG 0.9·기본 4종 선택, SVG→PNG는 1~4000px·비율 비연동·PNG 투명, 자르기는 비율 5종·위치 0~100, GIF는 2~10장·100~2000ms(50 단위)·첫 사진 크기 기준·흰 배경, 찾기·바꾸기는 `\b` 단어 단위가 한글에 맞지 않음·`$1` 미해석, 모자이크·블러는 실제로는 블러 0~40px(가장자리 반투명 현상은 Chromium에서 직접 측정: 20px에서 가장자리 알파 약 51%·모서리 약 30%), 야식 룰렛은 11분류×6=66메뉴·균등 추첨, 공백 정리는 처리 순서와 기본 옵션 3종, 듀오톤은 밝기 0.299/0.587/0.114 보간·항상 PNG, 명함 PDF는 html2canvas 4배(1360×756)→90×50mm 이미지 PDF(글자 선택 불가).
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09). 사실·수치 도구가 아니라 출처 링크는 넣지 않음.
+- 발견(수정 안 함): nightmeal-roulette의 ko 기존 설명문이 "치킨부터 떡볶이, 볶음밥…20개 이상"이라고 적혀 있으나 실제 후보는 66개이며 치킨·떡볶이는 없음. 도구 설명문 수정은 사용자 확인 후 진행.
+- 남은 작업: 800자 미만 한국어 도구 81개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep3_before_20261208_151531`.
+
 ## 2026-12-09 (2) — 애드센스 준비 보강 2차 (한국어 도구 해설 10개 추가)
 - 배경: 보강 1차에 이어 사용자가 "이어서 진행"을 지시. 한국어 본문 800자 미만 도구 101개 중 다음 10개(image-text-watermark, pdf-metadata-editor, pdf-bookmark-adder, image-rounded-corners, image-collage-maker, image-vignette, image-pixelate, image-sepia, pdf-extract-text, mock-data-generator)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성(원리·실제 값 예시·주의점·활용). 같은 틀로 보이지 않도록 도구마다 코드를 직접 읽고 실제 동작(수치·제한·출력 형식)을 반영.
 - 반영한 코드 사실 예: 워터마크는 글자 크기=짧은 변의 비율(최소 10px)·한 줄 고정·원본 형식 유지, 둥근 모서리는 짧은 변 기준 0~50%·항상 PNG, 콜라주는 500px 칸·최대 4장·부족하면 순환 배치·JPG, 비네팅은 모서리 불투명도 최대 0.9, 픽셀화는 블록 2~50, 세피아는 sepia(1) 고정, 메타데이터는 키워드 쉼표 입력·수정일 갱신, 북마크는 평면 목록·기존 북마크 교체·쪽 번호 보정, 텍스트 추출은 OCR 없음·`--- 페이지 N ---` 구분(스캔 PDF는 구분선만 나옴), 목 데이터는 1~100개·한글 이름이 이메일에도 들어갈 수 있음.

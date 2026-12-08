@@ -3,6 +3,7 @@ import FindAndReplace from "./FindAndReplaceClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function FindAndReplacePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="find-and-replace" />
       <FindAndReplace initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="find-and-replace" />
       <RelatedTools locale={locale} toolId="find-and-replace" />
     </>
   );

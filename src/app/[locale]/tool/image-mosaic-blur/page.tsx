@@ -3,6 +3,7 @@ import ImageMosaicBlur from "./ImageMosaicBlurClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function ImageMosaicBlurPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-mosaic-blur" />
       <ImageMosaicBlur initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="image-mosaic-blur" />
       <RelatedTools locale={locale} toolId="image-mosaic-blur" />
     </>
   );
