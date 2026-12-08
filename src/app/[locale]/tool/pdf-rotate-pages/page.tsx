@@ -3,6 +3,7 @@ import PdfRotatePages from "./PdfRotatePagesClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfRotatePagesPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-rotate-pages" />
       <PdfRotatePages initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-rotate-pages" />
       <RelatedTools locale={locale} toolId="pdf-rotate-pages" />
     </>
   );

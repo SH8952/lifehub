@@ -3,6 +3,7 @@ import CarInsuranceEstimator from "./CarInsuranceEstimatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function CarInsuranceEstimatorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="car-insurance-estimator" />
       <CarInsuranceEstimator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="car-insurance-estimator" />
       <RelatedTools locale={locale} toolId="car-insurance-estimator" />
     </>
   );

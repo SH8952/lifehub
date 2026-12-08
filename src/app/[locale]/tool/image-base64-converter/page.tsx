@@ -3,6 +3,7 @@ import ImageBase64Converter from "./ImageBase64ConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function ImageBase64ConverterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-base64-converter" />
       <ImageBase64Converter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="image-base64-converter" />
       <RelatedTools locale={locale} toolId="image-base64-converter" />
     </>
   );

@@ -3,6 +3,7 @@ import PomodoroTimer from "./PomodoroTimerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PomodoroTimerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pomodoro-timer" />
       <PomodoroTimer initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pomodoro-timer" />
       <RelatedTools locale={locale} toolId="pomodoro-timer" />
     </>
   );

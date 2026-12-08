@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (7) — 애드센스 준비 보강 7차 (한국어 도구 해설 10개 추가, 출처 4건)
+- 배경: 6차 푸시 완료(커밋 29dc0c5) 후 사용자가 "푸시완료."로 이어서 진행. 800자 미만 한국어 도구 51개 중 다음 10개(heart-rate-zone-calculator, pomodoro-timer, css-box-shadow-generator, car-insurance-estimator, random-number-generator, pdf-rotate-pages, image-base64-converter, image-watermark, image-color-palette, pdf-signature-insert)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: 심박수는 카보넨(220−나이, 5구간 50~100%)·입력 검증 없음, 뽀모도로는 기본 25/5/15분·구간이 끝나도 자동 시작 없음·소리 없음·집중 중 건너뛰기는 완료 횟수 미반영(완료 0 또는 4의 배수에서 누르면 긴 휴식), box-shadow는 X·Y·퍼짐 −50~50·흐림 0~100·한 개 그림자·HEX→rgba, 자동차 보험은 가액×3.5%에 나이·경력·사고 배수(×0.85~1.2 범위)이며 실제 요율 아님, 난수 생성기는 Math.random·중복 없이는 범위 전체를 배열로 만들어 섞음·특수문자 집합 !@#$%^&*()-_=+, PDF 회전은 기존 각도에 가산·유효하지 않은 쪽 번호는 무시·저장명 rotated.pdf, Base64는 data: 접두사 포함 출력·디코딩 저장명 decoded-image.png 고정, 워터마크는 9위치·여백은 긴 변의 3%·글자는 원본 픽셀 기준 한 줄·원본 형식 유지, 색상 추출은 100×100 축소 후 RGB 32단위 그룹 평균·상위 6개, PDF 서명은 서명 패드 전체를 이미지로 삽입·중심 기준 위치(%)·크기 5~80%.
+- 출처(열어서 확인한 것만): heart-rate-zone-calculator → AHA Target Heart Rates(220−나이, 평균 기반 안내), pomodoro-timer → Wikipedia Pomodoro Technique(25분·짧은 휴식·네 번 뒤 긴 휴식), css-box-shadow-generator → MDN box-shadow(값 순서·inset·음수 퍼짐), image-base64-converter → MDN Base64(3바이트→4문자, 약 3분의 1 증가).
+- 발견(수정 안 함): ① image-color-palette FAQ는 「모든 픽셀을 샘플링」이라 하나 실제는 100×100으로 축소한 1만 점. ② image-base64-converter 디코딩 저장 파일이 항상 .png. ③ pomodoro-timer 건너뛰기는 완료 횟수 0에서 긴 휴식으로 이어짐. ④ random-number-generator 중복 없이 모드는 매우 넓은 범위에서 느려질 수 있음. ⑤ pdf-rotate-pages는 유효 쪽이 없어도 파일을 생성. 코드·문구 수정은 사용자 확인 후 진행.
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 41개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep7_before_20261208_160643`.
+
 ## 2026-12-09 (6) — 애드센스 준비 보강 6차 (한국어 도구 해설 10개 추가, 출처 2건)
 - 배경: 5차 푸시 완료 후 사용자가 이어서 진행. 800자 미만 한국어 도구 61개 중 다음 10개(timer-stopwatch, role-assignment-roulette, slug-generator, pdf-thumbnail-extract, tip-calculator, fasting-timer, subnet-calculator, salary-raise-calculator, currency-exchange-fee-compare, pdf-watermark)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: 타이머는 종료 예정 시각 기준·기본 5분·종료 시 문구만(소리 없음), 스톱워치 랩은 구간이 아닌 누적 시간, 역할 룰렛은 이름만 피셔-예이츠로 섞고 역할 순서는 유지·인원이 많으면 「-」, 슬러그는 NFKD 후 영문·숫자만 남겨 한글이 통째로 제거됨, PDF 썸네일은 1쪽만 2배 렌더링·형식은 업로드 시점에 확정, 팁 계산기는 비율 기본 15%·세금 미처리·잘못된 값은 조용히 무시, 단식 타이머는 16/18/20/23시간·비율 버튼을 누르면 시작 시각 초기화·24시간 지나면 저장 삭제, 서브넷 계산기는 /31·/32 사용 가능 호스트 0 표시, 연봉 계산기는 세전·월 인상액 단순 12분할, 환전 비교기는 원화 기준(매매기준율 입력은 계산에 미사용), PDF 워터마크는 Helvetica Bold(영문 전용)·글자 시작점 기준 회전·모든 페이지 적용.
