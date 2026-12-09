@@ -27,7 +27,7 @@ export interface i18nData {
 
 export const data: Record<Locale, i18nData> = {
   ko: {
-    title: "숫자 야구 게임 (업다운)",
+    title: "숫자 야구 게임",
     subtitle: "컴퓨터가 정한 중복 없는 숫자를 추리해서 맞춰보세요. 스트라이크와 볼 힌트를 활용해 보세요!",
     digitsLabel: "자릿수",
     startBtn: "새 게임 시작",
@@ -54,7 +54,7 @@ export const data: Record<Locale, i18nData> = {
     footer: "모든 처리는 로컬에서 즉시 이루어집니다.",
   },
   en: {
-    title: "Number Baseball Game (Up & Down)",
+    title: "Number Baseball Game",
     subtitle: "Guess the computer's secret number with no repeated digits, using strike and ball hints!",
     digitsLabel: "Number of Digits",
     startBtn: "Start New Game",
@@ -81,7 +81,7 @@ export const data: Record<Locale, i18nData> = {
     footer: "All processing happens instantly, locally in your browser.",
   },
   ja: {
-    title: "数字野球ゲーム（アップダウン）",
+    title: "数字野球ゲーム",
     subtitle: "コンピュータが決めた重複のない数字を推理して当ててみましょう。ストライクとボールのヒントで推理しましょう！",
     digitsLabel: "桁数",
     startBtn: "新しいゲームを始める",
@@ -108,7 +108,7 @@ export const data: Record<Locale, i18nData> = {
     footer: "すべての処理はローカルで即座に行われます。",
   },
   es: {
-    title: "Juego de Béisbol Numérico (Arriba y Abajo)",
+    title: "Juego de Béisbol Numérico",
     subtitle: "¡Adivina el número secreto de la computadora (sin dígitos repetidos) usando pistas de strike y ball!",
     digitsLabel: "Número de Dígitos",
     startBtn: "Comenzar Nuevo Juego",

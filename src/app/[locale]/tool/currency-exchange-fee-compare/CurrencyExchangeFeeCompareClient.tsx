@@ -14,7 +14,7 @@ export default function CurrencyExchangeFeeCompare({ initialLocale }: { initialL
   const [baseRate, setBaseRate] = useState(1350);
   const [spread, setSpread] = useState(1.75);
   const [discountRate, setDiscountRate] = useState(90);
-  const [result, setResult] = useState<{ feeNoDiscount: number; feeWithDiscount: number; receivedNoDiscount: number; receivedWithDiscount: number; saved: number } | null>(null);
+  const [result, setResult] = useState<{ feeNoDiscount: number; feeWithDiscount: number; receivedNoDiscount: number; receivedWithDiscount: number; foreignNoDiscount: number | null; foreignWithDiscount: number | null; saved: number } | null>(null);
 
   const calculate = () => {
     const spreadFraction = spread / 100;
@@ -27,10 +27,15 @@ export default function CurrencyExchangeFeeCompare({ initialLocale }: { initialL
     const receivedWithDiscount = amount - feeWithDiscount;
     const saved = feeNoDiscount - feeWithDiscount;
 
-    setResult({ feeNoDiscount, feeWithDiscount, receivedNoDiscount, receivedWithDiscount, saved });
+    // 매매기준율이 0 이하이면 외화 환산은 계산하지 않습니다.
+    const foreignNoDiscount = baseRate > 0 ? receivedNoDiscount / baseRate : null;
+    const foreignWithDiscount = baseRate > 0 ? receivedWithDiscount / baseRate : null;
+
+    setResult({ feeNoDiscount, feeWithDiscount, receivedNoDiscount, receivedWithDiscount, foreignNoDiscount, foreignWithDiscount, saved });
   };
 
   const fmt = (n: number) => Math.round(n).toLocaleString();
+  const fmtForeign = (n: number | null) => (n === null ? "-" : n.toLocaleString(undefined, { maximumFractionDigits: 2 }));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -98,6 +103,14 @@ export default function CurrencyExchangeFeeCompare({ initialLocale }: { initialL
                 <div className="rounded-md bg-indigo-50 p-3">
                   <p className="text-xs text-muted-foreground">{d.withDiscountLabel} — {d.receivedLabel}</p>
                   <p className="font-mono font-medium text-indigo-700">{fmt(result.receivedWithDiscount)}</p>
+                </div>
+                <div className="rounded-md bg-muted/30 p-3">
+                  <p className="text-xs text-muted-foreground">{d.noDiscountLabel} — {d.foreignLabel}</p>
+                  <p className="font-mono font-medium">{fmtForeign(result.foreignNoDiscount)}</p>
+                </div>
+                <div className="rounded-md bg-indigo-50 p-3">
+                  <p className="text-xs text-muted-foreground">{d.withDiscountLabel} — {d.foreignLabel}</p>
+                  <p className="font-mono font-medium text-indigo-700">{fmtForeign(result.foreignWithDiscount)}</p>
                 </div>
               </div>
               <div className="rounded-md bg-green-50 p-3">

@@ -22,6 +22,7 @@ export interface I18nData {
   disclaimer: string;
   footer: string;
   processingMsg: string;
+  inputError: string;
   faq: FAQ[];
 }
 
@@ -43,6 +44,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "본 계산 결과는 참고용입니다. 실제 결제 시 세금, 서비스 요금 등은 별도로 확인하세요.",
     footer: "브라우저에서 100% 처리. 서버로 전송되는 데이터가 없습니다.",
     processingMsg: "팁 계산은 브라우저에서 처리됩니다.",
+    inputError: "결제 금액과 팁 비율은 0 이상의 숫자로, 인원수는 1 이상의 정수로 입력해 주세요.",
     faq: [
       { q: "팁 비율은 보통 얼마가 적당한가요?", a: "국가와 상황에 따라 다르지만, 일반적으로 10~20% 사이가 많이 쓰입니다. 프리셋 버튼으로 빠르게 선택해보세요." },
       { q: "더치페이 계산도 되나요?", a: "네, 인원수를 입력하면 총 결제 금액을 인원수로 나눈 1인당 금액을 함께 보여줍니다." },
@@ -66,6 +68,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "This result is for reference only. Please check taxes and service charges separately when paying.",
     footer: "100% processed in browser. No data is sent to the server.",
     processingMsg: "Tip calculation is processed in your browser.",
+    inputError: "Enter the bill and tip rate as numbers of 0 or more, and the number of people as a whole number of 1 or more.",
     faq: [
       { q: "What is a typical tip rate?", a: "It varies by country and situation, but 10-20% is commonly used. Try the preset buttons for quick selection." },
       { q: "Can it calculate a split bill?", a: "Yes, enter the number of people and it will show the total divided evenly per person." },
@@ -89,6 +92,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "この計算結果は参考用です。実際の支払い時は税金やサービス料などを別途ご確認ください。",
     footer: "ブラウザで100％処理されます。サーバーに送信されるデータはありません。",
     processingMsg: "チップの計算はブラウザで処理されます。",
+    inputError: "お会計とチップ率は0以上の数値、人数は1以上の整数で入力してください。",
     faq: [
       { q: "チップ率は通常どのくらいが適当ですか？", a: "国や状況によって異なりますが、一般的に10～20%がよく使われます。プリセットボタンで素早く選んでみてください。" },
       { q: "割り勘の計算もできますか？", a: "はい、人数を入力すると合計金額を人数で割った1人当たりの金額も表示されます。" },
@@ -112,6 +116,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "Este resultado es solo de referencia. Verifica impuestos y cargos por servicio por separado al pagar.",
     footer: "100% procesado en el navegador. No se envían datos al servidor.",
     processingMsg: "El cálculo de propinas se procesa en tu navegador.",
+    inputError: "Ingresa la cuenta y el porcentaje como números de 0 o más, y las personas como un entero de 1 o más.",
     faq: [
       { q: "¿Cuál es una tasa de propina típica?", a: "Varía según el país y la situación, pero 10-20% es comúnmente usado. Prueba los botones predefinidos para una selección rápida." },
       { q: "¿Puede calcular una cuenta dividida?", a: "Sí, ingresa el número de personas y mostrará el total dividido equitativamente por persona." },

@@ -18,6 +18,7 @@ export interface i18nData {
   withDiscountLabel: string;
   feeLabel: string;
   receivedLabel: string;
+  foreignLabel: string;
   savedByDiscountLabel: string;
   disclaimer: string;
   howTitle: string;
@@ -39,7 +40,8 @@ export const data: Record<Locale, i18nData> = {
     noDiscountLabel: "우대 없음 (기본 환율)",
     withDiscountLabel: "우대 적용",
     feeLabel: "수수료",
-    receivedLabel: "실제 받는 외화 환산액",
+    receivedLabel: "수수료 차감 후 원화 금액",
+    foreignLabel: "받는 외화 (매매기준율로 나눈 값)",
     savedByDiscountLabel: "우대 적용으로 절약한 금액",
     disclaimer: "본 계산은 입력한 매매기준율과 스프레드를 기준으로 한 참고용 추정치이며, 실제 환율과 수수료는 환전 시점과 금융기관(은행/환전소/카드사)에 따라 달라집니다.",
     howTitle: "사용 방법",
@@ -66,7 +68,8 @@ export const data: Record<Locale, i18nData> = {
     noDiscountLabel: "No Discount (Standard Rate)",
     withDiscountLabel: "With Discount",
     feeLabel: "Fee",
-    receivedLabel: "Actual Foreign Currency Received (KRW equivalent)",
+    receivedLabel: "KRW Amount After Fee",
+    foreignLabel: "Foreign Currency Received (divided by base rate)",
     savedByDiscountLabel: "Savings from Discount",
     disclaimer: "This is a reference estimate based on the entered base rate and spread. Actual rates and fees vary by timing and institution.",
     howTitle: "How to Use",
@@ -93,7 +96,8 @@ export const data: Record<Locale, i18nData> = {
     noDiscountLabel: "優待なし（基本レート）",
     withDiscountLabel: "優待適用",
     feeLabel: "手数料",
-    receivedLabel: "実際に受け取る外貨換算額",
+    receivedLabel: "手数料差引後のウォン金額",
+    foreignLabel: "受け取る外貨（基準率で割った値）",
     savedByDiscountLabel: "優待適用で節約した金額",
     disclaimer: "この計算は入力した売買基準率とスプレッドを基準とした参考推定値であり、実際の為替レートと手数料は両替時点と金融機関によって異なります。",
     howTitle: "使用方法",
@@ -120,7 +124,8 @@ export const data: Record<Locale, i18nData> = {
     noDiscountLabel: "Sin Descuento (Tasa Estándar)",
     withDiscountLabel: "Con Descuento",
     feeLabel: "Comisión",
-    receivedLabel: "Monto Recibido (equivalente en KRW)",
+    receivedLabel: "Monto en KRW tras la Comisión",
+    foreignLabel: "Divisa Recibida (dividido por la tasa base)",
     savedByDiscountLabel: "Ahorro por Descuento",
     disclaimer: "Esta es una estimación de referencia según la tasa base y spread introducidos. Las tasas y comisiones reales varían según el momento y la institución.",
     howTitle: "Cómo Usar",

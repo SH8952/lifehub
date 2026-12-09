@@ -20,6 +20,7 @@ export interface i18nData {
   generateButton: string;
   processing: string;
   download: string;
+  errorText: string;
   howTitle: string;
   howSteps: string[];
   faq: FaqItem[];
@@ -43,6 +44,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "워터마크 적용",
     processing: "처리 중...",
     download: "PDF 다운로드",
+    errorText: "워터마크를 넣지 못했습니다. 한글·한자 등은 내장 서체로 표시할 수 없으니 영문, 숫자, 기본 기호로 입력해 주세요.",
     howTitle: "사용 방법",
     howSteps: [
       "PDF 파일을 업로드합니다.",
@@ -72,6 +74,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "Apply Watermark",
     processing: "Processing...",
     download: "Download PDF",
+    errorText: "Could not add the watermark. The built-in font only supports basic Latin letters, numbers and common symbols; please remove other characters.",
     howTitle: "How to Use",
     howSteps: [
       "Upload a PDF file.",
@@ -101,6 +104,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "ウォーターマークを適用",
     processing: "処理中...",
     download: "PDFをダウンロード",
+    errorText: "透かしを追加できませんでした。内蔵フォントは英数字と基本記号のみ対応しているため、日本語などは入力しないでください。",
     howTitle: "使用方法",
     howSteps: [
       "PDFファイルをアップロードします。",
@@ -130,6 +134,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "Aplicar Marca de Agua",
     processing: "Procesando...",
     download: "Descargar PDF",
+    errorText: "No se pudo agregar la marca de agua. La fuente integrada solo admite letras latinas básicas, números y símbolos comunes; elimine otros caracteres.",
     howTitle: "Cómo Usar",
     howSteps: [
       "Sube un archivo PDF.",

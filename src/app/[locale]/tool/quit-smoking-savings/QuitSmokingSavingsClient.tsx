@@ -16,9 +16,13 @@ export default function QuitSmokingSavings({ initialLocale }: { initialLocale: L
 
   const calculate = () => {
     if (!quitDate) return;
-    const quit = new Date(quitDate);
-    const today = new Date();
-    const diffDays = Math.floor((today.getTime() - quit.getTime()) / (1000 * 60 * 60 * 24));
+    // "YYYY-MM-DD"를 UTC 자정이 아닌 사용자 로컬 자정으로 해석해 시간대에 따른 하루 오차를 막습니다.
+    const [qy, qm, qd] = quitDate.split("-").map(Number);
+    if (!qy || !qm || !qd) return;
+    const now = new Date();
+    const quitMid = new Date(qy, qm - 1, qd).getTime();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const diffDays = Math.round((todayMid - quitMid) / (1000 * 60 * 60 * 24));
     if (diffDays < 0) {
       setResult({ error: true });
       return;

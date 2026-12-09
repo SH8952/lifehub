@@ -15,12 +15,18 @@ export default function TipCalculatorClient({ initialLocale }: { initialLocale: 
   const [percent, setPercent] = useState("15");
   const [people, setPeople] = useState("1");
   const [result, setResult] = useState<{ tip: number; total: number; perPerson: number } | null>(null);
+  const [inputError, setInputError] = useState(false);
 
   function handleCalculate() {
     const amt = parseFloat(amount);
     const pct = parseFloat(percent);
-    const ppl = parseInt(people) || 1;
-    if (isNaN(amt) || amt < 0 || isNaN(pct) || pct < 0 || ppl < 1) return;
+    const ppl = Number(people);
+    if (isNaN(amt) || amt < 0 || isNaN(pct) || pct < 0 || !Number.isInteger(ppl) || ppl < 1) {
+      setResult(null);
+      setInputError(true);
+      return;
+    }
+    setInputError(false);
 
     const tip = amt * (pct / 100);
     const total = amt + tip;
@@ -92,6 +98,9 @@ export default function TipCalculatorClient({ initialLocale }: { initialLocale: 
             >
               {d.calculate}
             </button>
+            {inputError && (
+              <p role="alert" className="text-sm text-red-600">{d.inputError}</p>
+            )}
           </div>
 
           {result && (

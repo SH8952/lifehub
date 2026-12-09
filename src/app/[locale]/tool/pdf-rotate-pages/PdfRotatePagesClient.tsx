@@ -37,11 +37,13 @@ export default function PdfRotatePages({ initialLocale }: { initialLocale: Local
   const [isProcessing, setIsProcessing] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [error, setError] = useState("");
 
   const handleFile = async (f: File) => {
     if (f.type !== "application/pdf") return;
     setFile(f);
     setResultUrl("");
+    setError("");
     const bytes = await f.arrayBuffer();
     const doc = await PDFDocument.load(bytes);
     setPageCount(doc.getPageCount());
@@ -56,6 +58,13 @@ export default function PdfRotatePages({ initialLocale }: { initialLocale: Local
 
   const applyRotation = async () => {
     if (!file || !pageCount) return;
+    setError("");
+    const preview = target === "all" ? pageCount : parsePageRange(rangeInput, pageCount).length;
+    if (preview === 0) {
+      setResultUrl("");
+      setError(d.errorNoPages);
+      return;
+    }
     setIsProcessing(true);
     try {
       const bytes = await file.arrayBuffer();
@@ -189,6 +198,8 @@ export default function PdfRotatePages({ initialLocale }: { initialLocale: Local
               </div>
             </CardContent>
           </Card>
+
+          {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
 
           {resultUrl && (
             <a

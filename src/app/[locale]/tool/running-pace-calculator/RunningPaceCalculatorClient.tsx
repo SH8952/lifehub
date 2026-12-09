@@ -8,14 +8,13 @@ import { data, type Locale } from "./data";
 type DistUnit = "km" | "mi";
 
 function formatTime(totalSeconds: number): string {
-  const h = Math.floor(totalSeconds / 3600);
-  const m = Math.floor((totalSeconds % 3600) / 60);
-  const s = Math.round(totalSeconds % 60);
-  const parts = [];
-  if (h > 0) parts.push(`${h}:${String(m).padStart(2, "0")}`);
-  else parts.push(`${m}`);
-  parts.push(String(s).padStart(2, "0"));
-  return h > 0 ? `${parts[0]}:${parts[1]}` : `${m}:${String(s).padStart(2, "0")}`;
+  // 먼저 초 단위로 반올림한 뒤 시·분·초를 나눠, 59.6초가 "0:60"으로 표시되는 일을 막습니다.
+  const total = Math.round(totalSeconds);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const ss = String(s).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
 export default function RunningPaceCalculatorClient({ initialLocale }: { initialLocale: Locale }) {

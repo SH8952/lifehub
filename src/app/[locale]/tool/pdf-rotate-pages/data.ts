@@ -20,6 +20,7 @@ export interface i18nData {
   generateButton: string;
   processing: string;
   download: string;
+  errorNoPages: string;
   howTitle: string;
   howSteps: string[];
   faq: FaqItem[];
@@ -43,6 +44,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "회전 적용하기",
     processing: "처리 중...",
     download: "PDF 다운로드",
+    errorNoPages: "회전할 유효한 페이지 번호가 없습니다. 전체 페이지 수 안의 번호를 입력해 주세요(예: 2, 4-6).",
     howTitle: "사용 방법",
     howSteps: [
       "PDF 파일을 업로드합니다.",
@@ -72,6 +74,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "Apply Rotation",
     processing: "Processing...",
     download: "Download PDF",
+    errorNoPages: "No valid page numbers to rotate. Enter page numbers within the total page count (e.g., 2, 4-6).",
     howTitle: "How to Use",
     howSteps: [
       "Upload a PDF file.",
@@ -101,6 +104,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "回転を適用",
     processing: "処理中...",
     download: "PDFをダウンロード",
+    errorNoPages: "回転できる有効なページ番号がありません。全ページ数の範囲内で入力してください（例：2, 4-6）。",
     howTitle: "使用方法",
     howSteps: [
       "PDFファイルをアップロードします。",
@@ -130,6 +134,7 @@ export const data: Record<Locale, i18nData> = {
     generateButton: "Aplicar Rotación",
     processing: "Procesando...",
     download: "Descargar PDF",
+    errorNoPages: "No hay números de página válidos para rotar. Introduce páginas dentro del total (p. ej., 2, 4-6).",
     howTitle: "Cómo Usar",
     howSteps: [
       "Sube un archivo PDF.",

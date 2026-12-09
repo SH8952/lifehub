@@ -26,7 +26,7 @@ export const data: Record<Locale, i18nData> = {
     howTitle: "사용 방법",
     howSteps: [
       "\"명언 받기\" 버튼을 누릅니다.",
-      "40여 개의 문장 중 하나가 무작위로 표시됩니다.",
+      "준비된 20개의 문장 중 하나가 무작위로 표시됩니다.",
       "다시 누르면 새로운 문장을 받을 수 있습니다.",
       "매일 아침 또는 하루를 마무리할 때 한 번씩 눌러보면 짧은 리추얼처럼 활용할 수 있습니다.",
     ],
@@ -48,7 +48,7 @@ export const data: Record<Locale, i18nData> = {
     howTitle: "How to Use",
     howSteps: [
       "Click \"Get a Quote.\"",
-      "One of over 40 lines is randomly shown.",
+      "One of 20 prepared lines is randomly shown.",
       "Click again for a new line.",
       "Click it once each morning or at the end of the day to turn it into a quick daily ritual.",
     ],
@@ -70,7 +70,7 @@ export const data: Record<Locale, i18nData> = {
     howTitle: "使用方法",
     howSteps: [
       "「名言を受け取る」ボタンを押します。",
-      "40種類以上の文章の中から1つがランダムに表示されます。",
+      "用意された20種類の文章の中から1つがランダムに表示されます。",
       "もう一度押すと新しい文章を受け取れます。",
       "毎朝または一日の終わりに一度押してみると、短いリチュアルとして活用できます。",
     ],
@@ -92,7 +92,7 @@ export const data: Record<Locale, i18nData> = {
     howTitle: "Cómo Usar",
     howSteps: [
       "Haz clic en \"Obtener una Frase.\"",
-      "Se muestra al azar una de más de 40 frases.",
+      "Se muestra al azar una de las 20 frases preparadas.",
       "Haz clic de nuevo para una frase nueva.",
       "Haz clic una vez cada mañana o al final del día para convertirlo en un pequeño ritual diario.",
     ],

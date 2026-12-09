@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { i18n, questions, type BalanceQuestion, type Locale } from "./data";
 
 function shuffle<T>(arr: T[]): T[] {
@@ -16,7 +16,13 @@ export default function BalanceGameClient({ initialLocale }: { initialLocale: Lo
   const locale: Locale = initialLocale;
   const d = i18n(locale);
 
-  const [order, setOrder] = useState<BalanceQuestion[]>(() => shuffle(questions));
+  const [order, setOrder] = useState<BalanceQuestion[]>(questions);
+
+  // 서버와 첫 렌더 결과를 같게 유지(하이드레이션 오류 방지)하려고, 질문 순서 섞기는 화면이 열린 뒤에 합니다.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 마운트 직후 한 번만 질문 순서를 섞는 의도된 패턴
+    setOrder(shuffle(questions));
+  }, []);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<"a" | "b" | null>(null);
 

@@ -38,7 +38,7 @@ export const data: Record<Locale, i18nData> = {
       "원하는 색상을 클릭해 HEX 코드를 복사합니다.",
     ],
     faq: [
-      { q: "색상은 어떤 기준으로 추출되나요?", a: "이미지의 모든 픽셀을 샘플링한 뒤 유사한 색상끼리 그룹화하여 가장 많이 등장한 상위 색상들을 보여줍니다." },
+      { q: "색상은 어떤 기준으로 추출되나요?", a: "이미지를 100×100 크기로 줄여 약 1만 개의 점을 확인한 뒤, 유사한 색상끼리 그룹화하여 가장 많이 등장한 상위 색상들을 보여줍니다." },
       { q: "몇 개의 색상이 추출되나요?", a: "기본적으로 6개의 대표 색상을 팔레트로 보여드립니다." },
       { q: "추출한 색상을 디자인 작업에 쓸 수 있나요?", a: "네, HEX 코드를 복사해 CSS, 디자인 툴, 그림 작업 등 어디서나 바로 사용할 수 있습니다." },
     ],
@@ -61,7 +61,7 @@ export const data: Record<Locale, i18nData> = {
       "Click a color to copy its HEX code.",
     ],
     faq: [
-      { q: "How are the colors extracted?", a: "Every pixel is sampled, similar colors are grouped together, and the most frequent groups are shown as the palette." },
+      { q: "How are the colors extracted?", a: "The image is scaled down to 100×100 (about 10,000 sample points), similar colors are grouped together, and the most frequent groups are shown as the palette." },
       { q: "How many colors are extracted?", a: "By default, 6 representative colors are shown in the palette." },
       { q: "Can I use the extracted colors in my design work?", a: "Yes, copy the HEX codes and use them directly in CSS, design tools, or illustration software." },
     ],
@@ -84,7 +84,7 @@ export const data: Record<Locale, i18nData> = {
       "色をクリックしてHEXコードをコピーします。",
     ],
     faq: [
-      { q: "色はどのような基準で抽出されますか？", a: "画像のすべてのピクセルをサンプリングし、似た色同士をグループ化して最も多く登場した色を表示します。" },
+      { q: "色はどのような基準で抽出されますか？", a: "画像を100×100に縮小して約1万点をサンプリングし、似た色同士をグループ化して最も多く登場した色を表示します。" },
       { q: "いくつの色が抽出されますか？", a: "デフォルトで6つの代表的な色がパレットとして表示されます。" },
       { q: "抽出した色をデザイン作業に使えますか？", a: "はい、HEXコードをコピーしてCSS、デザインツール、イラスト作業などどこでもすぐに使用できます。" },
     ],
@@ -107,7 +107,7 @@ export const data: Record<Locale, i18nData> = {
       "Haz clic en un color para copiar su código HEX.",
     ],
     faq: [
-      { q: "¿Cómo se extraen los colores?", a: "Se muestrean todos los píxeles, se agrupan los colores similares y se muestran los grupos más frecuentes como paleta." },
+      { q: "¿Cómo se extraen los colores?", a: "La imagen se reduce a 100×100 (unos 10 000 puntos de muestra), se agrupan los colores similares y se muestran los grupos más frecuentes como paleta." },
       { q: "¿Cuántos colores se extraen?", a: "Por defecto se muestran 6 colores representativos en la paleta." },
       { q: "¿Puedo usar los colores extraídos en mi trabajo de diseño?", a: "Sí, copia los códigos HEX y úsalos directamente en CSS, herramientas de diseño o software de ilustración." },
     ],

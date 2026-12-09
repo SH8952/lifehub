@@ -6,6 +6,27 @@ import { Card, CardContent } from "@/components/ui/card";
 import { UploadCloud, Copy, Check, Download } from "lucide-react";
 import { data, type Locale } from "./data";
 
+// 디코딩한 이미지의 실제 형식에 맞춰 저장 파일 확장자를 정합니다.
+function extFromDataUrl(url: string): string {
+  const m = /^data:image\/([a-z0-9.+-]+)/i.exec(url);
+  if (!m) return "png";
+  const sub = m[1].toLowerCase();
+  if (sub === "jpeg") return "jpg";
+  if (sub === "svg+xml") return "svg";
+  if (sub === "x-icon" || sub === "vnd.microsoft.icon") return "ico";
+  return sub;
+}
+
+// "data:" 머리말 없이 순수 Base64만 붙여넣은 경우 앞부분(매직 넘버)으로 형식을 추정합니다.
+function guessMimeFromBase64(b64: string): string {
+  if (b64.startsWith("/9j/")) return "image/jpeg";
+  if (b64.startsWith("iVBOR")) return "image/png";
+  if (b64.startsWith("R0lGOD")) return "image/gif";
+  if (b64.startsWith("UklGR")) return "image/webp";
+  if (b64.startsWith("PHN2Zy") || b64.startsWith("PD94bWw")) return "image/svg+xml";
+  return "image/png";
+}
+
 export default function ImageBase64Converter({ initialLocale }: { initialLocale: Locale }) {
   const locale: Locale = initialLocale;
   const t = useTranslations("Tools");
@@ -51,7 +72,7 @@ export default function ImageBase64Converter({ initialLocale }: { initialLocale:
       setDecodeError(false);
       return;
     }
-    const url = trimmed.startsWith("data:") ? trimmed : `data:image/png;base64,${trimmed}`;
+    const url = trimmed.startsWith("data:") ? trimmed : `data:${guessMimeFromBase64(trimmed)};base64,${trimmed}`;
     const img = new Image();
     img.onload = () => {
       setDecodedUrl(url);
@@ -192,7 +213,7 @@ export default function ImageBase64Converter({ initialLocale }: { initialLocale:
                 <img src={decodedUrl} alt="decoded" className="max-h-72 rounded-md object-contain" />
                 <a
                   href={decodedUrl}
-                  download="decoded-image.png"
+                  download={`decoded-image.${extFromDataUrl(decodedUrl)}`}
                   className="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-6 py-2 text-sm font-medium text-white hover:bg-indigo-700"
                 >
                   <Download className="h-4 w-4" />

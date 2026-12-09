@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { UploadCloud, Download, Loader2 } from "lucide-react";
 import { data, type Locale } from "./data";
@@ -18,6 +18,26 @@ export default function PdfThumbnailExtract({ initialLocale }: { initialLocale: 
   const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [format, setFormat] = useState<ImgFormat>("png");
   const [isDragging, setIsDragging] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // 렌더링된 캔버스를 선택한 형식으로 다시 인코딩합니다. JPEG는 투명 배경이 검게 나오지 않도록 흰 배경을 깝니다.
+  const encode = (canvas: HTMLCanvasElement, fmt: ImgFormat) => {
+    if (fmt === "png") return canvas.toDataURL("image/png");
+    const flat = document.createElement("canvas");
+    flat.width = canvas.width;
+    flat.height = canvas.height;
+    const fctx = flat.getContext("2d");
+    if (!fctx) return canvas.toDataURL("image/jpeg", 0.92);
+    fctx.fillStyle = "#ffffff";
+    fctx.fillRect(0, 0, flat.width, flat.height);
+    fctx.drawImage(canvas, 0, 0);
+    return flat.toDataURL("image/jpeg", 0.92);
+  };
+
+  const changeFormat = (f: ImgFormat) => {
+    setFormat(f);
+    if (canvasRef.current) setThumbnailUrl(encode(canvasRef.current, f));
+  };
 
   const handleFile = async (file: File) => {
     if (file.type !== "application/pdf") return;
@@ -41,10 +61,8 @@ export default function PdfThumbnailExtract({ initialLocale }: { initialLocale: 
       if (!ctx) return;
       await page.render({ canvas, canvasContext: ctx, viewport }).promise;
 
-      if (thumbnailUrl) URL.revokeObjectURL(thumbnailUrl);
-      const mime = format === "png" ? "image/png" : "image/jpeg";
-      const dataUrl = canvas.toDataURL(mime, 0.92);
-      setThumbnailUrl(dataUrl);
+      canvasRef.current = canvas;
+      setThumbnailUrl(encode(canvas, format));
     } finally {
       setIsRendering(false);
     }
@@ -134,7 +152,7 @@ export default function PdfThumbnailExtract({ initialLocale }: { initialLocale: 
                       {(["png", "jpeg"] as ImgFormat[]).map((f) => (
                         <button
                           key={f}
-                          onClick={() => setFormat(f)}
+                          onClick={() => changeFormat(f)}
                           className={`rounded-md border px-4 py-2 text-sm uppercase ${format === f ? "bg-indigo-600 text-white" : "bg-white hover:bg-muted"}`}
                         >
                           {f}

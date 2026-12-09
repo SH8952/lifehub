@@ -29,11 +29,13 @@ export default function PdfWatermark({ initialLocale }: { initialLocale: Locale 
   const [isProcessing, setIsProcessing] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [error, setError] = useState("");
 
   const handleFile = (f: File) => {
     if (f.type !== "application/pdf") return;
     setFile(f);
     setResultUrl("");
+    setError("");
   };
 
   const onDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -46,6 +48,7 @@ export default function PdfWatermark({ initialLocale }: { initialLocale: Locale 
   const applyWatermark = async () => {
     if (!file || !text.trim()) return;
     setIsProcessing(true);
+    setError("");
     try {
       const bytes = await file.arrayBuffer();
       const doc = await PDFDocument.load(bytes);
@@ -70,6 +73,10 @@ export default function PdfWatermark({ initialLocale }: { initialLocale: Locale 
       const blob = new Blob([outBytes.slice().buffer], { type: "application/pdf" });
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       setResultUrl(URL.createObjectURL(blob));
+    } catch {
+      // 내장 서체(Helvetica)가 표현하지 못하는 문자를 넣으면 pdf-lib가 예외를 던집니다.
+      setResultUrl("");
+      setError(d.errorText);
     } finally {
       setIsProcessing(false);
     }
@@ -213,6 +220,10 @@ export default function PdfWatermark({ initialLocale }: { initialLocale: Locale 
               </div>
             </CardContent>
           </Card>
+
+          {error && (
+            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>
+          )}
 
           {resultUrl && (
             <a

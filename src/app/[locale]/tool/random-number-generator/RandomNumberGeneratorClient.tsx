@@ -38,7 +38,14 @@ export default function RandomNumberGenerator({ initialLocale }: { initialLocale
         setError(d.errorUniqueRange);
         return;
       }
-      if (unique) {
+      if (unique && rangeSize > 100000 && count <= 1000 && count * 2 <= rangeSize) {
+        // 범위가 매우 넓으면 배열 전체를 만들지 않고, 중복되지 않을 때까지 뽑는 방식으로 처리합니다.
+        const picked = new Set<number>();
+        while (picked.size < count) {
+          picked.add(Math.floor(Math.random() * rangeSize) + min);
+        }
+        setResults(Array.from(picked).map(String));
+      } else if (unique) {
         const pool = Array.from({ length: rangeSize }, (_, i) => min + i);
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));

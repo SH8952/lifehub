@@ -41,7 +41,7 @@ export default function SubnetCalculator({ initialLocale }: { initialLocale: Loc
   }
 
   const totalHosts = Math.pow(2, 32 - cidr);
-  const usableHosts = cidr >= 31 ? 0 : totalHosts - 2;
+  const usableHosts = cidr === 32 ? 1 : cidr === 31 ? 2 : totalHosts - 2; // /31(RFC 3021)은 2개, /32는 호스트 1개
   const firstHost = cidr >= 31 ? networkInt : networkInt + 1;
   const lastHost = cidr >= 31 ? broadcastInt : broadcastInt - 1;
 

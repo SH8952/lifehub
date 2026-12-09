@@ -26,7 +26,7 @@ export const i18nData: Record<Locale, I18nData> = {
     progressLabel: "진행도",
     restart: "다시 시작",
     completeTitle: "모든 질문을 다 풀었어요!",
-    completeSubtitle: "친구에게도 공유하고 어떤 선택을 했는지 비교해보세요",
+    completeSubtitle: "친구와 같은 질문을 풀어 보고 어떤 선택을 했는지 말로 비교해보세요",
     whyBalance: "밸런스 게임이란?",
     balanceExplanation:
       "밸런스 게임은 두 가지 선택지 중 하나를 골라야 하는 가벼운 선택형 게임입니다. 정답은 없으며, 친구나 가족과 함께 서로 어떤 선택을 했는지 이야기하며 즐기는 용도로 만들어졌습니다. 매번 무작위 순서로 문항이 섞여 나오므로 다시 시작할 때마다 새로운 순서로 즐길 수 있습니다.",
@@ -54,7 +54,7 @@ export const i18nData: Record<Locale, I18nData> = {
     progressLabel: "Progress",
     restart: "Restart",
     completeTitle: "You've answered every question!",
-    completeSubtitle: "Share it with friends and compare your choices",
+    completeSubtitle: "Try the same questions with a friend and compare your choices",
     whyBalance: "What is a balance game?",
     balanceExplanation:
       "A balance game is a lighthearted game where you pick one of two options. There are no right or wrong answers — it's meant to be enjoyed with friends or family by comparing what everyone chose. The questions are shuffled into a new random order every time you play.",
@@ -82,7 +82,7 @@ export const i18nData: Record<Locale, I18nData> = {
     progressLabel: "進行度",
     restart: "もう一度始める",
     completeTitle: "すべての質問に答えました!",
-    completeSubtitle: "友達と共有して、どちらを選んだか比べてみましょう",
+    completeSubtitle: "友達にも同じ質問を解いてもらい、どちらを選んだか比べてみましょう",
     whyBalance: "バランスゲームとは?",
     balanceExplanation:
       "バランスゲームは、2つの選択肢のうち1つを選ぶ軽い選択型ゲームです。正解はなく、友達や家族と一緒にどちらを選んだか話しながら楽しむためのものです。毎回ランダムな順序で質問が出題されるので、やり直すたびに新しい順番で楽しめます。",
@@ -110,7 +110,7 @@ export const i18nData: Record<Locale, I18nData> = {
     progressLabel: "Progreso",
     restart: "Reiniciar",
     completeTitle: "¡Has respondido todas las preguntas!",
-    completeSubtitle: "Compártelo con amigos y compara qué elegiste",
+    completeSubtitle: "Prueba las mismas preguntas con un amigo y compara qué elegiste",
     whyBalance: "¿Qué es un juego del equilibrio?",
     balanceExplanation:
       "Un juego del equilibrio es un juego ligero en el que eliges una de dos opciones. No hay respuestas correctas ni incorrectas: está pensado para disfrutarse con amigos o familia comparando lo que cada uno elige. Las preguntas se mezclan en un orden aleatorio nuevo cada vez que juegas.",

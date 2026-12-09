@@ -149,13 +149,13 @@ export const i18nData: Record<Locale, Data> = {
     limitations: "선정된 메뉴는 참고용이며, 실제 영업 여부와 메뉴는 다를 수 있습니다.",
     whyRoulette: "왜 야식 메뉴 룰렛이 필요한가요?",
     explanation:
-      "밤에 뭐 먹지? 야식은 언제나 고민입니다.\n\n야식의 세계는 상상 이상으로 넓습니다! 치킨부터 떡볶이, 볶음밥, 짜장면까지 20개 이상의 야식 메뉴가 준비되어 있습니다.\n\n배고플 때 누군가가 대신 선택해주면 얼마나 좋을까요? 야식 룰렛이 그 역할을 합니다.",
+      "밤에 뭐 먹지? 야식은 언제나 고민입니다.\n\n야식의 세계는 상상 이상으로 넓습니다! 한식, 중식, 일식, 양식, 베트남, 태국, 멕시칸, 인도네시아, 디저트, 음료, 간식까지 11개 분류에 분류마다 6개씩, 모두 66개의 메뉴가 준비되어 있습니다.\n\n배고플 때 누군가가 대신 선택해주면 얼마나 좋을까요? 야식 룰렛이 그 역할을 합니다.",
     footer: "브라우저에서 100% 처리. 서버로 전송되는 데이터가 없습니다.",
     spinning: "돌리는 중...",
     faq: [
       { q: "야식은 몇 시부터인가요?", a: "저녁 식사(보통 6시)가 끝난 후부터 야식으로 봅니다. 보통 9시 이후를 야식의 시간으로 생각합니다." },
       { q: "새벽 식사도 추천되나요?", a: "네, 야식 메뉴는 새벽까지 이어지는 심야 식사의 선택지입니다." },
-      { q: "건강한 야식 옵션이 있을까요?", a: "칼로리가 낮아 가볍게 즐길 수 있는 메뉴도 여러 가지 준비했습니다." },
+      { q: "건강한 야식 옵션이 있을까요?", a: "메뉴에 칼로리 정보는 들어 있지 않습니다. 원하는 분류만 선택해 후보를 좁힌 뒤 뽑아 보세요." },
     ],
   },
   en: {
@@ -171,13 +171,13 @@ export const i18nData: Record<Locale, Data> = {
     limitations: "Selected menus are for reference only. Actual availability and menus may vary.",
     whyRoulette: "Why do you need a late night food roulette?",
     explanation:
-      "What to eat late at night? Late-night meals are always a dilemma.\n\nThe world of late-night food is wide! Over 20 late-night food options including chicken, tteokbokki, fried rice, and jjajangmen are ready.\n\nHow great would it be if someone else chose for you when you're hungry? The late-night food roulette plays that role.",
+      "What to eat late at night? Late-night meals are always a dilemma.\n\nThe world of late-night food is wide! There are 66 menu options in 11 categories (Korean, Chinese, Japanese, Western, Vietnamese, Thai, Mexican, Indonesian, dessert, drinks and snacks), six in each.\n\nHow great would it be if someone else chose for you when you're hungry? The late-night food roulette plays that role.",
     footer: "100% processed in browser. No data is sent to the server.",
     spinning: "Spinning...",
     faq: [
       { q: "What time counts as late night food?", a: "We consider meals after regular dinner (usually 6pm). Usually 9pm onwards is considered late night dining." },
       { q: "Does it include breakfast options?", a: "Yes, late night food includes options that extend into the early morning." },
-      { q: "Are there healthy late night food options?", a: "Yes, we have many lightly enjoyable options with lower calories." },
+      { q: "Are there healthy late night food options?", a: "The menus do not include calorie information. Pick a category to narrow the candidates before you draw." },
     ],
   },
   ja: {
@@ -193,13 +193,13 @@ export const i18nData: Record<Locale, Data> = {
     limitations: "選択されたメニューは参考用です。実際の営業状況やメニューと異なる場合があります。",
     whyRoulette: "なぜ夜食メニュールーレットが必要ですか？",
     explanation:
-      "夜に何を食べていいか？夜食はいつも悩みの種です。\n\n夜食の世界は意外にも広い！チキンから唐揚げ、チャーハン、ジャージャー麺まで20以上の夜食メニューが準備されています。\n\nお腹が空いたとき、誰かが選んでくれたらどれほど楽しいでしょう？夜食ルーレットがその役割を果たします。",
+      "夜に何を食べていいか？夜食はいつも悩みの種です。\n\n夜食の世界は意外にも広い！韓国料理、中華、和食、洋食、ベトナム、タイ、メキシコ、インドネシア、デザート、ドリンク、軽食の11分類に、各6品ずつ、全部で66品のメニューが用意されています。\n\nお腹が空いたとき、誰かが選んでくれたらどれほど楽しいでしょう？夜食ルーレットがその役割を果たします。",
     footer: "ブラウザで100%処理。サーバーに送信されるデータはありません。",
     spinning: "ルーレット中...",
     faq: [
       { q: "夜食は何時からですか？", a: "通常夕食(6時)の後に夜食として見なします。通常9時以降を夜食の時間と見なします。" },
       { q: "朝の食事の選択肢もおすすめされますか？", a: "はい、夜食メニューは深夜まで続く深夜食の選択です。" },
-      { q: "健康的な夜食選択肢はありますか？", a: "はい、カロリーが低く軽く楽しめるメニューを多数準備しています。" },
+      { q: "健康的な夜食選択肢はありますか？", a: "メニューにカロリー情報は含まれていません。分類を選んで候補を絞ってから引いてみてください。" },
     ],
   },
   es: {
@@ -215,13 +215,13 @@ export const i18nData: Record<Locale, Data> = {
     limitations: "Los menús seleccionados son solo de referencia. La disponibilidad y menús reales pueden variar.",
     whyRoulette: "¿Por qué necesitas una ruleta de comida de medianoche?",
     explanation:
-      "¿Qué comer de noche? La comida de medianoche siempre es un dilema.\n\n¡El mundo de la comida de noche es sorprendentemente amplio! Más de 20 opciones incluyen pollo, tteokbokki, arroz frito y jjajangmen.\n\n¿Qué grande sería si alguien más eligiera para ti cuando tienes hambre? La ruleta de comida de noche cumple ese papel.",
+      "¿Qué comer de noche? La comida de medianoche siempre es un dilema.\n\n¡El mundo de la comida de noche es sorprendentemente amplio! Hay 66 opciones en 11 categorías (coreana, china, japonesa, occidental, vietnamita, tailandesa, mexicana, indonesia, postres, bebidas y snacks), seis en cada una.\n\n¿Qué grande sería si alguien más eligiera para ti cuando tienes hambre? La ruleta de comida de noche cumple ese papel.",
     footer: "Procesado 100% en tu navegador. No hay datos enviados al servidor.",
     spinning: "Girando...",
     faq: [
       { q: "¿A qué hora se considera comida de medianoche?", a: "Consideramos comidas después de la cena regular (usualmente 6pm). Generalmente 9pm en adelante se considera cena de noche." },
       { q: "¿Incluye opciones de desayuno?", a: "Sí, las opciones de comida de noche incluyen opciones que se extienden en la madrugada." },
-      { q: "¿Hay opciones de comida de noche saludables?", a: "Sí, tenemos muchas opciones ligeras con menos calorías." },
+      { q: "¿Hay opciones de comida de noche saludables?", a: "Los menús no incluyen información calórica. Elige una categoría para acotar las opciones antes de sortear." },
     ],
   },
 };

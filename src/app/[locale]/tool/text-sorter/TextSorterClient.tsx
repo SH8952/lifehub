@@ -5,6 +5,12 @@ import { useState, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { data, type Locale } from "./data";
 
+// 줄 앞부분의 숫자를 읽습니다. 1,000 · 12,345.6 처럼 천 단위 쉼표가 올바르게 찍힌 숫자는 쉼표를 빼고 읽습니다.
+function parseLeadingNumber(line: string): number {
+  const m = /^\s*[-+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?/.exec(line);
+  return parseFloat(m ? m[0].replace(/,/g, "") : line);
+}
+
 type SortMode = "asc" | "desc" | "numeric" | "length" | "reverse" | "random";
 
 export default function TextSorter({ initialLocale }: { initialLocale: Locale }) {
@@ -33,8 +39,8 @@ export default function TextSorter({ initialLocale }: { initialLocale: Locale })
         break;
       case "numeric":
         arr.sort((a, b) => {
-          const na = parseFloat(a);
-          const nb = parseFloat(b);
+          const na = parseLeadingNumber(a);
+          const nb = parseLeadingNumber(b);
           const aValid = !isNaN(na);
           const bValid = !isNaN(nb);
           if (aValid && bValid) return na - nb;

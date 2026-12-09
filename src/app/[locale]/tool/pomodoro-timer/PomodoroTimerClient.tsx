@@ -56,7 +56,8 @@ export default function PomodoroTimer({ initialLocale }: { initialLocale: Locale
     if (phase === "focus") {
       const newSessions = fromAuto ? sessions + 1 : sessions;
       if (fromAuto) setSessions(newSessions);
-      const next: Phase = newSessions % 4 === 0 ? "longBreak" : "break";
+      // 집중 시간을 끝까지 마쳤을 때(자동 전환)만 4회째마다 긴 휴식으로 넘어가고, 건너뛰기는 항상 짧은 휴식입니다.
+      const next: Phase = fromAuto && newSessions % 4 === 0 ? "longBreak" : "break";
       setPhase(next);
       setRemaining(phaseDuration(next));
     } else {
