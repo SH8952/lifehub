@@ -25,9 +25,18 @@ export default function MarkdownToPdf({ initialLocale }: { initialLocale: Locale
   const handleDownload = async () => {
     if (!previewRef.current) return;
     setIsGenerating(true);
+    const el = previewRef.current;
+    const prevHeight = el.style.height;
+    const prevOverflow = el.style.overflow;
+    // 미리보기 상자는 높이가 고정되어 있어, 그대로 캡처하면 보이는 부분만 PDF에 담긴다.
+    // 캡처하는 동안만 전체 높이로 펼쳐 긴 문서도 모두 담는다.
+    el.style.height = "auto";
+    el.style.overflow = "visible";
     try {
-      await exportElementToPdf(previewRef.current, "document.pdf", { pageFormat, marginMm: 15 });
+      await exportElementToPdf(el, "document.pdf", { pageFormat, marginMm: 15 });
     } finally {
+      el.style.height = prevHeight;
+      el.style.overflow = prevOverflow;
       setIsGenerating(false);
     }
   };

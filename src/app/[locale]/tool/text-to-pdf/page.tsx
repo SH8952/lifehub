@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function TextToPdfPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="text-to-pdf" />
       <TextToPdf initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="text-to-pdf" />
+      <JaCommentary locale={locale} toolId="text-to-pdf" />
       <RelatedTools locale={locale} toolId="text-to-pdf" />
     </>
   );

@@ -79,9 +79,18 @@ export default function CsvToPdf({ initialLocale }: { initialLocale: Locale }) {
   const generatePdf = async () => {
     if (!previewRef.current || rows.length === 0) return;
     setIsProcessing(true);
+    const el = previewRef.current;
+    const prevOverflow = el.style.overflow;
+    const prevWidth = el.style.width;
+    // 열이 많은 표는 미리보기 상자보다 넓어 오른쪽이 잘리므로,
+    // 캡처하는 동안만 표 전체 너비로 펼쳐 모든 열을 담는다(PDF 폭에 맞춰 축소됨).
+    el.style.width = `${el.scrollWidth}px`;
+    el.style.overflow = "visible";
     try {
-      await exportElementToPdf(previewRef.current, "table.pdf", { pageFormat, marginMm: 12 });
+      await exportElementToPdf(el, "table.pdf", { pageFormat, marginMm: 12 });
     } finally {
+      el.style.width = prevWidth;
+      el.style.overflow = prevOverflow;
       setIsProcessing(false);
     }
   };

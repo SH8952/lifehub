@@ -20,6 +20,7 @@
     "gifenc": "^1.0.3",
     "gray-matter": "^4.0.3",
     "html2canvas": "^1.4.1",
+    "html2canvas-pro": "^2.5.0",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.38.0",

@@ -334,6 +334,19 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (21) — PDF 다운로드 오류 수정(6개 도구) + 일본어 해설 8차: PDF·문서 변환 도구 11개
+- 배경: 사용자 요청 「푸시완료. 다음 작업 진행해줘.」→ 8차 진행 중 도구를 직접 시험하다가 문서 변환 도구의 PDF 다운로드 오류를 발견. 사용자에게 알리고 「함께 수정 후 8차 진행」 선택을 받아 진행. 작업 전 백업: `_backups/ja8_before_20261209_1308`(package.json, package-lock.json 포함).
+- 발견·수정 1 (PDF 다운로드 불가): 사이트 색상(oklch)을 PDF 변환 라이브러리 html2canvas 1.4.1이 읽지 못해 마크다운→PDF, 텍스트→PDF, 명함 PDF, 견적서·인보이스 PDF, CSV→PDF 5개(와 html-to-pdf)가 최신 Chrome 계열에서 다운로드되지 않았음(콘솔 오류 「unsupported color function "oklch"」). 호환 라이브러리 html2canvas-pro 2.5.0으로 교체: `src/lib/pdfExport.ts`, `business-card-pdf/BusinessCardPdfClient.tsx`의 import, package.json 의존성 추가, package-lock.json은 html2canvas-pro 항목만 추가(npm ci 드라이런 통과). 6개 도구 모두 다운로드 확인.
+- 수정 2 (명함 PDF 페이지 방향): jsPDF가 [90,50]을 세로(50×90mm)로 만들어 카드 오른쪽이 잘렸음 → orientation: "landscape" 지정. 결과 255.1×141.7pt(90×50mm)로 카드 전체가 들어감.
+- 수정 3 (마크다운→PDF 긴 문서 잘림): 고정 높이 미리보기 상자만 캡처되어 120문단 문서가 8문단(1페이지)으로 잘렸음 → 캡처 동안만 높이 auto·overflow visible로 펼침. 결과 A4 8페이지, Letter 9페이지.
+- 수정 4 (CSV→PDF 열이 많은 표 잘림): 24열 표에서 19열까지만 나왔음 → 캡처 동안 표 전체 너비로 펼침. 결과 24열 전부 포함.
+- 8차 대상 11개(일본어 해설 신규, 약 1,240~1,670자): pdf-extract-text, pdf-page-count, pdf-password-protect, pdf-to-image, pdf-redact, pdf-page-size-converter, markdown-to-pdf, text-to-pdf, business-card-pdf, invoice-pdf-maker, csv-to-pdf. 도구마다 코드를 읽고 실측한 동작만 서술하고, 제목·표·목록·문단 구성을 다르게 작성.
+- 출처(열어서 확인한 Wikipedia 7개 페이지만): Paper size, Business card, Point (typography), PDF, Comma-separated values, Redaction, Markdown. pdf-to-image, text-to-pdf, invoice-pdf-maker는 출처 없이 동작 설명만.
+- 직접 실측한 사실: 가림(redact) 후에도 원문 텍스트가 추출됨(SECRET-NUMBER 900101-1234567 → 그대로 읽힘), 비밀번호 보호는 RC4 40비트(V1/R2, pikepdf로 확인)·Producer가 pdf-lib-plus-encrypt로 바뀜·권한 기본 인쇄 허용·복사 허용·편집 불허, 용지 변환은 가로 A4를 회전 없이 세로 A4 중앙에 축소 배치하고 텍스트가 이미지가 됨(2.8KB→83KB), CSV는 쉼표만 구분(탭은 1열), 문서 PDF들은 모두 이미지 PDF(텍스트 추출 0자), 페이지 경계는 높이로 잘려 행이 반으로 잘릴 수 있음, 명함 PDF 약 3.1MB.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 11페이지: 390px 가로 넘침 없음, 콘솔 오류 0건, 한국어 200. 6개 PDF 다운로드 재확인(파일명·페이지 수·용지 크기).
+- 새로 발견한 사항(수정하지 않고 기록만): ① pdf-extract-text: 이미지뿐인 PDF에서 「텍스트 없음」 안내가 나오지 않고 페이지 제목만 나열됨(안내 문구가 코드에 있으나 표시 조건상 나오지 않음). ② 비밀번호가 걸린 PDF를 pdf-page-count, pdf-extract-text, pdf-to-image에 넣으면 오류 안내 없이 결과가 비어 있음. ③ 문서 PDF 도구들의 페이지 경계가 줄 중간에서 잘릴 수 있음. ④ 비밀번호 보호가 40비트 RC4로 약함. ⑤ 일본어 명함 규격(91×55mm)과 도구 규격(90×50mm)이 다름.
+- 남은 일본어 보강: 약 41개 (9차 12 / 10차 9 / 11차 11 / 12차 9 예정).
+
 ## 2026-12-09 (20) — 6차 발견 3건 수정(14개 도구) + 일본어 해설 7차: 이미지·PDF 도구 12개
 - 배경: 사용자 요청 「푸시완료. 발견한 3건 모두 오류 없이 정상 작동 하도록 수정하고 7차 작업 진행 후 함께 푸시 준비해줘.」
 - 수정 1 (GIF 등 원본 형식 저장 시 확장자·형식 불일치): `blob.type` 기준으로 저장 형식(outType)을 정해 GIF는 PNG 정지 이미지로, JPEG는 jpg, PNG는 png, WebP는 webp로 일관되게 저장. 같은 결함이 6차에서 발견한 9개보다 많아 14개 도구로 범위를 넓혀 수정: image-border-frame, image-brightness-contrast, image-text-watermark, image-vignette, image-pixelate, image-sepia, image-crop, image-mosaic-blur, image-negative-filter, image-exif-strip, image-meme-maker, image-square-thumbnail, image-rotate-filter, image-watermark.

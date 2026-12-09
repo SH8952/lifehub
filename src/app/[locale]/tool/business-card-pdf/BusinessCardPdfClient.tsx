@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, FileDown } from "lucide-react";
@@ -30,7 +30,7 @@ export default function BusinessCardPdf({ initialLocale }: { initialLocale: Loca
     try {
       const canvas = await html2canvas(cardRef.current, { scale: 4, useCORS: true, backgroundColor: "#ffffff" });
       const imgData = canvas.toDataURL("image/png");
-      const doc = new jsPDF({ unit: "mm", format: [90, 50] });
+      const doc = new jsPDF({ unit: "mm", format: [90, 50], orientation: "landscape" });
       doc.addImage(imgData, "PNG", 0, 0, 90, 50);
       doc.save((name ? name.replace(/\s+/g, "_") : "business_card") + ".pdf");
     } finally {

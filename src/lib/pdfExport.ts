@@ -1,10 +1,10 @@
-// 공용 PDF 내보내기 헬퍼 - 브라우저에 렌더링된 DOM 요소를 html2canvas로 캡처해
+// 공용 PDF 내보내기 헬퍼 - 브라우저에 렌더링된 DOM 요소를 html2canvas-pro로 캡처해
 // 여러 페이지로 나눠 jsPDF 문서에 삽입합니다.
 // html2canvas가 실제 브라우저 폰트 렌더링을 그대로 사용하므로, 별도의 폰트 파일을
 // 내려받아 임베드하지 않고도 한국어/일본어/스페인어 등 모든 언어가 정확히 표시됩니다.
 "use client";
 
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 
 export type PdfPageFormat = "a4" | "letter";
