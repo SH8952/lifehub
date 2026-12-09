@@ -334,6 +334,21 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (19) — 일본어 해설 6차: 이미지 편집 도구 12개 (애드센스 일본어 얇은 페이지 보강)
+- 배경: 사용자 요청 「vercel 상태 확인 후 정상이면 6차 진행해줘」. Vercel 확인 결과 lifehub 최근 배포 7건 모두 READY(최신: 비상금·할부 수정 푸시, 커밋 0ba8785). 상시 규칙 「모든 텍스트는 같은 틀·대량 생산 느낌 없이 all custom」에 맞춰 도구마다 제목 방식, 표·목록·문단 형식, 첫 문장 구조를 다르게 구성.
+- 대상 12개(일본어 본문 약 540~600자 → 1,595~1,934자): image-border-frame, image-brightness-contrast, image-text-watermark, image-vignette, image-pixelate, image-sepia, image-zip-download, image-crop, image-to-gif, image-mosaic-blur, image-duotone, image-negative-filter.
+- 작성 방식: 각 도구의 컴포넌트 코드를 읽고 실제 동작(슬라이더 범위·초기값·계산식·출력 형식)만 서술. 예) 테두리: 캔버스=원본+테두리×2, 투명 영역은 테두리 색으로 채워짐 / 비네트: 그라데이션 안쪽 반경=바깥 반경×(1−강도)×0.6, 모서리 농도 최대 90% / 이미지→GIF: 2~10장, 100~2000ms, 첫 장 크기 기준, 코마당 256색, 무한 반복(gifenc 기본값) / ZIP: 6종 중 초기 4종 ON, 전부 JPEG 0.9.
+- 직접 검증한 사실: 투명 캔버스를 JPEG로 저장하면 검정(0,0,0)이 됨, toBlob은 image/gif를 지원하지 않아 PNG로 대체됨(Chromium 실측). 출처는 열어서 확인한 MDN(toBlob·filter·brightness·contrast·blur·invert·sepia)과 Wikipedia(Vignetting·Sepia·Pixelation·Duotone·GIF·Negative·ZIP·Aspect ratio)만 사용.
+- 등록: ja-commentary 로더 12줄 + 각 tool 페이지에 JaCommentary 연결. tool-lastmod는 이미 2026-12-09라 변경 없음.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 없음, 전체 빌드 통과, 일본어 12페이지 390px 가로 넘침 없음, 콘솔 오류 0건, 한국어 12페이지 200, 출처 링크 0~3개 정상 표시(image-text-watermark는 출처 없음).
+- 발견 사항(이번에는 코드 변경 없이 기록만, 수정은 사용자 확인 후):
+  1) 원본 형식을 그대로 쓰는 9개 도구(image-border-frame, image-brightness-contrast, image-text-watermark, image-vignette, image-pixelate, image-sepia, image-crop, image-mosaic-blur, image-negative-filter)에서 WebP를 올리면 WebP 데이터가 .jpg 확장자로, GIF를 올리면 PNG 데이터가 .jpg 확장자로 저장됨(PNG는 정상). 10차에서 수정했던 이미지 3종과 같은 유형.
+  2) image-mosaic-blur(와 ZIP의 blur.jpg): 캔버스 blur 필터 때문에 이미지 가장자리가 반투명해져, 실측(100×100 단색, blur 10px)에서 모서리 알파 69/255. JPEG로 저장하면 가장자리가 어둡게 보일 수 있음.
+  3) image-to-gif: 2번째 이후 이미지가 첫 이미지보다 한 변이라도 크면 가로·세로를 따로 줄여 비율이 틀어짐(코드: dw=min(w,nw), dh=min(h,nh)).
+  해설 문구는 위 3건의 동작을 단정하지 않는 표현으로 썼으므로, 수정해도 해설을 고칠 필요가 거의 없음.
+- 백업: `_backups/ja6_before_20261209_1220`.
+- 남은 일본어 보강: 약 62개 (7차 12 / 8차 11 / 9차 12 / 10차 9 / 11차 11 / 12차 9 예정).
+
 ## 2026-12-09 (18) — 비상금 목표·할부 vs 일시불 비교기 결과 표시 오류 수정 (5차 발견 사항 2건)
 - 배경: 사용자 요청 「발견사항에 대해 오류 없이 정확히 나오도록 수정해줘」. 일본어 해설 작성 중 코드에서 찾은 2건.
 - 수정 1 — emergency-fund-goal: 월 저축 가능액이 0 이하인데 부족액이 남아 있으면 달성 기간이 「0개월」로 표시되던 문제. 이제 기간 대신 「월 저축 가능액을 0보다 크게 입력해 달라」는 안내를 표시. 목표를 이미 달성한 경우는 저축액과 무관하게 달성 표시. 입력 검증 추가(월 생활비 > 0, 목표 개월 수 1~24, 현재 비상금 ≥ 0)하여 범위를 벗어나면 안내만 표시하고 이전 결과는 숨김.

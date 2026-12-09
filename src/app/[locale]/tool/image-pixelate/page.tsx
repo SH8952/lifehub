@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function ImagePixelatePage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-pixelate" />
       <ImagePixelate initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="image-pixelate" />
+      <JaCommentary locale={locale} toolId="image-pixelate" />
       <RelatedTools locale={locale} toolId="image-pixelate" />
     </>
   );
