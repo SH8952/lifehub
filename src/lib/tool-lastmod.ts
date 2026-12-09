@@ -168,7 +168,7 @@ export const toolLastmod: Record<string, string> = {
   "pdf-to-image": "2026-12-09",
   "pdf-to-text-file": "2026-12-09",
   "pdf-watermark": "2026-12-09",
-  "percentage-calculator": "2026-11-26",
+  "percentage-calculator": "2026-12-09",
   "pet-entry-regulation": "2026-11-26",
   "pomodoro-timer": "2026-12-09",
   "poop-dodge": "2026-11-13",

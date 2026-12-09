@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (15) — 일본어 해설 3차 12개 추가
+- 배경: 사용자 요청 「푸시완료. 이어서 진행」 (CMP 제외, 일본어 얇은 페이지 순차 보강).
+- 대상 12개: number-baseball-game, morse-code-converter, image-noise-filter, jwt-generator, text-sorter, image-grayscale, percentage-calculator, balance-game, pdf-watermark, password-strength-checker, pdf-signature-insert, pdf-thumbnail-extract. 한국어 해설과 코드 동작을 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음, 정렬 예시는 영문으로 교체). 출처는 한국어 해설에서 이미 열어 확인한 자료만 7개 도구에 연결(Wikipedia·RFC 7519).
+- 반영: `src/lib/ja-commentary/tools/*.ts` 12개, ja index.ts 로더, 각 page.tsx의 JaCommentary, tool-lastmod 갱신. en/es/ko 영향 없음.
+- 발견·수정: jwt-generator 일본어 표에서 헤더 Base64URL 문자열(공백·하이픈 없는 36자)이 390px 폭에서 가로 넘침(399px)을 만들어, 해당 행을 "eyJhbGci로 시작하는 고정 문자열" 설명으로 바꿈 → 390px 정상(ko/en은 원래 정상).
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 없음, 전체 빌드 통과, 일본어 12개 페이지 본문 약 1,365~1,720자, 390px 가로 넘침 없음, 콘솔 오류 없음, ko 200.
+- 남은 일본어 보강 대상: 약 98개.
+- 백업: `_backups/ja3_before_20261209_0752`.
+
 ## 2026-12-09 (14) — 일본어 해설 2차 12개 추가
 - 배경: 사용자 요청 「푸시완료. 이어서 작업 진행해줘.」 (애드센스 CMP 제외, 일본어 얇은 페이지 순차 보강).
 - 대상 12개: timer-stopwatch, weight-loss-goal-calculator, body-fat-estimator, pomodoro-timer, slug-generator, chaotic-personality-test, balance-game-match, pdf-rotate-pages, pdf-blank-page-insert, pdf-delete-pages, pdf-reorder-pages, images-to-pdf. 한국어 해설과 코드 동작을 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음). 출처는 열어서 확인한 자료만(CDC, Wikipedia, MDN) 4개 도구에 연결.
