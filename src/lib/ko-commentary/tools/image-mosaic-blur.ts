@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Gaussian blur", url: "https://en.wikipedia.org/wiki/Gaussian_blur", note: "가우시안 함수로 각 픽셀의 변환을 계산하는 대표적인 블러 필터 설명" },
+  ],
 };
 
 export default c;

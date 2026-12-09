@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -38,6 +39,7 @@ export default async function DateDiffCalculatorPage({
       <DateDiffCalculator initialLocale={locale as Locale} />
       <RelatedTools locale={locale} toolId="date-diff-calculator" />
       <KoCommentary locale={locale} toolId="date-diff-calculator" />
+      <JaCommentary locale={locale} toolId="date-diff-calculator" />
     </>
   );
 }

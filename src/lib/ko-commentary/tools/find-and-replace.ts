@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "MDN — Regular expressions", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions", note: "문자열의 문자 조합을 찾는 패턴인 정규 표현식의 JavaScript 사용법" },
+  ],
 };
 
 export default c;

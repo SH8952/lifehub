@@ -38,6 +38,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Ovulation", url: "https://en.wikipedia.org/wiki/Ovulation", note: "배란이 난소에서 난자가 방출되는 과정이며 황체형성호르몬(LH) 상승으로 일어난다는 설명" },
+  ],
 };
 
 export default c;

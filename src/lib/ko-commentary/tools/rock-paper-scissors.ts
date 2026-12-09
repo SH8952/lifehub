@@ -47,6 +47,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Rock paper scissors", url: "https://en.wikipedia.org/wiki/Rock_paper_scissors", note: "두 사람이 세 가지 손 모양을 동시에 내는 비전이적 손 게임 설명" },
+  ],
 };
 
 export default c;

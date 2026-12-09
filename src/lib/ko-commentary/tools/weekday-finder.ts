@@ -41,6 +41,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Zeller's congruence", url: "https://en.wikipedia.org/wiki/Zeller%27s_congruence", note: "율리우스력·그레고리력 날짜의 요일을 계산하는 젤러 공식 설명" },
+  ],
 };
 
 export default c;

@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function HeartRateZoneCalculatorPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="heart-rate-zone-calculator" />
       <HeartRateZoneCalculator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="heart-rate-zone-calculator" />
+      <JaCommentary locale={locale} toolId="heart-rate-zone-calculator" />
       <RelatedTools locale={locale} toolId="heart-rate-zone-calculator" />
     </>
   );

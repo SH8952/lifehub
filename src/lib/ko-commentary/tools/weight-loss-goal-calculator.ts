@@ -38,6 +38,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "CDC — Steps for Losing Weight", url: "https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html", note: "일주일에 약 1~2파운드(약 0.5~0.9kg)씩 서서히 줄인 사람이 감량을 유지할 가능성이 높다는 안내" },
+  ],
 };
 
 export default c;

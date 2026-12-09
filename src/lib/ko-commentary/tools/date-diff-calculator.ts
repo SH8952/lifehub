@@ -42,6 +42,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Gregorian calendar", url: "https://en.wikipedia.org/wiki/Gregorian_calendar", note: "4로 나뉘는 해는 윤년이되 400으로 나뉘지 않는 세기 해는 제외한다는 그레고리력 윤년 규칙" },
+  ],
 };
 
 export default c;

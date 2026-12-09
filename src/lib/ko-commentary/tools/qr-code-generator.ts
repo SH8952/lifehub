@@ -50,6 +50,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — QR code", url: "https://en.wikipedia.org/wiki/QR_code", note: "1994년 일본 덴소 웨이브가 개발한 격자형 코드와 리드–솔로몬 오류 정정 설명" },
+  ],
 };
 
 export default c;

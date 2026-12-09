@@ -39,6 +39,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Compound interest", url: "https://en.wikipedia.org/wiki/Compound_interest", note: "복리의 정의와 원금·이율·복리 횟수·기간 변수를 설명한 문서" },
+  ],
 };
 
 export default c;

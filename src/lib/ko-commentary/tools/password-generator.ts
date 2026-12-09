@@ -48,6 +48,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Password strength", url: "https://en.wikipedia.org/wiki/Password_strength", note: "비밀번호 강도가 길이·복잡도·예측 불가능성에 좌우되며 엔트로피(비트)로 측정된다는 설명" },
+  ],
 };
 
 export default c;

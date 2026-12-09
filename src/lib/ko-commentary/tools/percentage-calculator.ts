@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Percentage", url: "https://en.wikipedia.org/wiki/Percentage", note: "퍼센트를 100분의 1 비율로 나타내는 개념(45% = 0.45)을 설명한 문서" },
+  ],
 };
 
 export default c;

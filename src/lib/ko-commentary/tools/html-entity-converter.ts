@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "WHATWG — Named character references", url: "https://html.spec.whatwg.org/multipage/named-characters.html", note: "HTML 이름 문자 참조(예: Aacute;)와 대응하는 코드 포인트를 정리한 표준 문서" },
+  ],
 };
 
 export default c;

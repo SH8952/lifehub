@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Duotone", url: "https://en.wikipedia.org/wiki/Duotone", note: "대비되는 두 색의 하프톤을 겹쳐 이미지를 재현하는 듀오톤 방식 설명" },
+  ],
 };
 
 export default c;

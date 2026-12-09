@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "MDN — Image file type and format guide", url: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types", note: "웹에서 쓰는 이미지 형식(JPEG, PNG, GIF, WebP, AVIF, SVG 등)의 특징과 지원 현황 비교" },
+  ],
 };
 
 export default c;

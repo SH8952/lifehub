@@ -45,6 +45,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Image compression", url: "https://en.wikipedia.org/wiki/Image_compression", note: "이미지 압축을 손실·무손실 방식으로 나누어 JPEG, PNG, GIF 등을 예로 설명한 문서" },
+  ],
 };
 
 export default c;

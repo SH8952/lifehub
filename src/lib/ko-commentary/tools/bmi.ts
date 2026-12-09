@@ -42,6 +42,10 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "WHO — Obesity and overweight", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", note: "성인의 과체중을 BMI 25 이상, 비만을 30 이상으로 정의하는 WHO 설명 (이 도구는 23 기준을 쓰므로 구간이 다릅니다)" },
+    { label: "Wikipedia — Body mass index", url: "https://en.wikipedia.org/wiki/Body_mass_index", note: "BMI를 체중(kg)÷신장(m)²로 정의하고 WHO 분류 구간을 정리한 문서" },
+  ],
 };
 
 export default c;

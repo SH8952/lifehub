@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — PDF", url: "https://en.wikipedia.org/wiki/PDF", note: "PDF 형식의 개요와 표준화 경위를 다룬 문서" },
+  ],
 };
 
 export default c;

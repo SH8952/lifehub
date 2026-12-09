@@ -49,6 +49,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — PDF", url: "https://en.wikipedia.org/wiki/PDF", note: "1993년 어도비가 개발하고 ISO 32000으로 표준화된, 환경에 관계없이 문서를 보여 주는 PDF 형식 설명" },
+  ],
 };
 
 export default c;

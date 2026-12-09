@@ -45,6 +45,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "CommonMark Spec 0.31.2", url: "https://spec.commonmark.org/0.31.2/", note: "마크다운 문법을 모호하지 않게 정의하는 CommonMark 명세" },
+  ],
 };
 
 export default c;

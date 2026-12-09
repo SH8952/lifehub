@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Dots per inch", url: "https://en.wikipedia.org/wiki/Dots_per_inch", note: "DPI가 1인치에 찍히는 점의 수이며 이미지 해상도를 뜻하는 PPI와 구분된다는 설명" },
+  ],
 };
 
 export default c;

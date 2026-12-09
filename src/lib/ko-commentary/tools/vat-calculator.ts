@@ -38,6 +38,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Value-added tax", url: "https://en.wikipedia.org/wiki/Value-added_tax", note: "생산·유통 단계마다 더해진 가치에 매기는 소비세인 부가가치세 설명" },
+  ],
 };
 
 export default c;

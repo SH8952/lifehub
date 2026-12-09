@@ -45,6 +45,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Conversion of units", url: "https://en.wikipedia.org/wiki/Conversion_of_units", note: "환산 계수를 곱해 같은 양을 다른 단위로 바꾸는 단위 변환 설명" },
+  ],
 };
 
 export default c;

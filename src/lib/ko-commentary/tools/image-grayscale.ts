@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Grayscale", url: "https://en.wikipedia.org/wiki/Grayscale", note: "흑백 이미지가 밝기 정보만 담고 보통 8비트 256단계로 저장된다는 설명" },
+  ],
 };
 
 export default c;

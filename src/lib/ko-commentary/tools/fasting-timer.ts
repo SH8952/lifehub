@@ -45,6 +45,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Intermittent fasting", url: "https://en.wikipedia.org/wiki/Intermittent_fasting", note: "단식과 식사 시간을 번갈아 두는 간헐적 단식의 여러 방식을 정리한 문서" },
+  ],
 };
 
 export default c;

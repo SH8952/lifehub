@@ -39,6 +39,10 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Time deposit", url: "https://en.wikipedia.org/wiki/Time_deposit", note: "만기가 정해져 있고 중도 인출 시 불이익이 있는 정기예금의 개념 설명" },
+    { label: "Wikipedia — Interest", url: "https://en.wikipedia.org/wiki/Interest", note: "이자의 개념과 이율 기준 지급 방식을 설명한 문서" },
+  ],
 };
 
 export default c;

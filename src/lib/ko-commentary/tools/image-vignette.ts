@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Vignetting", url: "https://en.wikipedia.org/wiki/Vignetting", note: "이미지 가장자리의 밝기·채도가 중앙보다 낮아지는 비네팅 현상과 의도적 효과로서의 사용 설명" },
+  ],
 };
 
 export default c;

@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — GIF", url: "https://en.wikipedia.org/wiki/GIF", note: "1987년 컴퓨서브가 공개한 GIF가 LZW 무손실 압축, 최대 256색, 여러 프레임 애니메이션을 지원한다는 설명" },
+  ],
 };
 
 export default c;

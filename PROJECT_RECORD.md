@@ -334,6 +334,16 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (13) — 기존 해설 45개 도구 출처 링크 추가 + 일본어 해설 시스템 신설(1차 10개)
+- 배경: 사용자 요청 「애드센스 CMP 제외 나머지 순차 작업」. ① 기존 한국어 해설 도구에 출처 링크 보강 ② 일본어 얇은 페이지 보강.
+- ① 출처 링크: 열어서 내용을 확인한 자료만 45개 도구에 추가(Wikipedia, MDN, WHO, CDC, WHATWG, CommonMark 등). 국가법령정보센터는 본문이 읽히지 않고 국세청은 옛 스냅샷이라 인용하지 않음. bmi는 WHO 기준(25/30)과 도구 기준(23)이 달라 주석에 명시.
+- ② 일본어 해설: 한국어 해설(KoCommentary)과 같은 구조로 `src/lib/ja-commentary/`(types는 ko 것을 공유, index.ts 로더, tools/*.ts)와 `src/components/JaCommentary.tsx`(ja 전용, 일본어 제목 후보·출처 제목, 해시 접두어 jc|)를 신설. 각 도구 page.tsx에서 KoCommentary 바로 뒤에 JaCommentary를 붙이고 tool-lastmod를 갱신. en/es/ko에는 영향 없음.
+- 측정: 일본어 본문(공백 제외)이 800자 미만인 도구 132개(231개 중), 최소 456자. 한국어 해설을 바탕으로 코드 동작에 맞게 일본어로 새로 작성(금액은 통화 기호 없는 숫자로 표기, 한국 제도 설명은 그대로 한국 기준 명시).
+- 1차 10개(가장 얇은 순): savings-goal-reverse-calculator, pregnancy-week-calculator, random-team-divider, trend-slang-quiz, date-diff-calculator, mock-data-generator, name-fortune, water-intake-calculator, duplicate-line-remover, heart-rate-zone-calculator. 일본어 본문 약 460~520자 → 1,250~1,660자.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc·전체 빌드(1,011쪽) 통과, 출처 45개 도구 ko 링크 표시·모바일 390px 가로 넘침 없음·en 미표시, 일본어 10개 페이지 해설 표시·콘솔 오류 없음·en/ko 글자 수 변화 없음.
+- 남은 일본어 보강 대상: 약 122개(한국어 해설이 있는 도구는 번역·보강, 없는 도구는 코드를 읽고 새로 작성).
+- 백업: `_backups/fix12_before_20261209_072445`.
+
 ## 2026-12-09 (12) — 5~8차 미수정 발견 사항 19건 일괄 수정 (사용자 요청 「미수정 항목 순차적으로 작업 진행, 푸시는 한번에」)
 - 배경: 5차~8차 보고의 미수정 항목 19건을 순차 수정. 안내 문구·표시 오류 중심이며, 계산 값이 바뀌는 곳은 환전(외화 환산 추가)·서브넷(/31·/32)·러닝 페이스(초 반올림)·텍스트 정렬(천 단위 쉼표)뿐. 관련 한국어 해설도 동작에 맞게 갱신.
 - ① nightmeal-roulette: 설명·FAQ(4개 언어)를 실제 데이터(11개 카테고리 × 6 = 66개 메뉴, 칼로리 정보 없음)에 맞게 수정. (참고: en 베트남 메뉴에 Bun Bo Hue가 중복되어 있으나 이번에는 변경하지 않음)

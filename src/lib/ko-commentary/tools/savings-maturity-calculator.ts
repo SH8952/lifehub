@@ -40,6 +40,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Interest", url: "https://en.wikipedia.org/wiki/Interest", note: "이자의 개념과 이율 기준 지급 방식을 설명한 문서" },
+  ],
 };
 
 export default c;

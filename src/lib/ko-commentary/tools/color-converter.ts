@@ -44,6 +44,10 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — HSL and HSV", url: "https://en.wikipedia.org/wiki/HSL_and_HSV", note: "색상(각도)·채도·명도로 RGB를 원통형으로 나타내는 HSL·HSV 표현 설명" },
+    { label: "MDN — <color>", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value", note: "CSS에서 색을 키워드, 16진수, rgb(), hsl() 등으로 쓰는 방법을 정리한 문서" },
+  ],
 };
 
 export default c;

@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Sepia (color)", url: "https://en.wikipedia.org/wiki/Sepia_(color)", note: "갑오징어 먹물 색소에서 이름이 온 적갈색과 흑백 사진을 갈색으로 바꾸는 세피아 톤 설명" },
+  ],
 };
 
 export default c;

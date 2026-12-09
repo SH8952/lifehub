@@ -39,6 +39,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Amortization schedule", url: "https://en.wikipedia.org/wiki/Amortization_schedule", note: "상환 회차마다 납입액이 이자와 원금으로 나뉘는 상환표를 설명한 문서" },
+  ],
 };
 
 export default c;

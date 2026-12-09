@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "MDN — SVG: Scalable Vector Graphics", url: "https://developer.mozilla.org/en-US/docs/Web/SVG", note: "SVG를 확대해도 선명한 XML 기반 2차원 벡터 그래픽 형식으로 설명하는 문서" },
+  ],
 };
 
 export default c;

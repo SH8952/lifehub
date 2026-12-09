@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Gratuity", url: "https://en.wikipedia.org/wiki/Gratuity", note: "서비스 요금에 더해 손님이 관례적으로 주는 팁(gratuity)의 개념 설명" },
+  ],
 };
 
 export default c;

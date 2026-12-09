@@ -46,6 +46,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Myers–Briggs Type Indicator", url: "https://en.wikipedia.org/wiki/Myers%E2%80%93Briggs_Type_Indicator", note: "MBTI를 네 가지 이분법으로 16유형을 나누는 자기보고식 설문으로 소개하고 유사과학이라는 비판도 함께 다룬 문서" },
+  ],
 };
 
 export default c;

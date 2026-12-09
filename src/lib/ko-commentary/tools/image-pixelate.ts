@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Pixelation", url: "https://en.wikipedia.org/wiki/Pixelation", note: "비트맵을 너무 크게 보여 줄 때 픽셀이 보이는 현상과 해상도를 낮춰 얼굴 등을 가리는 데 쓰는 기법 설명" },
+  ],
 };
 
 export default c;

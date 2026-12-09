@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Cropping (image)", url: "https://en.wikipedia.org/wiki/Cropping_(image)", note: "사진이나 그림의 바깥쪽 불필요한 영역을 제거하는 자르기 설명" },
+  ],
 };
 
 export default c;

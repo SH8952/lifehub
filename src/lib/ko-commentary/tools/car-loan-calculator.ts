@@ -39,6 +39,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Amortization calculator", url: "https://en.wikipedia.org/wiki/Amortization_calculator", note: "원금, 기간당 이율, 납입 횟수로 매 회 납입액을 구하는 방식을 설명한 문서" },
+  ],
 };
 
 export default c;

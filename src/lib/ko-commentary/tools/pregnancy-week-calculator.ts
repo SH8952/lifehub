@@ -36,6 +36,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Gestational age", url: "https://en.wikipedia.org/wiki/Gestational_age", note: "마지막 생리 시작일을 기준으로 임신 주수를 세는 방식과 네겔레 법칙 설명" },
+  ],
 };
 
 export default c;

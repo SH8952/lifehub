@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Password strength", url: "https://en.wikipedia.org/wiki/Password_strength", note: "비밀번호 강도를 길이·복잡도·예측 불가능성과 엔트로피로 설명한 문서" },
+  ],
 };
 
 export default c;

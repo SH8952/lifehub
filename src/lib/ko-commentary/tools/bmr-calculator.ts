@@ -38,6 +38,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Basal metabolic rate", url: "https://en.wikipedia.org/wiki/Basal_metabolic_rate", note: "기초대사량의 개념과 Harris–Benedict, Mifflin–St Jeor 공식을 다룬 문서" },
+  ],
 };
 
 export default c;

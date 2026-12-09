@@ -44,6 +44,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Negative (photography)", url: "https://en.wikipedia.org/wiki/Negative_(photography)", note: "가장 밝은 부분이 가장 어둡게 나타나는 사진 네거티브의 개념 설명" },
+  ],
 };
 
 export default c;

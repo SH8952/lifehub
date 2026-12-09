@@ -45,6 +45,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "MDN — Slug (Glossary)", url: "https://developer.mozilla.org/en-US/docs/Glossary/Slug", note: "슬러그를 주소 끝에서 페이지를 식별하는 부분으로 정의한 용어 설명" },
+  ],
 };
 
 export default c;

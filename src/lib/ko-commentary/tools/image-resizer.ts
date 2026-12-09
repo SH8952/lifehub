@@ -46,6 +46,9 @@ const c: Commentary = {
       ],
     },
   ],
+  sources: [
+    { label: "Wikipedia — Image scaling", url: "https://en.wikipedia.org/wiki/Image_scaling", note: "디지털 이미지의 크기를 바꾸는 이미지 스케일링 설명" },
+  ],
 };
 
 export default c;
