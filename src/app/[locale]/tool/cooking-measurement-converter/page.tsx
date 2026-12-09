@@ -3,6 +3,7 @@ import CookingMeasurementConverter from "./CookingMeasurementConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,6 +24,7 @@ export default async function CookingMeasurementConverterPage({ params }: { para
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="cooking-measurement-converter" />
       <CookingMeasurementConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="cooking-measurement-converter" />
       <RelatedTools locale={locale} toolId="cooking-measurement-converter" />
     </>
   );

@@ -3,6 +3,7 @@ import LastDigitFortune from "./LastDigitFortuneClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function LastDigitFortunePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="last-digit-fortune" />
       <LastDigitFortune initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="last-digit-fortune" />
       <RelatedTools locale={locale} toolId="last-digit-fortune" />
     </>
   );

@@ -33,7 +33,7 @@ export default function GolfDistanceHandicapCalculatorClient({ initialLocale }: 
     const sr = parseFloat(slopeRating);
     if (!s || !cr || !sr || sr <= 0) return null;
     const differential = ((s - cr) * 113) / sr;
-    const estimate = differential * 0.96;
+    const estimate = differential;
     return {
       differential: Math.round(differential * 10) / 10,
       estimate: Math.round(estimate * 10) / 10,

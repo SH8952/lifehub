@@ -73,6 +73,7 @@ export interface I18nData {
   disclaimer: string;
   footer: string;
   processingMsg: string;
+  invalidDateMsg: string;
   faq: FAQ[];
 }
 
@@ -99,6 +100,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "이 궁합 풀이는 전통 명리학 개념을 참고한 간이 버전이며, 의학적·금융적 조언이 아닙니다. 참고용 목적으로만 사용하세요.",
     footer: "브라우저에서 100% 처리. 서버로 전송되는 데이터가 없습니다.",
     processingMsg: "궁합 계산은 브라우저에서 처리됩니다.",
+    invalidDateMsg: "두 사람의 출생 연도(1900~2100), 월, 일을 올바르게 입력해 주세요. 존재하지 않는 날짜(예: 2월 31일)는 계산할 수 없습니다.",
     faq: [
       { q: "궁합이 중요하다고 믿어야 하나요?", a: "궁합은 두 사람의 관계를 돌아보는 참고용 도구입니다. 과학적으로 입증된 진단이 아니며, 관계의 시작을 응원하는 마음으로 즐기세요." },
       { q: "어떤 기준으로 궁합을 보나요?", a: "전통적으로 생년월일의 간지(干支)와 오행(五行) 관계를 봅니다. 오행의 상생(相生)이 좋다고 여겨집니다." },
@@ -127,6 +129,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "This compatibility reading is a simplified version referencing traditional Korean astrology concepts, and is not a medical or financial diagnosis. For reference purposes only.",
     footer: "100% processed in browser. No data is sent to the server.",
     processingMsg: "Compatibility calculation is processed in your browser.",
+    invalidDateMsg: "Please enter valid birth years (1900–2100), months and days for both people. Dates that do not exist (e.g., February 31) cannot be calculated.",
     faq: [
       { q: "Should I take compatibility seriously?", a: "Compatibility is a reference tool for reflecting on relationships. It is not scientifically proven. Enjoy it as a way to cheer on your relationships." },
       { q: "What criteria are used for compatibility?", a: "Traditionally, the stem-branch (干支) and Five Elements (五行) relationship of birth dates is examined. Mutual generation (相生) is considered favorable." },
@@ -155,6 +158,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "この相性占いは伝統的な命理学の概念を参考にした簡易版であり、医学的・金融的な診断ではありません。参考目的でのみご利用ください。",
     footer: "ブラウザで100％処理されます。サーバーに送信されるデータはありません。",
     processingMsg: "相性の計算はブラウザで処理されます。",
+    invalidDateMsg: "お二人の生年（1900〜2100）、月、日を正しく入力してください。存在しない日付（例：2月31日）は計算できません。",
     faq: [
       { q: "相性を本物として信じるべきですか？", a: "相性は二人の関係を振り返る参考用ツールです。科学的に証明された診断ではありません。関係を応援する気持ちで楽しんでください。" },
       { q: "どのような基準で相性を見るのですか？", a: "伝統的に生年月日の干支と五行の関係を見ます。相生が良いとされています。" },
@@ -183,6 +187,7 @@ const i18nData: Record<Locale, I18nData> = {
     disclaimer: "Esta lectura de compatibilidad es una versión simplificada que referencia conceptos tradicionales de astrología coreana, y no es un diagnóstico médico o financiero. Solo para fines de referencia.",
     footer: "100% procesado en el navegador. No se envían datos al servidor.",
     processingMsg: "El cálculo de compatibilidad se procesa en tu navegador.",
+    invalidDateMsg: "Introduce años (1900–2100), meses y días válidos para ambas personas. No se pueden calcular fechas inexistentes (p. ej., 31 de febrero).",
     faq: [
       { q: "¿Debo tomar la compatibilidad en serio?", a: "La compatibilidad es una herramienta de referencia para reflexionar sobre las relaciones. No está científicamente comprobado. Disfrútalo como una forma de animar tus relaciones." },
       { q: "¿Qué criterios se usan para la compatibilidad?", a: "Tradicionalmente, se examina la relación de tronco-rama (干支) y Cinco Elementos (五行) de las fechas de nacimiento. La generación mutua (相生) se considera favorable." },

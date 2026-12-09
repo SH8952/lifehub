@@ -334,6 +334,30 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (11) — 10차 발견 사항 9건 수정 (사용자 요청 「순차적으로 수정 작업 진행」)
+- 배경: 10차 보고의 발견 사항 9건을 사용자가 수정 요청. 해설 내용도 수정 결과에 맞게 갱신. 결과 값이 바뀌는 항목은 골프 하나뿐이며 나머지는 안내 문구·표시·오류 처리 보강.
+- ① pdf-form-fill: 저장 실패(한글 등 영문 기본 글꼴에 없는 글자) 시 catch로 4개 언어 안내(errorSave) 표시, 결과 링크는 만들지 않음. 한글 글꼴 내장은 파일 크기·구조 변경이 커서 하지 않음.
+- ② last-digit-fortune: 날짜를 UTC(toISOString) 대신 기기 현지 날짜로 계산(FAQ의 「매일 다른 결과」와 일치).
+- ③ water-intake-calculator: 안내문(4개 언어)을 「체중 1kg당 30~40ml, 활동 수준에 따라 다름」으로 수정(계산 값은 그대로).
+- ④ cooking-measurement-converter: 결과 단위를 키(cup, tbsp) 대신 선택한 단위 라벨로 표시. 밀가루 밀도 0.5는 미국 컵(약 120~125g) 기준으로 타당하여 변경하지 않음.
+- ⑤ golf-distance-handicap-calculator: 간이 핸디캡의 0.96 계수 제거(월드 핸디캡 시스템에 없음) → 간이 핸디캡 = 차이값. 해설의 예시·주의사항·출처 설명도 갱신.
+- ⑥ compatibility: 실제 존재하는 날짜만 허용(월별 일수 검증)하고, 입력 오류 시 4개 언어 안내(invalidDateMsg) 표시.
+- ⑦ image-sharpen/noise-filter/grayscale: 저장 확장자를 실제 생성된 blob 형식(png/webp/jpg)에 맞춤.
+- ⑧ pdf-delete-pages: 유효한 번호가 없으면 4개 언어 안내(errorNoPages) 표시.
+- ⑨ pdf-page-numbers: 처리 실패 시 4개 언어 안내(errorProcess) 표시.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc·전체 빌드 통과, 브라우저 테스트로 확장자(png/jpg/webp ×3도구), 궁합 2월 31일 안내→정상 날짜 계산, 골프 23 입력 시 23, 요리 단위 라벨 「g」, 삭제 도구 99 입력 안내·정상 삭제(edited.pdf), 양식 도구 한글 입력 시 안내·영문 입력 시 filled 링크, 페이지 번호 정상 동작 확인.
+- 아직 남은 이전 보고 사항(5차~8차 발견 사항)은 미수정 상태.
+- 백업: `_backups/fix10_before_20261209_061312`.
+
+## 2026-12-09 (10) — 애드센스 준비 보강 10차 (남은 한국어 도구 21개 일괄, 출처 11건)
+- 배경: 9차 푸시 완료(커밋 f5a1c52, 배포 READY 확인) 후 사용자가 「남은 21개는 한번에 진행」을 요청. 800자 미만 한국어 도구 21개(image-sharpen, morse-code-converter, base64-converter, daily-affirmation-generator, password-strength-checker, pdf-delete-pages, pdf-form-fill, pdf-combine-preview, water-intake-calculator, golf-distance-handicap-calculator, cooking-measurement-converter, travel-destination-roulette, birthday-personality, image-noise-filter, pdf-page-numbers, pdf-redact, unicode-info, tarot-card, image-grayscale, compatibility, last-digit-fortune)에 한국어 전용 해설(KoCommentary)을 도구별 직접 작성. 이로써 한국어 얇은 도구 보강 대상(111개) 전부 완료.
+- 반영한 코드 사실 예: 샤픈 커널(가운데 1+4k, 이웃 −k, 슬라이더 0~150), 노이즈(±강도, RGB 동일값), 물 섭취(30/35/40ml×체중), 골프(113mph 기준 비례, 차이값×0.96), 요리 밀도표(설탕 0.85·밀가루 0.5 등), 생일 유형((월×31+일)%12), 타로(날짜 8자리 %22), 궁합(일간 오행 상생 이웃 90/동일 75/그 외 55, 이름은 계산에 미사용), 끝자리 운세(숫자+UTC 날짜 해시 %10), 비밀번호 점수(5개 기준, 흔한 패턴 −2), PDF 도구별 출력 파일명(edited/filled/combined/redacted/numbered-원본).
+- 출처(열어서 확인한 것만): Wikipedia Kernel(image processing), Film grain, Redaction, Morse code(점·선·간격 비율, ITU-R M.1677-1), Handicap(golf)(최근 20라운드 중 최고 8개, 0.96은 예전 USGA 방식), Cooking weights and measures(15mL/5mL, 컵 240·250·236.6mL), Major Arcana(22장), Wuxing(상생 순서); RFC 4648(Base64), RFC 3629·RFC 2781(UTF-8·UTF-16), Mayo Clinic Water(2.7~3.7L 총 수분). NIST SP 800-63B-4는 일부 내용만 확인되어 인용하지 않음.
+- 발견(수정 안 함): ① pdf-form-fill: 한글을 입력하면 pdf-lib 기본 글꼴(WinAnsi)이 인코딩하지 못해 저장 단계에서 오류가 나며(로컬 테스트로 확인) 화면 안내 없이 결과가 만들어지지 않음. ② last-digit-fortune: 날짜를 toISOString()(UTC) 기준으로 읽어 한국에서는 오전 9시에 날짜가 바뀜(FAQ는 「매일」). ③ water-intake-calculator: 안내문은 체중 1kg당 30~35ml라 하나 활동 「높음」은 40ml를 곱함. ④ cooking-measurement-converter: 결과 단위가 한글이 아닌 키(cup, tbsp 등)로 표시되고, 밀가루 밀도 0.5는 참고 표(약 0.7)보다 낮음. ⑤ golf-distance-handicap-calculator: 간이 핸디캡의 0.96 계수는 예전 USGA 방식으로, 현행 월드 핸디캡 시스템과 다름. ⑥ compatibility: 2월 31일처럼 없는 날짜가 걸러지지 않음. ⑦ image-sharpen/noise/grayscale: 원본이 PNG가 아니면(WebP 포함) 파일 확장자가 .jpg로 저장됨. ⑧ pdf-delete-pages: 유효한 번호가 없으면 안내 없이 아무 동작도 하지 않음. ⑨ pdf-page-numbers: 처리 실패 시 콘솔 로그만 남기고 화면 안내가 없음.
+- 변경 파일: 신규 21 + `ko-commentary/index.ts`(로더 21개) + 해당 도구 page.tsx 21개 + `tool-lastmod.ts`(21개 → 2026-12-09).
+- 남은 작업: 기존 해설 도구(약 40개) 출처 링크, 일본어 얇은 페이지(약 155개), CMP(동의 배너) 설정은 사용자 승인 후.
+- 백업: `_backups/adsense-prep10_before_20261209_053333`.
+
 ## 2026-12-09 (9) — 애드센스 준비 보강 9차 (한국어 도구 해설 10개 추가, 출처 2건)
 - 배경: 8차 푸시 완료(커밋 f41d8c7) 후 사용자가 "푸시완료."로 이어서 진행. 800자 미만 한국어 도구 31개 중 다음 10개(pdf-reorder-pages, css-animation-generator, pdf-blank-page-insert, fortune-cookie, would-you-rather, body-fat-estimator, utf8-byte-counter, paint-amount-calculator, text-to-pdf, color-converter)에 한국어 전용 해설(KoCommentary)을 도구별 직접 작성.
 - 반영한 코드 사실 예: 페이지 순서 변경은 위·아래 한 칸 이동·reordered.pdf, CSS 애니메이션은 5종·0.2~5초·ease-in-out 고정, 빈 페이지는 「N쪽 다음」·1~20장·A4/Letter/기존 크기, 운세 쿠키는 날짜(YYYYMMDD)%20, 체지방은 US Navy 둘레 공식·자체 구간, UTF-8은 length/코드 포인트/UTF-8/EUC-KR 추정, 페인트는 수성 10㎡/L·유성 8㎡/L·1평=3.3058㎡, 텍스트→PDF는 이미지 방식(글자 선택 불가), 색상 변환은 6자리 HEX만.

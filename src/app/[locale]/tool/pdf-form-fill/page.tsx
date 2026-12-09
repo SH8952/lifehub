@@ -3,6 +3,7 @@ import PdfFormFill from "./PdfFormFillClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfFormFillPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-form-fill" />
       <PdfFormFill initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-form-fill" />
       <RelatedTools locale={locale} toolId="pdf-form-fill" />
     </>
   );

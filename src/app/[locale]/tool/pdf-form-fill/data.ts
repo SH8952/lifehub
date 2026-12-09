@@ -23,6 +23,7 @@ export interface i18nData {
   faq: FaqItem[];
   disclaimer: string;
   footer: string;
+  errorSave: string;
 }
 
 export const data: Record<Locale, i18nData> = {
@@ -52,6 +53,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "이 도구는 브라우저 내에서만 동작하며 파일을 서버에 저장하지 않습니다.",
     footer: "모든 처리는 로컬에서 즉시 이루어집니다.",
+    errorSave: "저장하지 못했습니다. 한글처럼 영문 기본 글꼴에 없는 글자는 입력칸에 넣을 수 없으니 영문·숫자로 입력하거나, 암호가 걸린 파일이 아닌지 확인해 주세요.",
   },
   en: {
     title: "PDF Form Filler",
@@ -79,6 +81,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "This tool runs entirely in your browser and never stores your file on a server.",
     footer: "All processing happens instantly, locally in your browser.",
+    errorSave: "Could not save. Characters outside the basic Latin font (such as Korean) cannot be placed in fields; use Latin letters and numbers, or check that the file is not password-protected.",
   },
   ja: {
     title: "PDFフォーム入力ツール",
@@ -106,6 +109,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "このツールはブラウザ内でのみ動作し、ファイルをサーバーに保存しません。",
     footer: "すべての処理はローカルで即座に行われます。",
+    errorSave: "保存できませんでした。日本語・韓国語など基本の欧文フォントにない文字は入力欄に入れられません。英数字で入力するか、パスワード保護されていないか確認してください。",
   },
   es: {
     title: "Rellenar Formulario PDF",
@@ -133,5 +137,6 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "Esta herramienta funciona completamente en tu navegador y nunca almacena tu archivo en un servidor.",
     footer: "Todo el procesamiento ocurre instantáneamente, de forma local.",
+    errorSave: "No se pudo guardar. Los caracteres fuera de la fuente latina básica (como el coreano) no pueden ponerse en los campos; usa letras latinas y números, o comprueba que el archivo no esté protegido con contraseña.",
   },
 };

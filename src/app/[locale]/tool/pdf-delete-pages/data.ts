@@ -19,6 +19,7 @@ export interface i18nData {
   processing: string;
   download: string;
   errorAllPages: string;
+  errorNoPages: string;
   howTitle: string;
   howSteps: string[];
   faq: FaqItem[];
@@ -41,6 +42,7 @@ export const data: Record<Locale, i18nData> = {
     processing: "처리 중...",
     download: "PDF 다운로드",
     errorAllPages: "모든 페이지를 삭제할 수는 없습니다. 최소 1페이지는 남겨야 합니다.",
+    errorNoPages: "삭제할 유효한 페이지 번호가 없습니다. 전체 페이지 수 안의 번호를 입력해 주세요(예: 2, 4-6).",
     howTitle: "사용 방법",
     howSteps: [
       "PDF 파일을 업로드합니다.",
@@ -69,6 +71,7 @@ export const data: Record<Locale, i18nData> = {
     processing: "Processing...",
     download: "Download PDF",
     errorAllPages: "You cannot delete every page. At least one page must remain.",
+    errorNoPages: "No valid page numbers to delete. Enter page numbers within the total page count (e.g., 2, 4-6).",
     howTitle: "How to Use",
     howSteps: [
       "Upload a PDF file.",
@@ -97,6 +100,7 @@ export const data: Record<Locale, i18nData> = {
     processing: "処理中...",
     download: "PDFをダウンロード",
     errorAllPages: "すべてのページを削除することはできません。最低1ページは残す必要があります。",
+    errorNoPages: "削除できる有効なページ番号がありません。全ページ数の範囲内で入力してください（例：2, 4-6）。",
     howTitle: "使用方法",
     howSteps: [
       "PDFファイルをアップロードします。",
@@ -125,6 +129,7 @@ export const data: Record<Locale, i18nData> = {
     processing: "Procesando...",
     download: "Descargar PDF",
     errorAllPages: "No puedes eliminar todas las páginas. Debe quedar al menos una.",
+    errorNoPages: "No hay números de página válidos para eliminar. Introduce páginas dentro del total (p. ej., 2, 4-6).",
     howTitle: "Cómo Usar",
     howSteps: [
       "Sube un archivo PDF.",

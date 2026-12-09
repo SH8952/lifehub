@@ -31,6 +31,7 @@ export default function PdfFormFill({ initialLocale }: { initialLocale: Locale }
   const [values, setValues] = useState<Record<string, string | boolean>>({});
   const [flatten, setFlatten] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState("");
   const [resultUrl, setResultUrl] = useState("");
   const [isDragging, setIsDragging] = useState(false);
 
@@ -76,6 +77,7 @@ export default function PdfFormFill({ initialLocale }: { initialLocale: Locale }
   const applyFill = async () => {
     if (!file) return;
     setIsProcessing(true);
+    setError("");
     try {
       const bytes = await file.arrayBuffer();
       const doc = await PDFDocument.load(bytes);
@@ -106,6 +108,9 @@ export default function PdfFormFill({ initialLocale }: { initialLocale: Locale }
       const blob = new Blob([outBytes.slice().buffer], { type: "application/pdf" });
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       setResultUrl(URL.createObjectURL(blob));
+    } catch {
+      setResultUrl("");
+      setError(d.errorSave);
     } finally {
       setIsProcessing(false);
     }
@@ -229,6 +234,7 @@ export default function PdfFormFill({ initialLocale }: { initialLocale: Locale }
                     {isProcessing ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                     {isProcessing ? d.processing : d.generateButton}
                   </button>
+                  {error && <p className="text-sm text-red-500">{error}</p>}
                 </>
               )}
             </CardContent>

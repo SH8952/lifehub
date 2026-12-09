@@ -3,6 +3,7 @@ import ImageSharpen from "./ImageSharpenClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function ImageSharpenPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-sharpen" />
       <ImageSharpen initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="image-sharpen" />
       <RelatedTools locale={locale} toolId="image-sharpen" />
     </>
   );

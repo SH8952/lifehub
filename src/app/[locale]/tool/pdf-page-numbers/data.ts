@@ -25,6 +25,7 @@ export interface i18nData {
   faq: FaqItem[];
   disclaimer: string;
   footer: string;
+  errorProcess: string;
 }
 
 export const data: Record<Locale, i18nData> = {
@@ -66,6 +67,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "⚠️ 페이지 수가 매우 많은 PDF는 처리에 시간이 다소 걸릴 수 있습니다.",
     footer: "브라우저에서 100% 처리. 서버로 전송되는 데이터가 없습니다.",
+    errorProcess: "페이지 번호를 추가하지 못했습니다. 암호가 걸렸거나 손상된 PDF일 수 있으니 잠금을 해제한 파일로 다시 시도해 주세요.",
   },
   en: {
     title: "PDF Page Numbers",
@@ -105,6 +107,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "PDFs with a very large number of pages may take a little longer to process.",
     footer: "100% processed in your browser. No data is sent to any server.",
+    errorProcess: "Could not add page numbers. The PDF may be password-protected or damaged; unlock it and try again.",
   },
   ja: {
     title: "PDFページ番号追加",
@@ -144,6 +147,7 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "⚠️ ページ数が非常に多いPDFは処理に多少時間がかかる場合があります。",
     footer: "ブラウザで100%処理。サーバーに送信されるデータはありません。",
+    errorProcess: "ページ番号を追加できませんでした。パスワード保護または破損したPDFの可能性があります。ロックを解除して再度お試しください。",
   },
   es: {
     title: "Numeración de Páginas PDF",
@@ -183,5 +187,6 @@ export const data: Record<Locale, i18nData> = {
     ],
     disclaimer: "Los PDF con un número muy grande de páginas pueden tardar un poco más en procesarse.",
     footer: "Procesado 100% en tu navegador. No se envian datos a ningún servidor.",
+    errorProcess: "No se pudieron añadir los números de página. El PDF puede estar protegido con contraseña o dañado; desbloquéalo e inténtalo de nuevo.",
   },
 };

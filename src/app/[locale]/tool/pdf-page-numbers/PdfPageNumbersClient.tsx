@@ -23,6 +23,7 @@ export default function PdfPageNumbers({ initialLocale }: { initialLocale: Local
   const [format, setFormat] = useState<Format>("number");
   const [startNumber, setStartNumber] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState("");
   const [resultUrl, setResultUrl] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -44,6 +45,7 @@ export default function PdfPageNumbers({ initialLocale }: { initialLocale: Local
   const handleProcess = async () => {
     if (!file) return;
     setIsProcessing(true);
+    setError("");
     try {
       const bytes = await file.arrayBuffer();
       const doc = await PDFDocument.load(bytes);
@@ -76,6 +78,7 @@ export default function PdfPageNumbers({ initialLocale }: { initialLocale: Local
     } catch (err) {
       console.error(err);
       setResultUrl("");
+      setError(d.errorProcess);
     } finally {
       setIsProcessing(false);
     }
@@ -181,6 +184,7 @@ export default function PdfPageNumbers({ initialLocale }: { initialLocale: Local
                   {isProcessing && <Loader2 className="h-4 w-4 animate-spin" />}
                   {isProcessing ? d.processing : d.process}
                 </button>
+                {error && <p className="text-sm text-red-500">{error}</p>}
                 <button onClick={() => fileInputRef.current?.click()} className="rounded-md border px-4 py-2 text-sm hover:bg-muted">
                   {d.changeFile}
                 </button>

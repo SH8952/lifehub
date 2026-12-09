@@ -57,7 +57,10 @@ export default function PdfDeletePages({ initialLocale }: { initialLocale: Local
   const applyDeletion = async () => {
     if (!file || !pageCount) return;
     const toDelete = parsePageRange(rangeInput, pageCount);
-    if (toDelete.length === 0) return;
+    if (toDelete.length === 0) {
+      setError(d.errorNoPages);
+      return;
+    }
     if (toDelete.length >= pageCount) {
       setError(d.errorAllPages);
       return;

@@ -3,6 +3,7 @@ import ImageNoiseFilter from "./ImageNoiseFilterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function ImageNoiseFilterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-noise-filter" />
       <ImageNoiseFilter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="image-noise-filter" />
       <RelatedTools locale={locale} toolId="image-noise-filter" />
     </>
   );

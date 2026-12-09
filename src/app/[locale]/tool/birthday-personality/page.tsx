@@ -3,6 +3,7 @@ import BirthdayPersonality from "./BirthdayPersonalityClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function BirthdayPersonalityPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="birthday-personality" />
       <BirthdayPersonality initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="birthday-personality" />
       <RelatedTools locale={locale} toolId="birthday-personality" />
     </>
   );

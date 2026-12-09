@@ -143,7 +143,7 @@ export default function CookingMeasurementConverterClient({ initialLocale }: { i
               <ChefHat className="mx-auto mb-2 h-6 w-6 text-orange-600" />
               <p className="text-sm text-muted-foreground">{d.resultLabel}</p>
               <p className="text-3xl font-bold text-orange-700">
-                {result} {d.units.find((u) => u.key === toUnit)?.key}
+                {result} {d.units.find((u) => u.key === toUnit)?.label}
               </p>
             </div>
           )}

@@ -22,7 +22,8 @@ export default function LastDigitFortune({ initialLocale }: { initialLocale: Loc
   const [fortune, setFortune] = useState<string | null>(null);
 
   const check = () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     let hash = 0;
     const seed = String(digit) + today;
     for (let i = 0; i < seed.length; i++) {

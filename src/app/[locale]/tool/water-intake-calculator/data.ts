@@ -39,7 +39,7 @@ export const data: Record<Locale, i18nData> = {
     mlUnit: "ml",
     cupsLabel: "약 500ml 컵 기준",
     cupsUnit: "잔",
-    disclaimer: "⚠️ 본 계산 결과는 일반적인 공식(체중 1kg당 30~35ml)에 기반한 참고용 추정치입니다. 신장 질환 등 수분 제한이 필요한 경우 반드시 의사와 상담하세요.",
+    disclaimer: "⚠️ 본 계산 결과는 일반적인 공식(체중 1kg당 30~40ml, 활동 수준에 따라 다름)에 기반한 참고용 추정치입니다. 신장 질환 등 수분 제한이 필요한 경우 반드시 의사와 상담하세요.",
     howTitle: "사용 방법",
     howSteps: [
       "체중을 입력합니다.",
@@ -65,7 +65,7 @@ export const data: Record<Locale, i18nData> = {
     mlUnit: "ml",
     cupsLabel: "In ~500ml cups",
     cupsUnit: "cups",
-    disclaimer: "⚠️ This result is a reference estimate based on the general formula (30-35ml per kg of body weight). If you have kidney disease or need fluid restriction, consult a doctor.",
+    disclaimer: "⚠️ This result is a reference estimate based on the general formula (30-40ml per kg of body weight, depending on activity level). If you have kidney disease or need fluid restriction, consult a doctor.",
     howTitle: "How to Use",
     howSteps: [
       "Enter your weight.",
@@ -91,7 +91,7 @@ export const data: Record<Locale, i18nData> = {
     mlUnit: "ml",
     cupsLabel: "約500mlカップ基準",
     cupsUnit: "杯",
-    disclaimer: "⚠️ この結果は一般的な公式（体重1kgあたり30〜35ml）に基づく参考用の推定値です。腎臓疾患など水分制限が必要な場合は必ず医師に相談してください。",
+    disclaimer: "⚠️ この結果は一般的な公式（体重1kgあたり30〜40ml、活動量により異なる）に基づく参考用の推定値です。腎臓疾患など水分制限が必要な場合は必ず医師に相談してください。",
     howTitle: "使用方法",
     howSteps: [
       "体重を入力します。",
@@ -117,7 +117,7 @@ export const data: Record<Locale, i18nData> = {
     mlUnit: "ml",
     cupsLabel: "En vasos de ~500ml",
     cupsUnit: "vasos",
-    disclaimer: "⚠️ Este resultado es una estimación de referencia basada en la fórmula general (30-35ml por kg de peso corporal). Consulta a un médico si tienes restricción de líquidos.",
+    disclaimer: "⚠️ Este resultado es una estimación de referencia basada en la fórmula general (30-40ml por kg de peso corporal, según el nivel de actividad). Consulta a un médico si tienes restricción de líquidos.",
     howTitle: "Cómo Usar",
     howSteps: [
       "Introduce tu peso.",

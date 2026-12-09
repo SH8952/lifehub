@@ -67,17 +67,23 @@ export default function CompatibilityClient({ initialLocale }: { initialLocale: 
   const [day2, setDay2] = useState("");
 
   const [result, setResult] = useState<CompatResult | null>(null);
+  const [dateError, setDateError] = useState(false);
 
   function handleCalculate() {
     const y1 = parseInt(year1), m1 = parseInt(month1), dd1 = parseInt(day1);
     const y2 = parseInt(year2), m2 = parseInt(month2), dd2 = parseInt(day2);
 
+    const fail = () => {
+      setResult(null);
+      setDateError(true);
+    };
     for (const v of [y1, m1, dd1, y2, m2, dd2]) {
-      if (isNaN(v)) return;
+      if (isNaN(v)) return fail();
     }
-    if (y1 < 1900 || y1 > 2100 || y2 < 1900 || y2 > 2100) return;
-    if (m1 < 1 || m1 > 12 || m2 < 1 || m2 > 12) return;
-    if (dd1 < 1 || dd1 > 31 || dd2 < 1 || dd2 > 31) return;
+    if (y1 < 1900 || y1 > 2100 || y2 < 1900 || y2 > 2100) return fail();
+    if (m1 < 1 || m1 > 12 || m2 < 1 || m2 > 12) return fail();
+    if (dd1 < 1 || dd1 > new Date(y1, m1, 0).getDate() || dd2 < 1 || dd2 > new Date(y2, m2, 0).getDate()) return fail();
+    setDateError(false);
 
     const elemA = getDayElementIdx(y1, m1, dd1);
     const elemB = getDayElementIdx(y2, m2, dd2);
@@ -167,6 +173,10 @@ export default function CompatibilityClient({ initialLocale }: { initialLocale: 
           >
             {d.calculate}
           </button>
+
+          {dateError && (
+            <p role="alert" className="text-sm text-red-600">{d.invalidDateMsg}</p>
+          )}
 
           {result && (
             <div className="rounded-lg bg-indigo-50 p-6 space-y-5">

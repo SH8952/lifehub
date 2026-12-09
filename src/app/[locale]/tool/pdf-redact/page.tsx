@@ -3,6 +3,7 @@ import PdfRedact from "./PdfRedactClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfRedactPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-redact" />
       <PdfRedact initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-redact" />
       <RelatedTools locale={locale} toolId="pdf-redact" />
     </>
   );

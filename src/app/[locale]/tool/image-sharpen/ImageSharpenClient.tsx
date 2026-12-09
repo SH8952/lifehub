@@ -47,6 +47,7 @@ export default function ImageSharpen({ initialLocale }: { initialLocale: Locale 
   const [originalType, setOriginalType] = useState<string>("");
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
   const [resultUrl, setResultUrl] = useState<string>("");
+  const [outType, setOutType] = useState<string>("");
   const [isDragging, setIsDragging] = useState(false);
   const [intensity, setIntensity] = useState(40);
 
@@ -92,6 +93,7 @@ export default function ImageSharpen({ initialLocale }: { initialLocale: Locale 
         const url = URL.createObjectURL(blob);
         resultUrlRef.current = url;
         setResultUrl(url);
+        setOutType(blob.type);
       },
       mime,
       0.92
@@ -111,7 +113,8 @@ export default function ImageSharpen({ initialLocale }: { initialLocale: Locale 
     if (file) handleFile(file);
   };
 
-  const outExt = (originalType || "image/jpeg") === "image/png" ? "png" : "jpg";
+  const finalType = outType || originalType || "image/jpeg";
+  const outExt = finalType === "image/png" ? "png" : finalType === "image/webp" ? "webp" : "jpg";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
