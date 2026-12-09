@@ -334,6 +334,17 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (17) — 일본어 해설 5차 12개 추가 (한국어 해설 없는 도구 2개는 코드 기반 신규 작성)
+- 배경: 사용자 요청 「푸시완료.」 후 이어서 진행(CMP 제외, 일본어 얇은 페이지 순차 보강). 상시 규칙 「모든 텍스트는 같은 틀·대량 생산 느낌 없이 all custom」에 맞춰 도구마다 제목 방식(고정/자동 변주)·표/목록/문단 형식·첫 문장 구조를 다르게 구성.
+- 대상 12개: emergency-fund-goal, installment-vs-lumpsum(한국어 해설 없음 → 코드를 읽고 일본어로 신규 작성), image-rounded-corners, pdf-combine-preview, mbti-simple-test, pdf-page-numbers, lorem-ipsum-generator, tarot-card, text-stats, pdf-form-fill, image-collage-maker, fasting-timer.
+- 코드·로케일 확인: 일본어 카드명(22장)·MBTI 질문은 로케일별 데이터로 존재함을 확인. tarot-card는 연월일 숫자를 22로 나눈 나머지라 월·연이 바뀌면 순서가 건너뛰므로 한국어 해설의 「22일 주기」 표현을 일본어에서는 「같은 달 안에서 1일에 1장씩 진행」으로 정정. text-stats는 문장 구분이 ASCII `. ? !`뿐이고 단어 수·읽기 시간이 공백 기준이라 일본어 글은 문장 1·단어 1·읽기 1분으로 나온다는 점을 주의 사항에 명시(예시 수치는 코드와 동일한 계산으로 검증). installment-vs-lumpsum은 수수료 `원금 × 연이율 × (회차+1) ÷ 24`, 일시불 `원금 × (1 − 할인율)`이라 수수료율·할인율이 모두 0일 때만 같은 금액(분할로 표시)이고 그 외에는 항상 일시불이 적다는 점을 명시(예시 수치는 계산 검증).
+- 출처: 한국어 해설에서 이미 열어 확인한 자료만 4개 도구에 연결(Wikipedia 3, Wikipedia MBTI 포함).
+- 반영: `src/lib/ja-commentary/tools/*.ts` 12개, ja index.ts 로더, 각 page.tsx의 JaCommentary(한국어 해설이 없는 2개 도구는 클라이언트 컴포넌트 바로 뒤에 삽입), tool-lastmod 갱신. en/es/ko에는 표시되지 않음을 확인.
+- 발견 사항(미수정, 사용자 확인 필요): ① emergency-fund-goal: 월 저축 가능액이 0 이하이고 부족액이 남아 있어도 달성 기간이 「0개월」로 표시됨(달성 아님). ② installment-vs-lumpsum: 현금 보유의 가치(기회비용)는 계산에 없고 총지불액만 비교.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 없음, 전체 빌드 통과, 일본어 12개 페이지 본문 약 1,500~1,890자, 390px 가로 넘침 없음, 콘솔 오류 없음, ko 200.
+- 남은 일본어 보강 대상: 약 74개.
+- 백업: `_backups/ja5_before_20261209_1129`.
+
 ## 2026-12-09 (16) — 일본어 해설 4차 12개 추가
 - 배경: 사용자 요청 「진행해줘」 (CMP 제외, 일본어 얇은 페이지 순차 보강). 같은 날 접수한 상시 규칙 「모든 가이드·도구 등의 텍스트는 같은 틀·대량 생산 느낌이 없도록 all custom」에 맞춰, 도구마다 섹션 제목 방식(고정 제목/자동 변주)과 표·목록·문단 형식, 첫 문장 구조를 다르게 구성.
 - 대상 12개: rock-paper-scissors, image-color-palette, random-number-generator, image-meme-maker, image-sharpen, birthday-compatibility, simple-checklist-maker, role-assignment-roulette, utf8-byte-counter, pdf-to-text-file, lunch-roulette, pdf-compress. 한국어 해설과 코드 동작 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음).

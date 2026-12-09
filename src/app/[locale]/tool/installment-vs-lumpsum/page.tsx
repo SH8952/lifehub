@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import InstallmentVsLumpsum from "./InstallmentVsLumpsumClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function InstallmentVsLumpsumPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="installment-vs-lumpsum" />
       <InstallmentVsLumpsum initialLocale={locale as Locale} />
+      <JaCommentary locale={locale} toolId="installment-vs-lumpsum" />
       <RelatedTools locale={locale} toolId="installment-vs-lumpsum" />
     </>
   );

@@ -5,6 +5,7 @@ import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -94,6 +95,7 @@ export default async function TarotCardPage({
 
     </div>
       <KoCommentary locale={locale} toolId="tarot-card" />
+      <JaCommentary locale={locale} toolId="tarot-card" />
       <RelatedTools locale={locale} toolId="tarot-card" />
     </>
   );

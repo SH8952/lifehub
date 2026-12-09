@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import EmergencyFundGoal from "./EmergencyFundGoalClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function EmergencyFundGoalPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="emergency-fund-goal" />
       <EmergencyFundGoal initialLocale={locale as Locale} />
+      <JaCommentary locale={locale} toolId="emergency-fund-goal" />
       <RelatedTools locale={locale} toolId="emergency-fund-goal" />
     </>
   );
