@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function RockPaperScissorsPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="rock-paper-scissors" />
       <RockPaperScissors initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="rock-paper-scissors" />
+      <JaCommentary locale={locale} toolId="rock-paper-scissors" />
       <RelatedTools locale={locale} toolId="rock-paper-scissors" />
     </>
   );

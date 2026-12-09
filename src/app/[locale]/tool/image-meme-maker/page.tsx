@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function ImageMemeMakerPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-meme-maker" />
       <ImageMemeMaker initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="image-meme-maker" />
+      <JaCommentary locale={locale} toolId="image-meme-maker" />
       <RelatedTools locale={locale} toolId="image-meme-maker" />
     </>
   );

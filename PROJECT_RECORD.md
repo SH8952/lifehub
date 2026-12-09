@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (16) — 일본어 해설 4차 12개 추가
+- 배경: 사용자 요청 「진행해줘」 (CMP 제외, 일본어 얇은 페이지 순차 보강). 같은 날 접수한 상시 규칙 「모든 가이드·도구 등의 텍스트는 같은 틀·대량 생산 느낌이 없도록 all custom」에 맞춰, 도구마다 섹션 제목 방식(고정 제목/자동 변주)과 표·목록·문단 형식, 첫 문장 구조를 다르게 구성.
+- 대상 12개: rock-paper-scissors, image-color-palette, random-number-generator, image-meme-maker, image-sharpen, birthday-compatibility, simple-checklist-maker, role-assignment-roulette, utf8-byte-counter, pdf-to-text-file, lunch-roulette, pdf-compress. 한국어 해설과 코드 동작 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음).
+- 로케일별 데이터 확인: lunch-roulette는 일본어 데이터가 한국어와 달라(일본어 12개 카테고리 합계 92개, 한국어는 94개) 일본어 코드 기준 수치로 작성. role-assignment-roulette 기본 역할 6개(일본어 표기)도 코드로 확인. 출처는 한국어 해설에서 이미 열어 확인한 자료만 4개 도구에 연결(Wikipedia, RFC 3629).
+- 반영: `src/lib/ja-commentary/tools/*.ts` 12개, ja index.ts 로더, 각 page.tsx의 JaCommentary, tool-lastmod 갱신. en/es/ko 영향 없음.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 없음, 전체 빌드 통과, 일본어 12개 페이지 본문 약 1,335~1,700자, 390px 가로 넘침 없음, 콘솔 오류 없음, ko 200.
+- 남은 일본어 보강 대상: 약 86개(한국어 해설이 없는 도구는 코드를 읽고 새로 작성).
+- 백업: `_backups/ja4_before_20261209_0759`.
+
 ## 2026-12-09 (15) — 일본어 해설 3차 12개 추가
 - 배경: 사용자 요청 「푸시완료. 이어서 진행」 (CMP 제외, 일본어 얇은 페이지 순차 보강).
 - 대상 12개: number-baseball-game, morse-code-converter, image-noise-filter, jwt-generator, text-sorter, image-grayscale, percentage-calculator, balance-game, pdf-watermark, password-strength-checker, pdf-signature-insert, pdf-thumbnail-extract. 한국어 해설과 코드 동작을 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음, 정렬 예시는 영문으로 교체). 출처는 한국어 해설에서 이미 열어 확인한 자료만 7개 도구에 연결(Wikipedia·RFC 7519).

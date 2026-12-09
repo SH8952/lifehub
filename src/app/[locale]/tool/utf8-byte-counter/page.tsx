@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function Utf8ByteCounterPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="utf8-byte-counter" />
       <Utf8ByteCounter initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="utf8-byte-counter" />
+      <JaCommentary locale={locale} toolId="utf8-byte-counter" />
       <RelatedTools locale={locale} toolId="utf8-byte-counter" />
     </>
   );

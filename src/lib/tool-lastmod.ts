@@ -148,7 +148,7 @@ export const toolLastmod: Record<string, string> = {
   "pdf-blank-page-insert": "2026-12-09",
   "pdf-bookmark-adder": "2026-12-09",
   "pdf-combine-preview": "2026-12-09",
-  "pdf-compress": "2026-11-26",
+  "pdf-compress": "2026-12-09",
   "pdf-delete-pages": "2026-12-09",
   "pdf-duplicate-page": "2026-12-09",
   "pdf-extract-text": "2026-12-09",

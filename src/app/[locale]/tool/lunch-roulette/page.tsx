@@ -4,6 +4,7 @@ import { i18nData, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function LunchRoulettePage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="lunch-roulette" />
       <LunchRoulette initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="lunch-roulette" />
+      <JaCommentary locale={locale} toolId="lunch-roulette" />
       <RelatedTools locale={locale} toolId="lunch-roulette" />
     </>
   );

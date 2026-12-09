@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function ImageColorPalettePage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-color-palette" />
       <ImageColorPalette initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="image-color-palette" />
+      <JaCommentary locale={locale} toolId="image-color-palette" />
       <RelatedTools locale={locale} toolId="image-color-palette" />
     </>
   );
