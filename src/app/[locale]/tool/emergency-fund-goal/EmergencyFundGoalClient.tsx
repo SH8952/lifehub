@@ -14,13 +14,26 @@ export default function EmergencyFundGoal({ initialLocale }: { initialLocale: Lo
   const [targetMonths, setTargetMonths] = useState(6);
   const [currentSavings, setCurrentSavings] = useState(2000000);
   const [monthlySaving, setMonthlySaving] = useState(300000);
-  const [result, setResult] = useState<{ goal: number; remaining: number; monthsNeeded: number } | null>(null);
+  const [result, setResult] = useState<{ goal: number; remaining: number; monthsNeeded: number; canCompute: boolean } | null>(null);
+  const [error, setError] = useState("");
 
   const calculate = () => {
+    const valid =
+      Number.isFinite(monthlyExpense) && monthlyExpense > 0 &&
+      Number.isFinite(targetMonths) && targetMonths >= 1 && targetMonths <= 24 &&
+      Number.isFinite(currentSavings) && currentSavings >= 0 &&
+      Number.isFinite(monthlySaving);
+    if (!valid) {
+      setError(d.errorInvalid);
+      setResult(null);
+      return;
+    }
+    setError("");
     const goal = monthlyExpense * targetMonths;
     const remaining = Math.max(0, goal - currentSavings);
+    const canCompute = remaining === 0 || monthlySaving > 0;
     const monthsNeeded = remaining > 0 && monthlySaving > 0 ? Math.ceil(remaining / monthlySaving) : 0;
-    setResult({ goal, remaining, monthsNeeded });
+    setResult({ goal, remaining, monthsNeeded, canCompute });
   };
 
   const fmt = (n: number) => Math.round(n).toLocaleString();
@@ -72,6 +85,10 @@ export default function EmergencyFundGoal({ initialLocale }: { initialLocale: Lo
             {d.calculateBtn}
           </button>
 
+          {error && (
+            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p>
+          )}
+
           {result && (
             <div className="space-y-2">
               <p className="text-sm font-medium">{d.resultLabel}</p>
@@ -87,6 +104,8 @@ export default function EmergencyFundGoal({ initialLocale }: { initialLocale: Lo
               </div>
               {result.remaining === 0 ? (
                 <p className="rounded-md bg-green-50 p-3 text-sm font-medium text-green-700">{d.alreadyReachedMsg}</p>
+              ) : !result.canCompute ? (
+                <p className="rounded-md bg-amber-50 p-3 text-sm font-medium text-amber-800">{d.needSavingMsg}</p>
               ) : (
                 <div className="rounded-md bg-indigo-50 p-3">
                   <p className="text-xs text-muted-foreground">{d.monthsNeededLabel}</p>

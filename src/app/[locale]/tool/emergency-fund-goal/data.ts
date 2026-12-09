@@ -19,6 +19,8 @@ export interface i18nData {
   monthsNeededLabel: string;
   monthsUnit: string;
   alreadyReachedMsg: string;
+  errorInvalid: string;
+  needSavingMsg: string;
   howTitle: string;
   howSteps: string[];
   faq: FaqItem[];
@@ -41,6 +43,8 @@ export const data: Record<Locale, i18nData> = {
     monthsNeededLabel: "목표 달성까지 소요 기간",
     monthsUnit: "개월",
     alreadyReachedMsg: "🎉 이미 목표를 달성했습니다!",
+    errorInvalid: "입력값을 확인해 주세요. 월 생활비는 0보다 커야 하고, 목표 개월 수는 1~24 사이, 현재 비상금은 0 이상이어야 합니다.",
+    needSavingMsg: "추가로 모아야 할 금액이 남아 있습니다. 월 저축 가능액을 0보다 크게 입력하면 목표 달성 기간을 계산할 수 있습니다.",
     howTitle: "사용 방법",
     howSteps: [
       "월 생활비와 목표로 하는 개월 수(보통 3~6개월)를 입력합니다.",
@@ -68,6 +72,8 @@ export const data: Record<Locale, i18nData> = {
     monthsNeededLabel: "Time to Reach Goal",
     monthsUnit: "months",
     alreadyReachedMsg: "🎉 You've already reached your goal!",
+    errorInvalid: "Please check your input. Monthly expenses must be greater than 0, target months must be between 1 and 24, and current savings must be 0 or more.",
+    needSavingMsg: "You still have an amount left to save. Enter a monthly saving amount greater than 0 to calculate how long it will take.",
     howTitle: "How to Use",
     howSteps: [
       "Enter your monthly expenses and target months (usually 3-6).",
@@ -95,6 +101,8 @@ export const data: Record<Locale, i18nData> = {
     monthsNeededLabel: "目標達成までの期間",
     monthsUnit: "か月",
     alreadyReachedMsg: "🎉 すでに目標を達成しています！",
+    errorInvalid: "入力値を確認してください。月の生活費は0より大きく、目標月数は1〜24の間、現在の緊急資金は0以上である必要があります。",
+    needSavingMsg: "まだ追加で貯める金額が残っています。月の貯蓄可能額を0より大きく入力すると、目標達成までの期間を計算できます。",
     howTitle: "使用方法",
     howSteps: [
       "月の生活費と目標月数（通常3〜6か月）を入力します。",
@@ -122,6 +130,8 @@ export const data: Record<Locale, i18nData> = {
     monthsNeededLabel: "Tiempo para Alcanzar la Meta",
     monthsUnit: "meses",
     alreadyReachedMsg: "🎉 ¡Ya alcanzaste tu meta!",
+    errorInvalid: "Revisa los datos. Los gastos mensuales deben ser mayores que 0, los meses objetivo deben estar entre 1 y 24 y los ahorros actuales deben ser 0 o más.",
+    needSavingMsg: "Todavía falta dinero por ahorrar. Introduce un ahorro mensual mayor que 0 para calcular cuánto tiempo tardarás.",
     howTitle: "Cómo Usar",
     howSteps: [
       "Introduce tus gastos mensuales y meses objetivo (normalmente 3-6).",

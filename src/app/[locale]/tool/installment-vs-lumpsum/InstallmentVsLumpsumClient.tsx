@@ -14,16 +14,30 @@ export default function InstallmentVsLumpsum({ initialLocale }: { initialLocale:
   const [installmentMonths, setInstallmentMonths] = useState(6);
   const [installmentRate, setInstallmentRate] = useState(10);
   const [lumpSumDiscount, setLumpSumDiscount] = useState(2);
-  const [result, setResult] = useState<{ installmentTotal: number; lumpSumTotal: number; better: "installment" | "lumpsum"; savings: number } | null>(null);
+  const [result, setResult] = useState<{ installmentTotal: number; lumpSumTotal: number; better: "installment" | "lumpsum" | "tie"; savings: number } | null>(null);
+  const [error, setError] = useState("");
 
   const calculate = () => {
+    const valid =
+      Number.isFinite(price) && price > 0 &&
+      Number.isInteger(installmentMonths) && installmentMonths >= 1 && installmentMonths <= 36 &&
+      Number.isFinite(installmentRate) && installmentRate >= 0 &&
+      Number.isFinite(lumpSumDiscount) && lumpSumDiscount >= 0 && lumpSumDiscount <= 100;
+    if (!valid) {
+      setError(d.errorInvalid);
+      setResult(null);
+      return;
+    }
+    setError("");
     // Average balance declines linearly; fee ~= price * rate/12 * (n+1)/2 / n * n = price * rate * (n+1) / (24)
     const n = installmentMonths;
     const fee = price * (installmentRate / 100) * ((n + 1) / 24);
     const installmentTotal = price + fee;
     const lumpSumTotal = price * (1 - lumpSumDiscount / 100);
-    const better = installmentTotal <= lumpSumTotal ? "installment" : "lumpsum";
-    const savings = Math.abs(installmentTotal - lumpSumTotal);
+    // 화면에 표시되는 반올림 금액이 같으면 차이 없음으로 처리
+    const sameShown = Math.round(installmentTotal) === Math.round(lumpSumTotal);
+    const better = sameShown ? "tie" : installmentTotal < lumpSumTotal ? "installment" : "lumpsum";
+    const savings = sameShown ? 0 : Math.abs(installmentTotal - lumpSumTotal);
     setResult({ installmentTotal, lumpSumTotal, better, savings });
   };
 
@@ -76,6 +90,10 @@ export default function InstallmentVsLumpsum({ initialLocale }: { initialLocale:
             {d.calculateBtn}
           </button>
 
+          {error && (
+            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p>
+          )}
+
           {result && (
             <div className="space-y-2">
               <p className="text-sm font-medium">{d.resultLabel}</p>
@@ -92,9 +110,12 @@ export default function InstallmentVsLumpsum({ initialLocale }: { initialLocale:
               <div className="rounded-md bg-indigo-50 p-3">
                 <p className="text-xs text-muted-foreground">{d.betterOptionLabel}</p>
                 <p className="font-mono text-lg font-semibold text-indigo-700">
-                  {result.better === "installment" ? d.installmentTotalLabel : d.lumpSumTotalLabel} ({d.savingsLabel}: {fmt(result.savings)})
+                  {result.better === "tie"
+                    ? d.tieLabel
+                    : `${result.better === "installment" ? d.installmentTotalLabel : d.lumpSumTotalLabel} (${d.savingsLabel}: ${fmt(result.savings)})`}
                 </p>
               </div>
+              <p className="text-xs text-muted-foreground">{d.totalOnlyNote}</p>
             </div>
           )}
 

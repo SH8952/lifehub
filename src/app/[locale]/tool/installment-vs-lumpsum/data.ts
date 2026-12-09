@@ -18,6 +18,9 @@ export interface i18nData {
   lumpSumTotalLabel: string;
   betterOptionLabel: string;
   savingsLabel: string;
+  errorInvalid: string;
+  tieLabel: string;
+  totalOnlyNote: string;
   disclaimer: string;
   howTitle: string;
   howSteps: string[];
@@ -39,6 +42,9 @@ export const data: Record<Locale, i18nData> = {
     lumpSumTotalLabel: "일시불 지불액",
     betterOptionLabel: "더 유리한 방법",
     savingsLabel: "절약 금액",
+    errorInvalid: "입력값을 확인해 주세요. 구매 금액은 0보다 커야 하고, 할부 개월 수는 1~36 사이의 정수, 할부 수수료율은 0 이상, 일시불 할인율은 0~100 사이여야 합니다.",
+    tieLabel: "차이 없음",
+    totalOnlyNote: "이 비교는 총 지불액만 기준으로 합니다. 할부로 손에 남겨 두는 현금의 가치나 그 돈을 굴려 얻는 수익은 반영하지 않습니다.",
     disclaimer: "본 계산은 입력한 수수료율·할인율을 기준으로 한 참고용 추정치이며, 실제 카드사·가맹점의 할부 수수료와 할인 조건은 다를 수 있습니다.",
     howTitle: "사용 방법",
     howSteps: [
@@ -65,6 +71,9 @@ export const data: Record<Locale, i18nData> = {
     lumpSumTotalLabel: "Lump Sum Payment",
     betterOptionLabel: "Better Option",
     savingsLabel: "Savings",
+    errorInvalid: "Please check your input. The price must be greater than 0, installment months a whole number from 1 to 36, the fee rate 0 or more, and the lump-sum discount between 0 and 100.",
+    tieLabel: "No difference",
+    totalOnlyNote: "This comparison looks only at the total amount paid. It does not include the value of the cash you keep on hand with installments, or any return you could earn on it.",
     disclaimer: "This is a reference estimate based on the rates you entered. Actual card issuer/merchant installment fees and discounts may vary.",
     howTitle: "How to Use",
     howSteps: [
@@ -91,6 +100,9 @@ export const data: Record<Locale, i18nData> = {
     lumpSumTotalLabel: "一括払い支払額",
     betterOptionLabel: "より有利な方法",
     savingsLabel: "節約金額",
+    errorInvalid: "入力値を確認してください。購入金額は0より大きく、分割回数は1〜36の整数、分割手数料率は0以上、一括払い時の割引率は0〜100の間である必要があります。",
+    tieLabel: "差なし",
+    totalOnlyNote: "この比較は支払総額だけを基準にしています。分割で手元に残る現金の価値や、そのお金を運用して得られる収益は反映していません。",
     disclaimer: "この計算は入力した手数料率・割引率を基準とした参考推定値であり、実際のカード会社・加盟店の分割手数料と割引条件は異なる場合があります。",
     howTitle: "使用方法",
     howSteps: [
@@ -117,6 +129,9 @@ export const data: Record<Locale, i18nData> = {
     lumpSumTotalLabel: "Pago Único",
     betterOptionLabel: "Mejor Opción",
     savingsLabel: "Ahorro",
+    errorInvalid: "Revisa los datos. El precio debe ser mayor que 0, las cuotas un número entero de 1 a 36, la tasa de comisión 0 o más y el descuento por pago único entre 0 y 100.",
+    tieLabel: "Sin diferencia",
+    totalOnlyNote: "Esta comparación solo considera el total pagado. No incluye el valor del efectivo que conservas con las cuotas ni la rentabilidad que podrías obtener con él.",
     disclaimer: "Esta es una estimación de referencia según las tasas introducidas. Las tarifas y descuentos reales pueden variar.",
     howTitle: "Cómo Usar",
     howSteps: [
