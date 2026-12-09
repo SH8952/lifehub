@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -38,6 +39,7 @@ export default async function WeightLossGoalCalculatorPage({
       <WeightLossGoalCalculator initialLocale={locale as Locale} />
       <RelatedTools locale={locale} toolId="weight-loss-goal-calculator" />
       <KoCommentary locale={locale} toolId="weight-loss-goal-calculator" />
+      <JaCommentary locale={locale} toolId="weight-loss-goal-calculator" />
     </>
   );
 }

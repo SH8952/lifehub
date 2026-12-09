@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function PdfDeletePagesPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-delete-pages" />
       <PdfDeletePages initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="pdf-delete-pages" />
+      <JaCommentary locale={locale} toolId="pdf-delete-pages" />
       <RelatedTools locale={locale} toolId="pdf-delete-pages" />
     </>
   );

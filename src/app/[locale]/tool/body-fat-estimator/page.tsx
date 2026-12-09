@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function BodyFatEstimatorPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="body-fat-estimator" />
       <BodyFatEstimator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="body-fat-estimator" />
+      <JaCommentary locale={locale} toolId="body-fat-estimator" />
       <RelatedTools locale={locale} toolId="body-fat-estimator" />
     </>
   );

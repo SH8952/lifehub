@@ -334,6 +334,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (14) — 일본어 해설 2차 12개 추가
+- 배경: 사용자 요청 「푸시완료. 이어서 작업 진행해줘.」 (애드센스 CMP 제외, 일본어 얇은 페이지 순차 보강).
+- 대상 12개: timer-stopwatch, weight-loss-goal-calculator, body-fat-estimator, pomodoro-timer, slug-generator, chaotic-personality-test, balance-game-match, pdf-rotate-pages, pdf-blank-page-insert, pdf-delete-pages, pdf-reorder-pages, images-to-pdf. 한국어 해설과 코드 동작을 기준으로 일본어로 새로 작성(통화 기호 없음, 확인하지 않은 UI 문구 인용 없음). 출처는 열어서 확인한 자료만(CDC, Wikipedia, MDN) 4개 도구에 연결.
+- 반영: `src/lib/ja-commentary/tools/*.ts` 12개 추가, ja-commentary/index.ts 로더 12줄, 각 page.tsx에 JaCommentary 삽입, tool-lastmod 갱신. en/es/ko 영향 없음.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 없음, 전체 빌드 통과, 일본어 12개 페이지 본문 약 1,320~1,590자(보강 전 약 480~700자 수준), 390px 가로 넘침 없음, 콘솔 오류 없음, ko 페이지 200.
+- 남은 일본어 보강 대상: 약 110개.
+- 백업: `_backups/ja2_before_20261209_0750`.
+
 ## 2026-12-09 (13) — 기존 해설 45개 도구 출처 링크 추가 + 일본어 해설 시스템 신설(1차 10개)
 - 배경: 사용자 요청 「애드센스 CMP 제외 나머지 순차 작업」. ① 기존 한국어 해설 도구에 출처 링크 보강 ② 일본어 얇은 페이지 보강.
 - ① 출처 링크: 열어서 내용을 확인한 자료만 45개 도구에 추가(Wikipedia, MDN, WHO, CDC, WHATWG, CommonMark 등). 국가법령정보센터는 본문이 읽히지 않고 국세청은 옛 스냅샷이라 인용하지 않음. bmi는 WHO 기준(25/30)과 도구 기준(23)이 달라 주석에 명시.
