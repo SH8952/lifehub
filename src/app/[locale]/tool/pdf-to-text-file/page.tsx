@@ -3,6 +3,7 @@ import PdfToTextFile from "./PdfToTextFileClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfToTextFilePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-to-text-file" />
       <PdfToTextFile initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-to-text-file" />
       <RelatedTools locale={locale} toolId="pdf-to-text-file" />
     </>
   );

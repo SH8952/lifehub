@@ -3,6 +3,7 @@ import JwtGenerator from "./JwtGeneratorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function JwtGeneratorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="jwt-generator" />
       <JwtGenerator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="jwt-generator" />
       <RelatedTools locale={locale} toolId="jwt-generator" />
     </>
   );

@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (8) — 애드센스 준비 보강 8차 (한국어 도구 해설 10개 추가, 출처 2건)
+- 배경: 7차 푸시 완료(커밋 453d100) 후 사용자가 이어서 진행. 800자 미만 한국어 도구 41개 중 다음 10개(balance-game-match, running-pace-calculator, text-sorter, markdown-to-pdf, daily-quote-generator, lunch-roulette, balance-game, pdf-to-text-file, jwt-generator, savings-goal-reverse-calculator)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
+- 반영한 코드 사실 예: 싱크로율은 20문항·일치 수÷20(5% 단위)·80%/50% 기준 문구·링크 sync 값은 btoa(A·B 문자열)이며 20자가 아니면 일반 모드, 러닝 페이스는 리겔 공식 지수 1.06·마일 1.60934 환산·5/10/21.1/42.2km 예측, 텍스트 정렬은 localeCompare·숫자순은 parseFloat(앞 숫자만 인식, 쉼표 숫자는 1로 읽힘)·무작위는 입력이 바뀔 때마다 재섞임, 마크다운→PDF는 html2canvas 2배 캡처 후 일정 높이로 잘라 JPEG 92% 삽입(글자 이미지화·링크 비활성·페이지 경계에서 줄이 잘림)·여백 15mm·document.pdf, 점심 룰렛은 12개 카테고리 94개 후보(전체에 디저트·음료 포함)·연출 10회 후 최종 재추첨, 밸런스 게임은 35문항 셔플·선택 450ms 후 이동·점수 없음, PDF→TXT는 글자 조각을 공백으로 이어 붙여 페이지가 한 줄로 이어짐·페이지 사이 빈 줄, JWT는 헤더 고정 HS256·페이로드 재직렬화·HMAC-SHA-256, 목표 저축액 역산은 필요 금액(목표−현재)÷(n + r·n(n+1)/2÷12) 단리 근사·현재 보유액에는 이자 미적용.
+- 출처(열어서 확인한 것만): running-pace-calculator → Wikipedia Peter Riegel(리겔 공식의 용도·지구력 범위 약 3.5~230분; 해당 페이지는 수식 자체를 추출하지 못해 수식은 인용하지 않음), jwt-generator → RFC 7519(URL 안전 압축 표현·등록 클레임 선택 사항·NumericDate 초 단위).
+- 발견(수정 안 함): ① daily-quote-generator ko howSteps는 「40여 개의 문장」이라 하나 실제 ko 문장은 20개(해설에는 개수를 적지 않음). ② running-pace-calculator formatTime은 초를 반올림하므로 59.5초 이상일 때 「m:60」처럼 표시될 수 있음. ③ balance-game 완료 화면의 안내문은 공유를 권하지만 이 도구 자체에는 공유 기능이 없음(비교는 balance-game-match). ④ text-sorter 숫자순은 쉼표가 든 숫자를 1로 읽음. 코드·문구 수정은 사용자 확인 후 진행.
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 31개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep8_before_20261208_161314`.
+
 ## 2026-12-09 (7) — 애드센스 준비 보강 7차 (한국어 도구 해설 10개 추가, 출처 4건)
 - 배경: 6차 푸시 완료(커밋 29dc0c5) 후 사용자가 "푸시완료."로 이어서 진행. 800자 미만 한국어 도구 51개 중 다음 10개(heart-rate-zone-calculator, pomodoro-timer, css-box-shadow-generator, car-insurance-estimator, random-number-generator, pdf-rotate-pages, image-base64-converter, image-watermark, image-color-palette, pdf-signature-insert)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: 심박수는 카보넨(220−나이, 5구간 50~100%)·입력 검증 없음, 뽀모도로는 기본 25/5/15분·구간이 끝나도 자동 시작 없음·소리 없음·집중 중 건너뛰기는 완료 횟수 미반영(완료 0 또는 4의 배수에서 누르면 긴 휴식), box-shadow는 X·Y·퍼짐 −50~50·흐림 0~100·한 개 그림자·HEX→rgba, 자동차 보험은 가액×3.5%에 나이·경력·사고 배수(×0.85~1.2 범위)이며 실제 요율 아님, 난수 생성기는 Math.random·중복 없이는 범위 전체를 배열로 만들어 섞음·특수문자 집합 !@#$%^&*()-_=+, PDF 회전은 기존 각도에 가산·유효하지 않은 쪽 번호는 무시·저장명 rotated.pdf, Base64는 data: 접두사 포함 출력·디코딩 저장명 decoded-image.png 고정, 워터마크는 9위치·여백은 긴 변의 3%·글자는 원본 픽셀 기준 한 줄·원본 형식 유지, 색상 추출은 100×100 축소 후 RGB 32단위 그룹 평균·상위 6개, PDF 서명은 서명 패드 전체를 이미지로 삽입·중심 기준 위치(%)·크기 5~80%.

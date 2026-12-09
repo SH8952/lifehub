@@ -3,6 +3,7 @@ import TextSorter from "./TextSorterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function TextSorterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="text-sorter" />
       <TextSorter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="text-sorter" />
       <RelatedTools locale={locale} toolId="text-sorter" />
     </>
   );

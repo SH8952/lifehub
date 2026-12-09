@@ -3,6 +3,7 @@ import MarkdownToPdf from "./MarkdownToPdfClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function MarkdownToPdfPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="markdown-to-pdf" />
       <MarkdownToPdf initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="markdown-to-pdf" />
       <RelatedTools locale={locale} toolId="markdown-to-pdf" />
     </>
   );
