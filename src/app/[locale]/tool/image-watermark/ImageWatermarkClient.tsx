@@ -22,6 +22,7 @@ export default function ImageWatermark({ initialLocale }: { initialLocale: Local
 
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
   const [originalType, setOriginalType] = useState<string>("image/png");
+  const [outType, setOutType] = useState<string>("");
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("© My Brand");
   const [fontSize, setFontSize] = useState(32);
@@ -107,6 +108,7 @@ export default function ImageWatermark({ initialLocale }: { initialLocale: Local
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
       setResultUrl(url);
+      setOutType(blob.type);
     }, originalType);
   }, [imgEl, mode, text, fontSize, color, wmImgEl, scale, opacity, position, originalType]);
 
@@ -123,7 +125,8 @@ export default function ImageWatermark({ initialLocale }: { initialLocale: Local
     if (file) handleFile(file);
   };
 
-  const outExt = originalType === "image/png" ? "png" : originalType === "image/webp" ? "webp" : "jpg";
+  const finalType = outType || originalType;
+  const outExt = finalType === "image/png" ? "png" : finalType === "image/webp" ? "webp" : "jpg";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">

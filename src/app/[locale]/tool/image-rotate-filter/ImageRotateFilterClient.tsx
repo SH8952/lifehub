@@ -13,6 +13,7 @@ export default function ImageRotateFilter({ initialLocale }: { initialLocale: Lo
 
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
   const [originalType, setOriginalType] = useState<string>("image/png");
+  const [outType, setOutType] = useState<string>("");
   const [rotation, setRotation] = useState(0);
   const [flipH, setFlipH] = useState(false);
   const [flipV, setFlipV] = useState(false);
@@ -78,6 +79,7 @@ export default function ImageRotateFilter({ initialLocale }: { initialLocale: Lo
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
       setResultUrl(url);
+      setOutType(blob.type);
     }, originalType);
   }, [imgEl, rotation, flipH, flipV, brightness, contrast, grayscale, sepia, originalType]);
 
@@ -104,7 +106,8 @@ export default function ImageRotateFilter({ initialLocale }: { initialLocale: Lo
     setSepia(false);
   };
 
-  const outExt = originalType === "image/png" ? "png" : originalType === "image/webp" ? "webp" : "jpg";
+  const finalType = outType || originalType;
+  const outExt = finalType === "image/png" ? "png" : finalType === "image/webp" ? "webp" : "jpg";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">

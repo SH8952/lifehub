@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ImageSizeCompare from "./ImageSizeCompareClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function ImageSizeComparePage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-size-compare" />
       <ImageSizeCompare initialLocale={locale as Locale} />
+      <JaCommentary locale={locale} toolId="image-size-compare" />
       <RelatedTools locale={locale} toolId="image-size-compare" />
     </>
   );

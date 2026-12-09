@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function SvgToPngPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="svg-to-png" />
       <SvgToPng initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="svg-to-png" />
+      <JaCommentary locale={locale} toolId="svg-to-png" />
       <RelatedTools locale={locale} toolId="svg-to-png" />
     </>
   );

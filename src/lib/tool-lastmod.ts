@@ -105,7 +105,7 @@ export const toolLastmod: Record<string, string> = {
   "image-rounded-corners": "2026-12-09",
   "image-sepia": "2026-12-09",
   "image-sharpen": "2026-12-09",
-  "image-size-compare": "2026-11-26",
+  "image-size-compare": "2026-12-09",
   "image-square-thumbnail": "2026-12-09",
   "image-text-watermark": "2026-12-09",
   "image-to-gif": "2026-12-09",

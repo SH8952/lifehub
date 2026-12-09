@@ -64,8 +64,10 @@ export default function ImageToGif({ initialLocale }: { initialLocale: Locale })
     for (const img of images) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, w, h);
-      const dw = Math.min(w, img.naturalWidth);
-      const dh = Math.min(h, img.naturalHeight);
+      // 첫 이미지보다 큰 경우에만 비율을 유지한 채 줄이고, 작은 경우는 원래 크기로 가운데에 둔다.
+      const scale = Math.min(1, w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
       const dx = (w - dw) / 2;
       const dy = (h - dh) / 2;
       ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, dx, dy, dw, dh);

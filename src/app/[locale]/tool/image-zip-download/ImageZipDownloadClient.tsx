@@ -18,6 +18,39 @@ const FILTERS: Record<VariantKey, string> = {
   bright: "brightness(1.4)",
 };
 
+// 블러를 가장자리까지 균일하게 적용하기 위해, 이미지 바깥쪽에 가장자리 픽셀을 복제한 여백을 만든 뒤 번짐을 적용한다.
+function drawEdgeClampedBlur(ctx: CanvasRenderingContext2D, img: HTMLImageElement, blurPx: number) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  const p = Math.ceil(blurPx * 3);
+  if (p <= 0) {
+    ctx.drawImage(img, 0, 0);
+    return;
+  }
+  const pad = document.createElement("canvas");
+  pad.width = w + p * 2;
+  pad.height = h + p * 2;
+  const pc = pad.getContext("2d");
+  if (!pc) {
+    ctx.filter = `blur(${blurPx}px)`;
+    ctx.drawImage(img, 0, 0);
+    ctx.filter = "none";
+    return;
+  }
+  pc.drawImage(img, p, p);
+  pc.drawImage(img, 0, 0, 1, h, 0, p, p, h);
+  pc.drawImage(img, w - 1, 0, 1, h, p + w, p, p, h);
+  pc.drawImage(img, 0, 0, w, 1, p, 0, w, p);
+  pc.drawImage(img, 0, h - 1, w, 1, p, p + h, w, p);
+  pc.drawImage(img, 0, 0, 1, 1, 0, 0, p, p);
+  pc.drawImage(img, w - 1, 0, 1, 1, p + w, 0, p, p);
+  pc.drawImage(img, 0, h - 1, 1, 1, 0, p + h, p, p);
+  pc.drawImage(img, w - 1, h - 1, 1, 1, p + w, p + h, p, p);
+  ctx.filter = `blur(${blurPx}px)`;
+  ctx.drawImage(pad, -p, -p);
+  ctx.filter = "none";
+}
+
 export default function ImageZipDownload({ initialLocale }: { initialLocale: Locale }) {
   const locale: Locale = initialLocale;
   const t = useTranslations("Tools");
@@ -78,9 +111,13 @@ export default function ImageZipDownload({ initialLocale }: { initialLocale: Loc
       const ctx = canvas.getContext("2d");
       if (!ctx) return resolve(new Uint8Array());
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = FILTERS[key];
-      ctx.drawImage(imgEl, 0, 0);
-      ctx.filter = "none";
+      if (key === "blur") {
+        drawEdgeClampedBlur(ctx, imgEl, 6);
+      } else {
+        ctx.filter = FILTERS[key];
+        ctx.drawImage(imgEl, 0, 0);
+        ctx.filter = "none";
+      }
       canvas.toBlob(
         (blob) => {
           if (!blob) return resolve(new Uint8Array());

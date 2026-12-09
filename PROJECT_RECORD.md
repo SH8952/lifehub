@@ -334,6 +334,20 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (20) — 6차 발견 3건 수정(14개 도구) + 일본어 해설 7차: 이미지·PDF 도구 12개
+- 배경: 사용자 요청 「푸시완료. 발견한 3건 모두 오류 없이 정상 작동 하도록 수정하고 7차 작업 진행 후 함께 푸시 준비해줘.」
+- 수정 1 (GIF 등 원본 형식 저장 시 확장자·형식 불일치): `blob.type` 기준으로 저장 형식(outType)을 정해 GIF는 PNG 정지 이미지로, JPEG는 jpg, PNG는 png, WebP는 webp로 일관되게 저장. 같은 결함이 6차에서 발견한 9개보다 많아 14개 도구로 범위를 넓혀 수정: image-border-frame, image-brightness-contrast, image-text-watermark, image-vignette, image-pixelate, image-sepia, image-crop, image-mosaic-blur, image-negative-filter, image-exif-strip, image-meme-maker, image-square-thumbnail, image-rotate-filter, image-watermark.
+- 수정 2 (image-mosaic-blur, image-zip-download blur): 가장자리 색을 바깥으로 이어 붙인 뒤 흐림을 적용하는 `drawEdgeClampedBlur` 추가. 가장자리가 반투명해지던 문제 해소.
+- 수정 3 (image-to-gif): 가로·세로를 따로 줄이던 계산을 `scale = min(1, w/원본가로, h/원본세로)` 한 배율로 바꿔 비율 유지(확대 없음).
+- 6차 일본어 해설 문구 갱신: 위 수정 내용에 맞춰 확장자 문장, GIF 주의 문장, 모자이크 가장자리 문장을 수정(image-border-frame, image-mosaic-blur, image-negative-filter, image-pixelate, image-sepia, image-to-gif).
+- 7차 대상 12개(일본어 해설 신규): image-square-thumbnail, image-dpi-info, image-rotate-filter, image-base64-converter, image-watermark, svg-to-png, qr-code-scanner, image-size-compare, pdf-grayscale, pdf-duplicate-page, pdf-metadata-editor, pdf-bookmark-adder. 약 1,430~1,980자. 모든 도구의 코드를 읽고 실측한 동작만 서술하고, 도구마다 제목·표·목록·문단 구성을 다르게 작성.
+- 출처(열어서 확인한 페이지만): Wikipedia(Thumbnail, Dots per inch, Aspect ratio (image), Base64, QR code, JPEG, Luma (video), SVG), MDN(brightness/contrast, data URL, toDataURL), pdf-lib 문서(PDFDocument). image-watermark, pdf-duplicate-page, pdf-bookmark-adder는 출처 없이 동작 설명만.
+- 직접 확인한 동작: 회전 후 반전은 회전 전 이미지를 기준으로 적용됨(해설에 반영), SVG는 xmlns 없으면 PNG가 만들어지지 않음, PDF 회색조 변환은 텍스트가 이미지가 됨(2.8KB→약47KB), 북마크는 기존 것을 덮어씀, 메타데이터 키워드는 쉼표 분리 후 공백으로 표시, Producer는 pdf-lib로 변경.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 12페이지 + 수정 2건 확인: 390px 가로 넘침 없음, 콘솔 오류 0건, 한국어 200. 14개 도구 × png/webp/gif/jpg 입력 56건 모두 확장자·형식 일치(이상 0건).
+- 새로 발견한 사항(수정하지 않고 기록만): ① image-resizer, image-compressor(형식 "원본 유지")는 GIF 입력 시 확장자 불일치가 남아 있음. ② svg-to-png: 폭/높이 0 입력 검증이 없어 깨진 이미지가 나올 수 있고, xmlns 없는 SVG는 아무 결과도 나오지 않음. ③ image-rotate-filter: 반전 방향이 회전 전 기준(해설에 안내문 추가).
+- 백업: 작업 직후 `_backups/ja7_fix14_20261209_*`에 작업 결과를 저장(작업 전 상태는 git 기준 커밋에 그대로 있음. BASE_COMMIT.txt 참고).
+- 남은 일본어 보강: 약 52개 (8차 11 / 9차 12 / 10차 9 / 11차 11 / 12차 9 예정).
+
 ## 2026-12-09 (19) — 일본어 해설 6차: 이미지 편집 도구 12개 (애드센스 일본어 얇은 페이지 보강)
 - 배경: 사용자 요청 「vercel 상태 확인 후 정상이면 6차 진행해줘」. Vercel 확인 결과 lifehub 최근 배포 7건 모두 READY(최신: 비상금·할부 수정 푸시, 커밋 0ba8785). 상시 규칙 「모든 텍스트는 같은 틀·대량 생산 느낌 없이 all custom」에 맞춰 도구마다 제목 방식, 표·목록·문단 형식, 첫 문장 구조를 다르게 구성.
 - 대상 12개(일본어 본문 약 540~600자 → 1,595~1,934자): image-border-frame, image-brightness-contrast, image-text-watermark, image-vignette, image-pixelate, image-sepia, image-zip-download, image-crop, image-to-gif, image-mosaic-blur, image-duotone, image-negative-filter.
