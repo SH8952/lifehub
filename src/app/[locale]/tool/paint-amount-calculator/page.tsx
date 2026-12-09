@@ -3,6 +3,7 @@ import PaintAmountCalculator from "./PaintAmountCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,6 +24,7 @@ export default async function PaintAmountCalculatorPage({ params }: { params: Pr
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="paint-amount-calculator" />
       <PaintAmountCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="paint-amount-calculator" />
       <RelatedTools locale={locale} toolId="paint-amount-calculator" />
     </>
   );

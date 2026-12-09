@@ -3,6 +3,7 @@ import WouldYouRather from "./WouldYouRatherClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function WouldYouRatherPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="would-you-rather" />
       <WouldYouRather initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="would-you-rather" />
       <RelatedTools locale={locale} toolId="would-you-rather" />
     </>
   );

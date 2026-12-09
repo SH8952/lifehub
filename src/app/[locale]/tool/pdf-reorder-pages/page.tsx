@@ -3,6 +3,7 @@ import PdfReorderPages from "./PdfReorderPagesClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function PdfReorderPagesPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="pdf-reorder-pages" />
       <PdfReorderPages initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="pdf-reorder-pages" />
       <RelatedTools locale={locale} toolId="pdf-reorder-pages" />
     </>
   );

@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-09 (9) — 애드센스 준비 보강 9차 (한국어 도구 해설 10개 추가, 출처 2건)
+- 배경: 8차 푸시 완료(커밋 f41d8c7) 후 사용자가 "푸시완료."로 이어서 진행. 800자 미만 한국어 도구 31개 중 다음 10개(pdf-reorder-pages, css-animation-generator, pdf-blank-page-insert, fortune-cookie, would-you-rather, body-fat-estimator, utf8-byte-counter, paint-amount-calculator, text-to-pdf, color-converter)에 한국어 전용 해설(KoCommentary)을 도구별 직접 작성.
+- 반영한 코드 사실 예: 페이지 순서 변경은 위·아래 한 칸 이동·reordered.pdf, CSS 애니메이션은 5종·0.2~5초·ease-in-out 고정, 빈 페이지는 「N쪽 다음」·1~20장·A4/Letter/기존 크기, 운세 쿠키는 날짜(YYYYMMDD)%20, 체지방은 US Navy 둘레 공식·자체 구간, UTF-8은 length/코드 포인트/UTF-8/EUC-KR 추정, 페인트는 수성 10㎡/L·유성 8㎡/L·1평=3.3058㎡, 텍스트→PDF는 이미지 방식(글자 선택 불가), 색상 변환은 6자리 HEX만.
+- 출처(열어서 확인한 것만): body-fat-estimator → Wikipedia Body fat percentage(Navy 둘레법 및 간편성·정확도 절충; 구간 분류는 도구 자체 분류로 명시), utf8-byte-counter → RFC 3629(UTF-8 1~4옥텟, ASCII 1옥텟).
+- 발견(수정 안 함): fortune-cookie는 서버 컴포넌트가 빌드 시점의 날짜로 문구를 정해 미리 생성하므로, 사이트를 다시 배포하지 않으면 「오늘의 운세」가 매일 바뀌지 않음(해설에는 매일 바뀐다고 쓰지 않음).
+- 변경 파일: 신규 10 + `ko-commentary/index.ts`(로더 10개) + 해당 도구 page.tsx 10개 + `tool-lastmod.ts`(10개 → 2026-12-09).
+- 남은 작업: 800자 미만 한국어 도구 21개 순차 보강, 이후 기존 해설 도구의 출처 링크, 일본어.
+- 백업: `_backups/adsense-prep9_before_20261209_052338`.
+
 ## 2026-12-09 (8) — 애드센스 준비 보강 8차 (한국어 도구 해설 10개 추가, 출처 2건)
 - 배경: 7차 푸시 완료(커밋 453d100) 후 사용자가 이어서 진행. 800자 미만 한국어 도구 41개 중 다음 10개(balance-game-match, running-pace-calculator, text-sorter, markdown-to-pdf, daily-quote-generator, lunch-roulette, balance-game, pdf-to-text-file, jwt-generator, savings-goal-reverse-calculator)에 `src/lib/ko-commentary/tools/*.ts` 신규 작성. 도구마다 코드를 직접 읽고 실제 동작을 반영.
 - 반영한 코드 사실 예: 싱크로율은 20문항·일치 수÷20(5% 단위)·80%/50% 기준 문구·링크 sync 값은 btoa(A·B 문자열)이며 20자가 아니면 일반 모드, 러닝 페이스는 리겔 공식 지수 1.06·마일 1.60934 환산·5/10/21.1/42.2km 예측, 텍스트 정렬은 localeCompare·숫자순은 parseFloat(앞 숫자만 인식, 쉼표 숫자는 1로 읽힘)·무작위는 입력이 바뀔 때마다 재섞임, 마크다운→PDF는 html2canvas 2배 캡처 후 일정 높이로 잘라 JPEG 92% 삽입(글자 이미지화·링크 비활성·페이지 경계에서 줄이 잘림)·여백 15mm·document.pdf, 점심 룰렛은 12개 카테고리 94개 후보(전체에 디저트·음료 포함)·연출 10회 후 최종 재추첨, 밸런스 게임은 35문항 셔플·선택 450ms 후 이동·점수 없음, PDF→TXT는 글자 조각을 공백으로 이어 붙여 페이지가 한 줄로 이어짐·페이지 사이 빈 줄, JWT는 헤더 고정 HS256·페이로드 재직렬화·HMAC-SHA-256, 목표 저축액 역산은 필요 금액(목표−현재)÷(n + r·n(n+1)/2÷12) 단리 근사·현재 보유액에는 이자 미적용.

@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import KoCommentary from "@/components/KoCommentary";
 
 type Locale = "ko" | "en" | "ja" | "es";
 
@@ -345,6 +346,7 @@ export default async function FortuneCookiePage({
       <p className="mt-4 text-sm text-muted-foreground">{d.footer}</p>
 
     </div>
+      <KoCommentary locale={locale} toolId="fortune-cookie" />
       <RelatedTools locale={locale} toolId="fortune-cookie" />
     </>
   );
