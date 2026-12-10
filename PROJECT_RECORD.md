@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-10 (23) — 일본어 해설 10차: 텍스트·계산 도구 9개
+- 배경: 사용자 요청 「푸시완료.」→ 9차 보고에서 안내한 대로 10차 진행(직전에 「푸시 권한없음」 수정 요청이 있었고, 9차 푸시 스크립트의 실행 권한이 풀려 있던 것을 복구함: 파일 내용을 고친 뒤 권한을 주어야 했는데 순서가 반대였음. 이후 스크립트는 모든 수정 후 마지막에 권한 부여). 작업 전 백업: `_backups/ja10_before_20261210_0652`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
+- 10차 대상 9개(일본어 해설 신규, 약 1,340~1,710자): special-characters-list, regex-tester, text-diff, word-frequency, tire-pressure-size-calculator, sleep-cycle-calculator, beverage-abv-coffee-ratio-calculator, clothing-shoe-size-converter, exercise-calorie-calculator. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.
+- 출처(열어서 확인한 페이지만): special-characters-list(Wikipedia Box-drawing characters·Arrows (Unicode block)), regex-tester(MDN RegExp·Unicode character class escape), text-diff(Wikipedia Diff·Longest common subsequence), word-frequency(MDN Unicode character class escape), tire-pressure-size-calculator(Wikipedia Tire code·Pounds per square inch), sleep-cycle-calculator(Wikipedia Sleep cycle), beverage-abv-coffee-ratio-calculator(Wikipedia Alcohol by volume·Coffee preparation), clothing-shoe-size-converter(Wikipedia Shoe size), exercise-calorie-calculator(Wikipedia Metabolic equivalent of task). MDN 「Advanced searching with flags」 페이지는 열리지 않아 사용하지 않고 RegExp 페이지로 대체.
+- 직접 실측한 사실: 특수문자 6분류 20/24/14/23/24/25개(합 130)·클릭 시 「コピーしました！」 약 1초, 정규식 플래그 g·i·m·s·u 각각 on/off 결과 건수(2→1, 1→2, 1→2, 0→1, 0→2), \w+는 일본어에 일치하지 않음, 텍스트 비교 6가지 입력 결과·3,001행 초과 시 비교 거부·3,000행 두 개는 약 18초, 단어 빈도 구분 규칙(영문 소문자화·전각/반각 별개·일본어 문장은 한 덩어리·상위 50)·최소 문자수 1~20 보정, 타이어 5개 차종 psi/kPa/bar·4개 사이즈 외경/측면, 수면 4가지 시각 결과(7:00→21:45/23:15/0:45/2:15), 도수 희석 5가지 값·커피 5개 비율, 신발·의류 표 행 수(9/9/8), 운동 10종 65kg 60분 결과(182~715 kcal).
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 9페이지: 390px 가로 넘침 없음, 콘솔 오류 0건, 출처 링크 수 일치, 한국어 200.
+- 새로 발견한 사항(수정하지 않고 기록만): ① sleep-cycle-calculator: 시간 칸을 비우고 계산하면 「NaN:NaN」 표시, 안내 문구는 「4〜6サイクル」인데 실제 결과는 3~6사이클 4가지. ② exercise-calorie-calculator: 체중·시간에 음수를 넣으면 음수 kcal(-49 kcal) 표시, 입력을 바꿔도 「계산」을 다시 누르기 전까지 이전 결과가 남음. ③ text-diff: 3,000행×3,000행에서 결과 표시까지 약 18초 소요. ④ special-characters-list: 코드상 클립보드 쓰기 실패와 관계없이 「コピーしました！」가 표시됨(실패 상황은 직접 재현하지 않음). ⑤ regex-tester: 이름 있는 그룹도 번호로만 표시. ⑥ clothing-shoe-size-converter: 일본어 데이터의 「足の長さ(cm)」 열 이름(colCm)이 표에 쓰이지 않음. (앞 차수에서 기록한 미수정 사항도 그대로 남아 있음)
+- 남은 일본어 보강: 약 20개 (11차 11 / 12차 9 예정).
+
 ## 2026-12-10 (22) — 일본어 해설 9차: 개발자·웹 변환 도구 12개
 - 배경: 사용자 요청 「푸시완료.」→ 8차 보고에서 안내한 대로 9차 진행. 작업 전 백업: `_backups/ja9_before_20261209_1459`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
 - 9차 대상 12개(일본어 해설 신규, 약 1,340~1,880자): find-and-replace, whitespace-remover, html-entity-converter, base64-converter, color-converter, css-gradient-generator, css-box-shadow-generator, css-animation-generator, contrast-checker, subnet-calculator, clipboard-history-viewer, unicode-info. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.

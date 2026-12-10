@@ -110,4 +110,13 @@ export const jaCommentaryLoaders: Record<string, Loader> = {
   "subnet-calculator": () => import("./tools/subnet-calculator"),
   "clipboard-history-viewer": () => import("./tools/clipboard-history-viewer"),
   "unicode-info": () => import("./tools/unicode-info"),
+  "special-characters-list": () => import("./tools/special-characters-list"),
+  "regex-tester": () => import("./tools/regex-tester"),
+  "text-diff": () => import("./tools/text-diff"),
+  "word-frequency": () => import("./tools/word-frequency"),
+  "tire-pressure-size-calculator": () => import("./tools/tire-pressure-size-calculator"),
+  "sleep-cycle-calculator": () => import("./tools/sleep-cycle-calculator"),
+  "beverage-abv-coffee-ratio-calculator": () => import("./tools/beverage-abv-coffee-ratio-calculator"),
+  "clothing-shoe-size-converter": () => import("./tools/clothing-shoe-size-converter"),
+  "exercise-calorie-calculator": () => import("./tools/exercise-calorie-calculator"),
 };

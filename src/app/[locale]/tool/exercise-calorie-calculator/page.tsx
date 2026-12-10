@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ExerciseCalorieCalculator from "./ExerciseCalorieCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function ExerciseCalorieCalculatorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="exercise-calorie-calculator" />
       <ExerciseCalorieCalculator initialLocale={locale as Locale} />
+      <JaCommentary locale={locale} toolId="exercise-calorie-calculator" />
       <RelatedTools locale={locale} toolId="exercise-calorie-calculator" />
     </>
   );

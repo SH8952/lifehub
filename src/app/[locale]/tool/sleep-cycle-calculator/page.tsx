@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import SleepCycleCalculator from "./SleepCycleCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function SleepCycleCalculatorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="sleep-cycle-calculator" />
       <SleepCycleCalculator initialLocale={locale as Locale} />
+      <JaCommentary locale={locale} toolId="sleep-cycle-calculator" />
       <RelatedTools locale={locale} toolId="sleep-cycle-calculator" />
     </>
   );
