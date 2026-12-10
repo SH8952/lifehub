@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function Base64ConverterPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="base64-converter" />
       <Base64Converter initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="base64-converter" />
+      <JaCommentary locale={locale} toolId="base64-converter" />
       <RelatedTools locale={locale} toolId="base64-converter" />
     </>
   );

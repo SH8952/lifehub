@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-10 (22) — 일본어 해설 9차: 개발자·웹 변환 도구 12개
+- 배경: 사용자 요청 「푸시완료.」→ 8차 보고에서 안내한 대로 9차 진행. 작업 전 백업: `_backups/ja9_before_20261209_1459`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
+- 9차 대상 12개(일본어 해설 신규, 약 1,340~1,880자): find-and-replace, whitespace-remover, html-entity-converter, base64-converter, color-converter, css-gradient-generator, css-box-shadow-generator, css-animation-generator, contrast-checker, subnet-calculator, clipboard-history-viewer, unicode-info. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.
+- 출처(열어서 확인한 페이지만): html-entity-converter(Wikipedia Character encodings in HTML), base64-converter(Wikipedia Base64), color-converter(Wikipedia Web colors), css-gradient-generator(MDN linear-gradient), css-box-shadow-generator(MDN box-shadow), css-animation-generator(MDN @keyframes), contrast-checker(W3C WCAG 2.1 Understanding 1.4.3·1.4.6), subnet-calculator(Wikipedia CIDR), clipboard-history-viewer(MDN Clipboard.readText), unicode-info(Wikipedia UTF-8·UTF-16·Character encodings in HTML). find-and-replace, whitespace-remover는 출처 없이 동작 설명만.
+- 직접 실측한 사실: 찾아 바꾸기 「Cat cat CAT category」→dog 대소문자 구분 2건/구분 안 함 4건, 대비 검사 #000/#fff 21.00:1·#767676/#fff 4.54·#777777/#fff 4.48(AA 일반 문자 불합격), 서브넷 /24 254대·/8 16,777,214대·/31 2대·/32 1대·0.0.0.0/0 4,294,967,294대, base64 「こんにちは」15자→20자, unicode-info 🙂=U+1F642·UTF-8 F0 9F 99 82·UTF-16 0xD83D 0xDE42, 클립보드 기록은 직전과 같은 내용만 건너뜀·최대 50건·새로고침 시 소실.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 12페이지: 390px 가로 넘침 없음, 콘솔 오류 0건, 출처 링크 수 일치, 한국어 200.
+- 새로 발견한 사항(수정하지 않고 기록만): ① contrast-checker: 3자리 HEX(#fff)나 잘못된 값을 넣으면 오류 표시 없이 검정으로 계산(21.00:1). ② color-converter: 3자리 HEX 거부, RGB에 소수를 넣으면 HEX는 반올림되고 RGB 칸은 소수로 표시. ③ subnet-calculator: 「192.168..1」「1e1.0.0.1」「0x10.0.0.1」 같은 변칙 입력을 허용. ④ unicode-info: ZWJ 이모지(👨‍👩‍👧)가 코드포인트 5행으로 분리. ⑤ find-and-replace: 「단어 단위」가 일본어에는 적용되지 않고, 바꿀 문자열의 $1 등은 치환되지 않고 그대로 들어감. ⑥ whitespace-remover: 줄 중간의 전각 공백 연속과 폭 없는 문자(U+200B 등)는 제거되지 않음. (앞 차수에서 기록한 미수정 사항도 그대로 남아 있음)
+- 남은 일본어 보강: 약 29개 (10차 9 / 11차 11 / 12차 9 예정).
+
 ## 2026-12-09 (21) — PDF 다운로드 오류 수정(6개 도구) + 일본어 해설 8차: PDF·문서 변환 도구 11개
 - 배경: 사용자 요청 「푸시완료. 다음 작업 진행해줘.」→ 8차 진행 중 도구를 직접 시험하다가 문서 변환 도구의 PDF 다운로드 오류를 발견. 사용자에게 알리고 「함께 수정 후 8차 진행」 선택을 받아 진행. 작업 전 백업: `_backups/ja8_before_20261209_1308`(package.json, package-lock.json 포함).
 - 발견·수정 1 (PDF 다운로드 불가): 사이트 색상(oklch)을 PDF 변환 라이브러리 html2canvas 1.4.1이 읽지 못해 마크다운→PDF, 텍스트→PDF, 명함 PDF, 견적서·인보이스 PDF, CSV→PDF 5개(와 html-to-pdf)가 최신 Chrome 계열에서 다운로드되지 않았음(콘솔 오류 「unsupported color function "oklch"」). 호환 라이브러리 html2canvas-pro 2.5.0으로 교체: `src/lib/pdfExport.ts`, `business-card-pdf/BusinessCardPdfClient.tsx`의 import, package.json 의존성 추가, package-lock.json은 html2canvas-pro 항목만 추가(npm ci 드라이런 통과). 6개 도구 모두 다운로드 확인.

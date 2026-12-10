@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function CssBoxShadowGeneratorPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="css-box-shadow-generator" />
       <CssBoxShadowGenerator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="css-box-shadow-generator" />
+      <JaCommentary locale={locale} toolId="css-box-shadow-generator" />
       <RelatedTools locale={locale} toolId="css-box-shadow-generator" />
     </>
   );
