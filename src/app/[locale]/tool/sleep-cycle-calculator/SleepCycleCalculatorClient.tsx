@@ -13,8 +13,16 @@ export default function SleepCycleCalculator({ initialLocale }: { initialLocale:
   const [wakeTime, setWakeTime] = useState("07:00");
   const [options, setOptions] = useState<{ time: string; cycles: number; hours: number }[] | null>(null);
 
+  const [error, setError] = useState("");
+
   const calculate = () => {
     const [h, m] = wakeTime.split(":").map(Number);
+    if (!wakeTime || Number.isNaN(h) || Number.isNaN(m)) {
+      setOptions(null);
+      setError(d.wakeTimeRequired);
+      return;
+    }
+    setError("");
     const wakeMinutes = h * 60 + m;
     const results: { time: string; cycles: number; hours: number }[] = [];
     for (let cycles = 6; cycles >= 3; cycles--) {
@@ -63,6 +71,8 @@ export default function SleepCycleCalculator({ initialLocale }: { initialLocale:
           <button onClick={calculate} className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">
             {d.calculateBtn}
           </button>
+
+          {error && <p className="text-sm text-red-600">{error}</p>}
 
           {options && (
             <div className="space-y-2">

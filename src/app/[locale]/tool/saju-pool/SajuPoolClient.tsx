@@ -43,12 +43,15 @@ function jdn(y: number, m: number, d: number): number {
   return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
 }
 
-const REF_OFFSET = 9;
+// 육십갑자 일주: (JDN + 49) % 60 → 일간 = (JDN + 9) % 10, 일지 = (JDN + 1) % 12
+// (기준: 2000-01-01 = 무오일, 1900-01-01 = 갑술일)
+const STEM_OFFSET = 9;
+const BRANCH_OFFSET = 1;
 
 function getDayStemBranch(year: number, month: number, day: number): [number, number] {
   const j = jdn(year, month, day);
-  const dayStemIdx = ((j + REF_OFFSET) % 10 + 10) % 10;
-  const dayBranchIdx = ((j + REF_OFFSET) % 12 + 12) % 12;
+  const dayStemIdx = ((j + STEM_OFFSET) % 10 + 10) % 10;
+  const dayBranchIdx = ((j + BRANCH_OFFSET) % 12 + 12) % 12;
   return [dayStemIdx, dayBranchIdx];
 }
 
@@ -71,10 +74,11 @@ interface SajuResult {
   dayBranch: number;
   hourStem: number;
   hourBranch: number;
+  hourKnown: boolean;
   dayMasterElement: number;
 }
 
-function calculateSaju(year: number, month: number, day: number, hour: number): SajuResult {
+function calculateSaju(year: number, month: number, day: number, hour: number, hourKnown: boolean): SajuResult {
   const [yearStem, yearBranch] = getYearStemBranch(year);
   const monthBranch = getMonthBranchIdx(month, day);
   const monthStem = getMonthStemIdx(yearStem, monthBranch);
@@ -83,17 +87,19 @@ function calculateSaju(year: number, month: number, day: number, hour: number): 
   const hourStem = getHourStemIdx(dayStem, hourBranch);
   // Day Master element: element of the day stem
   const dayMasterElement = STEM_ELEMENT[dayStem];
-  return { yearStem, yearBranch, monthStem, monthBranch, dayStem, dayBranch, hourStem, hourBranch, dayMasterElement };
+  return { yearStem, yearBranch, monthStem, monthBranch, dayStem, dayBranch, hourStem, hourBranch, hourKnown, dayMasterElement };
 }
 
 function countElements(result: SajuResult): number[] {
-  const indices = [result.yearStem, result.monthStem, result.dayStem, result.hourStem];
+  const indices = [result.yearStem, result.monthStem, result.dayStem];
+  if (result.hourKnown) indices.push(result.hourStem);
   const counts = [0, 0, 0, 0, 0];
   for (const idx of indices) {
     counts[STEM_ELEMENT[idx]]++;
   }
   // Also count branches
-  const branchIndices = [result.yearBranch, result.monthBranch, result.dayBranch, result.hourBranch];
+  const branchIndices = [result.yearBranch, result.monthBranch, result.dayBranch];
+  if (result.hourKnown) branchIndices.push(result.hourBranch);
   for (const idx of branchIndices) {
     counts[BRANCH_ELEMENT[idx]]++;
   }
@@ -128,7 +134,7 @@ export default function SajuPoolClient({ initialLocale }: { initialLocale: Local
       if (isNaN(h) || h < 0 || h > 23) return;
     }
 
-    const sajuResult = calculateSaju(y, m, d, unknownHour ? 0 : h);
+    const sajuResult = calculateSaju(y, m, d, unknownHour ? 0 : h, !unknownHour);
     setResult(sajuResult);
     setShowResult(true);
   }
@@ -248,10 +254,15 @@ export default function SajuPoolClient({ initialLocale }: { initialLocale: Local
                       { stem: result.yearStem, branch: result.yearBranch, label: "년주 (年柱)" },
                       { stem: result.monthStem, branch: result.monthBranch, label: "월주 (月柱)" },
                       { stem: result.dayStem, branch: result.dayBranch, label: "일주 (日柱)" },
-                      { stem: result.hourStem, branch: result.hourBranch, label: unknownHour ? d.noHour : "시주 (時柱)" },
-                    ]).map((pillar, i) => (
+                      { stem: result.hourStem, branch: result.hourBranch, label: "시주 (時柱)", unknown: !result.hourKnown },
+                    ] as { stem: number; branch: number; label: string; unknown?: boolean }[]).map((pillar, i) => (
                       <div key={i} className="text-center space-y-1">
                         <p className="text-xs text-muted-foreground">{pillar.label}</p>
+                        {pillar.unknown ? (
+                          <div className="flex h-full min-h-[76px] items-center justify-center rounded-lg bg-muted p-3">
+                            <p className="text-sm text-muted-foreground">{d.hourUnknown}</p>
+                          </div>
+                        ) : (
                         <div className={`rounded-lg ${elementColors[STEM_ELEMENT[pillar.stem]].bg} p-3`}>
                           <p className={`text-xl font-bold ${elementColors[STEM_ELEMENT[pillar.stem]].text}`}>
                             {stems[locale][pillar.stem]}
@@ -260,6 +271,7 @@ export default function SajuPoolClient({ initialLocale }: { initialLocale: Local
                             {branches[locale][pillar.branch]}
                           </p>
                         </div>
+                        )}
                       </div>
                     ))}
                   </div>

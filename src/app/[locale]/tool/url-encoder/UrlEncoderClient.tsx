@@ -146,7 +146,7 @@ export default function UrlEncoder({ initialLocale }: { initialLocale: Locale })
                 <p className="mb-2 font-semibold">
                   {i + 1}. {faq.q}
                 </p>
-                <p className="text-base text-muted-foreground">{faq.a}</p>
+                <p className="text-base text-muted-foreground [overflow-wrap:anywhere]">{faq.a}</p>
               </CardContent>
             </Card>
           ))}

@@ -46,7 +46,16 @@ export default function NameInitialsGenerator({ initialLocale }: { initialLocale
       ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      ctx.fillRect(0, 0, size, size);
+      // 미리보기(160px 칸에 모서리 12px)와 같은 비율의 둥근 모서리
+      const r = (12 / 160) * size;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.arcTo(size, 0, size, size, r);
+      ctx.arcTo(size, size, 0, size, r);
+      ctx.arcTo(0, size, 0, 0, r);
+      ctx.arcTo(0, 0, size, 0, r);
+      ctx.closePath();
+      ctx.fill();
     }
 
     ctx.fillStyle = "#ffffff";

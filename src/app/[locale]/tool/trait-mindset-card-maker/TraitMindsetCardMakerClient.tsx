@@ -52,6 +52,23 @@ function wrapText(
   });
 }
 
+// 이름이 길면 글자 크기를 줄여 카드 폭 안에 넣고, 그래도 넘치면 끝을 …로 줄인다
+function fillFittedText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, startPx: number, maxWidth: number) {
+  let px = startPx;
+  ctx.font = `${px}px sans-serif`;
+  while (px > 20 && ctx.measureText(text).width > maxWidth) {
+    px -= 2;
+    ctx.font = `${px}px sans-serif`;
+  }
+  let t = text;
+  if (ctx.measureText(t).width > maxWidth) {
+    const chars = Array.from(t);
+    while (chars.length > 1 && ctx.measureText(chars.join("") + "…").width > maxWidth) chars.pop();
+    t = chars.join("") + "…";
+  }
+  ctx.fillText(t, x, y);
+}
+
 export default function TraitMindsetCardMakerClient({ initialLocale }: { initialLocale: Locale }) {
   const locale: Locale = initialLocale;
   const d = data[locale];
@@ -110,8 +127,7 @@ export default function TraitMindsetCardMakerClient({ initialLocale }: { initial
       wrapText(ctx, selectedTrait.text, size / 2, size * 0.58, size * 0.8, 84);
 
       if (name.trim()) {
-        ctx.font = "44px sans-serif";
-        ctx.fillText(name.trim(), size / 2, size * 0.72);
+        fillFittedText(ctx, name.trim(), size / 2, size * 0.72, 44, size * 0.8);
       }
     } else {
       ctx.font = "100px sans-serif";
@@ -121,8 +137,7 @@ export default function TraitMindsetCardMakerClient({ initialLocale }: { initial
       wrapText(ctx, selectedMindset, size / 2, size * 0.54, size * 0.78, 68);
 
       if (name.trim()) {
-        ctx.font = "40px sans-serif";
-        ctx.fillText(name.trim(), size / 2, size * 0.76);
+        fillFittedText(ctx, name.trim(), size / 2, size * 0.76, 40, size * 0.8);
       }
     }
 
@@ -219,7 +234,7 @@ export default function TraitMindsetCardMakerClient({ initialLocale }: { initial
                 <p className="mt-4 text-base font-bold leading-relaxed">{selectedMindset}</p>
               </>
             )}
-            {name.trim() && <p className="mt-4 text-sm font-medium">{name.trim()}</p>}
+            {name.trim() && <p className="mt-4 max-w-full break-words text-sm font-medium">{name.trim()}</p>}
             <p className="mt-6 text-xs opacity-70" style={{ color: theme.accent }}>
               {d.title}
             </p>

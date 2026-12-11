@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import GameFrame from "@/components/mini-game/GameFrame";
+import KoCommentary from "@/components/KoCommentary";
 import { isKoOnlyTool, nameKeyMap, toolsForLocale } from "@/lib/tools-data";
 import {
   MINI_GAME_COMMON,
@@ -125,6 +126,8 @@ export default async function MiniGamePage({
             ))}
           </div>
         </section>
+
+        <KoCommentary locale={locale} toolId={slug} />
 
         {others.length > 0 && (
           <section className="mt-8">

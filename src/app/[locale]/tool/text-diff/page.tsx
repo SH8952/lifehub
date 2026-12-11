@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import TextDiff from "./TextDiffClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -36,6 +37,7 @@ export default async function TextDiffPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="text-diff" />
       <TextDiff initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="text-diff" />
       <JaCommentary locale={locale} toolId="text-diff" />
       <RelatedTools locale={locale} toolId="text-diff" />
     </>

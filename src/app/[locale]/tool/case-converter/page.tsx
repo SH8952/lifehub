@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import CaseConverter from "./CaseConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function CaseConverterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="case-converter" />
       <CaseConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="case-converter" />
       <RelatedTools locale={locale} toolId="case-converter" />
     </>
   );

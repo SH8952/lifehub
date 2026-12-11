@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import UrlEncoder from "./UrlEncoderClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function UrlEncoderPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="url-encoder" />
       <UrlEncoder initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="url-encoder" />
       <RelatedTools locale={locale} toolId="url-encoder" />
     </>
   );

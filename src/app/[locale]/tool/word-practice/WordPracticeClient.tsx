@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Check, X, HelpCircle, RotateCcw } from "lucide-react";
 import { data, type Locale, type WordItem, type i18nData } from "./data";
@@ -62,18 +62,22 @@ function Quiz({ word, locale, d }: { word: WordItem; locale: Locale; d: i18nData
 
   const correctTranslation = locale === "ko" ? word.Korean : locale === "en" ? word.English : locale === "ja" ? word.Japanese : word.Spanish;
 
-  const generateOptions = () => {
-    const allWords = data.en.words.filter((w) => w.Korean !== word.Korean);
-    const wrongAnswers = allWords.slice(0, 3).map((w) => (locale === "ko" ? w.Korean : locale === "en" ? w.English : locale === "ja" ? w.Japanese : w.Spanish));
-    const options = [...new Set([...wrongAnswers, correctTranslation])];
-    while (options.length < 4) {
-      const extra = data.en.words[options.length];
-      options.push(locale === "ko" ? extra.Korean : locale === "en" ? extra.English : locale === "ja" ? extra.Japanese : extra.Spanish);
+  // 보기는 단어가 바뀔 때만 새로 만든다 (렌더마다 섞이면 선택할 때 순서가 바뀐다)
+  const options = useMemo(() => {
+    const pick = (w: WordItem) => (locale === "ko" ? w.Korean : locale === "en" ? w.English : locale === "ja" ? w.Japanese : w.Spanish);
+    const pool = [...new Set(data.en.words.filter((w) => w.Korean !== word.Korean).map(pick))].filter((t) => t !== correctTranslation);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    return options.sort(() => Math.random() - 0.5);
-  };
-
-  const options = generateOptions();
+    const list = [...pool.slice(0, 3), correctTranslation];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [word.Korean, locale]);
   const isCorrect = selected === correctTranslation;
 
   return (

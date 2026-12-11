@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import BeverageAbvCoffeeRatioCalculator from "./BeverageAbvCoffeeRatioCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -24,6 +25,7 @@ export default async function BeverageAbvCoffeeRatioCalculatorPage({ params }: {
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
       <BeverageAbvCoffeeRatioCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
       <JaCommentary locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
       <RelatedTools locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
     </>

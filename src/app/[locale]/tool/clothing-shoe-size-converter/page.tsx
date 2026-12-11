@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ClothingShoeSizeConverter from "./ClothingShoeSizeConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -24,6 +25,7 @@ export default async function ClothingShoeSizeConverterPage({ params }: { params
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="clothing-shoe-size-converter" />
       <ClothingShoeSizeConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="clothing-shoe-size-converter" />
       <JaCommentary locale={locale} toolId="clothing-shoe-size-converter" />
       <RelatedTools locale={locale} toolId="clothing-shoe-size-converter" />
     </>

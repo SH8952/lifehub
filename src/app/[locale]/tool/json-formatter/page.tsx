@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import JsonFormatter from "./JsonFormatterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function JsonFormatterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="json-formatter" />
       <JsonFormatter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="json-formatter" />
       <RelatedTools locale={locale} toolId="json-formatter" />
     </>
   );

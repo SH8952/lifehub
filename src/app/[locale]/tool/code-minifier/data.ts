@@ -55,14 +55,14 @@ export const data: Record<Locale, i18nData> = {
       },
       {
         q: "압축 후 코드가 정상 동작하는지 꼭 확인해야 하나요?",
-        a: "네. 이 도구는 정규식 기반의 기본 압축기이므로, 문자열 안에 `//`나 `/* */`와 유사한 패턴이 포함된 복잡한 코드에서는 예상과 다르게 동작할 수 있습니다. 압축 후 반드시 실제 환경에서 동작을 확인하세요.",
+        a: "네. 이 도구는 문자열·템플릿·정규식 안은 건드리지 않는 기본 압축기이지만, 코드를 완전히 분석하지는 않으므로 복잡한 코드에서는 예상과 다르게 동작할 수 있습니다. 압축 후 반드시 실제 환경에서 동작을 확인하세요.",
       },
       {
         q: "실제 배포용 코드도 이 도구로 압축해도 되나요?",
         a: "간단한 스니펫이나 소규모 파일에는 적합하지만, 프로덕션 배포용 코드는 Terser, cssnano, html-minifier 같은 전용 빌드 도구를 사용하는 것이 더 안전합니다.",
       },
     ],
-    disclaimer: "⚠️ 정규식 기반의 기본 압축기입니다. 복잡한 코드는 압축 후 반드시 동작을 확인하세요.",
+    disclaimer: "⚠️ 공백과 주석만 지우는 기본 압축기입니다. 복잡한 코드는 압축 후 반드시 동작을 확인하세요.",
     footer: "브라우저에서 100% 처리. 서버로 전송되는 데이터가 없습니다.",
   },
   en: {
@@ -93,14 +93,14 @@ export const data: Record<Locale, i18nData> = {
       },
       {
         q: "Do I need to verify the code still works after minifying?",
-        a: "Yes. This is a basic regex-based minifier, so complex code containing patterns resembling `//` or `/* */` inside strings may not behave as expected. Always test the result in your actual environment.",
+        a: "Yes. This is a basic minifier that leaves strings, template literals and regex literals untouched, but it does not fully parse your code, so complex code may still behave differently. Always test the result in your actual environment.",
       },
       {
         q: "Can I use this for production deployment code?",
         a: "It works well for small snippets or quick files, but for production code, dedicated build tools like Terser, cssnano, or html-minifier are safer choices.",
       },
     ],
-    disclaimer: "This is a basic regex-based minifier. Always verify complex code still works after minifying.",
+    disclaimer: "This is a basic minifier that only removes whitespace and comments. Always verify complex code still works after minifying.",
     footer: "100% processed in your browser. No data is sent to any server.",
   },
   ja: {
@@ -131,14 +131,14 @@ export const data: Record<Locale, i18nData> = {
       },
       {
         q: "圧縮後にコードが正常に動作するか確認する必要がありますか？",
-        a: "はい。これは正規表現ベースの基本的な圧縮ツールのため、文字列内に`//`や`/* */`に似たパターンを含む複雑なコードでは予期しない動作になる場合があります。圧縮後は必ず実際の環境で動作を確認してください。",
+        a: "はい。このツールは文字列・テンプレートリテラル・正規表現の中には手を加えない基本的な圧縮ツールですが、コードを完全に解析するわけではないため、複雑なコードでは予期しない動作になる場合があります。圧縮後は必ず実際の環境で動作を確認してください。",
       },
       {
         q: "本番環境用のコードもこのツールで圧縮していいですか？",
         a: "簡単なスニペットや小規模なファイルには適していますが、本番用コードにはTerser、cssnano、html-minifierなどの専用ビルドツールを使う方が安全です。",
       },
     ],
-    disclaimer: "⚠️ 正規表現ベースの基本的な圧縮ツールです。複雑なコードは圧縮後に必ず動作を確認してください。",
+    disclaimer: "⚠️ 空白とコメントだけを取り除く基本的な圧縮ツールです。複雑なコードは圧縮後に必ず動作を確認してください。",
     footer: "ブラウザで100%処理。サーバーに送信されるデータはありません。",
   },
   es: {
@@ -169,14 +169,14 @@ export const data: Record<Locale, i18nData> = {
       },
       {
         q: "Necesito verificar que el código siga funcionando después de minificar?",
-        a: "Si. Este es un minificador básico basado en expresiones regulares, por lo que código complejo con patrones similares a `//` o `/* */` dentro de cadenas puede no comportarse como se espera. Siempre prueba el resultado en tu entorno real.",
+        a: "Si. Este es un minificador básico que no toca cadenas, plantillas literales ni expresiones regulares, pero no analiza el código por completo, por lo que código complejo puede no comportarse como se espera. Siempre prueba el resultado en tu entorno real.",
       },
       {
         q: "Puedo usar esto para código de despliegue en producción?",
         a: "Funciona bien para fragmentos pequenos o archivos rapidos, pero para código de producción, herramientas de compilación dedicadas como Terser, cssnano o html-minifier son opciones más seguras.",
       },
     ],
-    disclaimer: "Este es un minificador básico basado en expresiones regulares. Siempre verifica que el código complejo siga funcionando después de minificar.",
+    disclaimer: "Este es un minificador básico que solo elimina espacios y comentarios. Siempre verifica que el código complejo siga funcionando después de minificar.",
     footer: "Procesado 100% en tu navegador. No se envian datos a ningún servidor.",
   },
 };

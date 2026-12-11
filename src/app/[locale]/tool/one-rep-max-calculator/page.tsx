@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import OneRepMaxCalculator from "./OneRepMaxCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,6 +24,7 @@ export default async function OneRepMaxCalculatorPage({ params }: { params: Prom
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="one-rep-max-calculator" />
       <OneRepMaxCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="one-rep-max-calculator" />
       <RelatedTools locale={locale} toolId="one-rep-max-calculator" />
     </>
   );

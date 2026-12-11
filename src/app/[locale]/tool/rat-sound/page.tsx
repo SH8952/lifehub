@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import RatSound from "./RatSoundClient";
 import { i18nData, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function RatSoundPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="rat-sound" />
       <RatSound initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="rat-sound" />
       <RelatedTools locale={locale} toolId="rat-sound" />
     </>
   );

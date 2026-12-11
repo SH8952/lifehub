@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import CssFlexboxGenerator from "./CssFlexboxGeneratorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function CssFlexboxGeneratorPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="css-flexbox-generator" />
       <CssFlexboxGenerator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="css-flexbox-generator" />
       <RelatedTools locale={locale} toolId="css-flexbox-generator" />
     </>
   );

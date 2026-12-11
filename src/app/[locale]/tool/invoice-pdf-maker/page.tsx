@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import InvoicePdfMaker from "./InvoicePdfMakerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -36,6 +37,7 @@ export default async function InvoicePdfMakerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="invoice-pdf-maker" />
       <InvoicePdfMaker initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="invoice-pdf-maker" />
       <JaCommentary locale={locale} toolId="invoice-pdf-maker" />
       <RelatedTools locale={locale} toolId="invoice-pdf-maker" />
     </>

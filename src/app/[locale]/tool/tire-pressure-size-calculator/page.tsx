@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import TirePressureSizeCalculator from "./TirePressureSizeCalculatorClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -24,6 +25,7 @@ export default async function TirePressureSizeCalculatorPage({ params }: { param
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="tire-pressure-size-calculator" />
       <TirePressureSizeCalculator initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="tire-pressure-size-calculator" />
       <JaCommentary locale={locale} toolId="tire-pressure-size-calculator" />
       <RelatedTools locale={locale} toolId="tire-pressure-size-calculator" />
     </>

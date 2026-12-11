@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import HtmlToPdf from "./HtmlToPdfClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function HtmlToPdfPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="html-to-pdf" />
       <HtmlToPdf initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="html-to-pdf" />
       <RelatedTools locale={locale} toolId="html-to-pdf" />
     </>
   );

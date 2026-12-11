@@ -5,37 +5,9 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Copy, Check } from "lucide-react";
 import { data, type Locale } from "./data";
+import { minifyCss, minifyHtml, minifyJs } from "./minify";
 
 type CodeType = "html" | "css" | "js";
-
-function minifyCss(css: string) {
-  return css
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s*([{}:;,])\s*/g, "$1")
-    .replace(/;}/g, "}")
-    .trim();
-}
-
-function minifyJs(js: string) {
-  let out = js.replace(/\/\*[\s\S]*?\*\//g, "");
-  out = out.replace(/(^|[^:])\/\/.*$/gm, "$1");
-  out = out
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
-    .join(" ");
-  out = out.replace(/[ \t]+/g, " ");
-  return out.trim();
-}
-
-function minifyHtml(html: string) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/>\s+</g, "><")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;

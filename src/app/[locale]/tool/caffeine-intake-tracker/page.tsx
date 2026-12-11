@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import CaffeineIntakeTracker from "./CaffeineIntakeTrackerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function CaffeineIntakeTrackerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="caffeine-intake-tracker" />
       <CaffeineIntakeTracker initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="caffeine-intake-tracker" />
       <RelatedTools locale={locale} toolId="caffeine-intake-tracker" />
     </>
   );

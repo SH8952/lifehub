@@ -3,6 +3,7 @@ import { pageAlternates } from "@/lib/seo";
 import LadderGameClient from "./LadderGameClient";
 import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -69,6 +70,7 @@ export default async function LadderGamePage({
       <p className="mb-6 text-gray-600">{d.subtitle}</p>
 
       <LadderGameClient initialLocale={lang} />
+      <KoCommentary locale={locale} toolId="ladder-game" />
 
       <section className="mt-10">
         <h2 className="mb-2 text-lg font-semibold text-gray-900">{d.whyLadder}</h2>

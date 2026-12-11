@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import CsvToPdf from "./CsvToPdfClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -36,6 +37,7 @@ export default async function CsvToPdfPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="csv-to-pdf" />
       <CsvToPdf initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="csv-to-pdf" />
       <JaCommentary locale={locale} toolId="csv-to-pdf" />
       <RelatedTools locale={locale} toolId="csv-to-pdf" />
     </>

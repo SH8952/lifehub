@@ -4,6 +4,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import SajuPoolClient from "./SajuPoolClient";
 import { type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 interface FAQ {
@@ -261,6 +262,7 @@ export default async function SajuPoolPage({
       />
 
       <SajuPoolClient initialLocale={lang} />
+      <KoCommentary locale={locale} toolId="saju-pool" />
 
       <section className="mt-12">
         <h2 className="mb-4 text-xl font-semibold">{d.whySaju}</h2>

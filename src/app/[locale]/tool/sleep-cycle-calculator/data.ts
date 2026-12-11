@@ -14,6 +14,7 @@ export interface i18nData {
   cyclesLabel: string;
   hoursLabel: string;
   recommendedBadge: string;
+  wakeTimeRequired: string;
   howTitle: string;
   howSteps: string[];
   faq: FaqItem[];
@@ -31,11 +32,12 @@ export const data: Record<Locale, i18nData> = {
     cyclesLabel: "사이클",
     hoursLabel: "수면시간",
     recommendedBadge: "권장",
+    wakeTimeRequired: "기상 시각을 입력해 주세요.",
     howTitle: "사용 방법",
     howSteps: [
       "내일 일어나고 싶은 시각을 입력합니다.",
       "'계산하기'를 눌러 수면 사이클에 맞는 여러 취침 시각 옵션을 확인합니다.",
-      "4~6사이클(6~9시간) 중 본인에게 맞는 시간을 선택해 그 시각에 잠들도록 합니다.",
+      "결과 중 '권장' 표시가 붙은 5~6사이클(7.5~9시간)을 기준으로 본인에게 맞는 시간을 선택해 그 시각에 잠들도록 합니다.",
     ],
     faq: [
       { q: "왜 90분 사이클 단위로 계산하나요?", a: "수면은 얕은 잠-깊은 잠-REM 수면을 거치는 약 90분 주기로 반복됩니다. 사이클이 완전히 끝나는 시점에 일어나면 깊은 잠 중간에 깨는 것보다 훨씬 개운합니다." },
@@ -53,11 +55,12 @@ export const data: Record<Locale, i18nData> = {
     cyclesLabel: "cycles",
     hoursLabel: "sleep",
     recommendedBadge: "Recommended",
+    wakeTimeRequired: "Please enter a wake-up time.",
     howTitle: "How to Use",
     howSteps: [
       "Enter the time you want to wake up tomorrow.",
       "Click 'Calculate' to see several bedtime options aligned with sleep cycles.",
-      "Pick the option with 4-6 cycles (6-9 hours) that suits you and aim to fall asleep at that time.",
+      "Choose the option that suits you, starting with the 5-6 cycle (7.5-9 hours) results marked as recommended, and aim to fall asleep at that time.",
     ],
     faq: [
       { q: "Why calculate in 90-minute cycles?", a: "Sleep repeats in roughly 90-minute cycles through light sleep, deep sleep, and REM. Waking at the end of a full cycle feels far more refreshing than waking mid-deep-sleep." },
@@ -75,11 +78,12 @@ export const data: Record<Locale, i18nData> = {
     cyclesLabel: "サイクル",
     hoursLabel: "睡眠",
     recommendedBadge: "推奨",
+    wakeTimeRequired: "起床時刻を入力してください。",
     howTitle: "使用方法",
     howSteps: [
       "明日起きたい時刻を入力します。",
       "「計算する」を押して睡眠サイクルに合った複数の就寝時刻オプションを確認します。",
-      "4〜6サイクル（6〜9時間）の中から自分に合った時間を選び、その時刻に眠るようにします。",
+      "「おすすめ」と表示された5〜6サイクル（7.5〜9時間）を目安に、自分に合った時間を選び、その時刻に眠るようにします。",
     ],
     faq: [
       { q: "なぜ90分サイクル単位で計算するのですか？", a: "睡眠は浅い眠り・深い眠り・REM睡眠を経る約90分周期で繰り返されます。サイクルが完全に終わる時点で起きると、深い眠りの最中に起きるよりずっと気持ちよく感じます。" },
@@ -97,11 +101,12 @@ export const data: Record<Locale, i18nData> = {
     cyclesLabel: "ciclos",
     hoursLabel: "sueño",
     recommendedBadge: "Recomendado",
+    wakeTimeRequired: "Introduce una hora de despertar.",
     howTitle: "Cómo Usar",
     howSteps: [
       "Introduce la hora a la que quieres despertar mañana.",
       "Haz clic en 'Calcular' para ver varias opciones de hora de acostarse.",
-      "Elige la opción de 4-6 ciclos (6-9 horas) que te convenga.",
+      "Elige la opción que más te convenga, empezando por los resultados de 5-6 ciclos (7,5-9 horas) marcados como recomendados.",
     ],
     faq: [
       { q: "¿Por qué calcular en ciclos de 90 minutos?", a: "El sueño se repite en ciclos de aproximadamente 90 minutos a través del sueño ligero, profundo y REM. Despertar al final de un ciclo completo se siente mucho más reparador." },

@@ -4,6 +4,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import FuelCostCalculatorClient from "./FuelCostCalculatorClient";
 import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -77,6 +78,7 @@ export default async function FuelCostCalculatorPage({
       />
 
       <FuelCostCalculatorClient initialLocale={lang} />
+      <KoCommentary locale={locale} toolId="fuel-cost-calculator" />
 
       <section className="mt-12">
         <h2 className="mb-4 text-xl font-semibold">{d.whyFuel}</h2>

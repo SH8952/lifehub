@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Palette } from "lucide-react";
 import { data, type Locale } from "./data";
@@ -35,16 +35,25 @@ function dateHash(dateStr: string): number {
   return h;
 }
 
+function localDateStr() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
 export default function ColorOfTheDay({ initialLocale }: { initialLocale: Locale }) {
   const locale: Locale = initialLocale;
   const t = useTranslations("Tools");
   const d = data[locale];
 
   const [result, setResult] = useState<ColorFortune | null>(null);
-  const todayStr = new Date().toISOString().slice(0, 10);
+  // 사용자 기기의 로컬 날짜 기준. 서버 렌더와 어긋나지 않도록 마운트 뒤에 채운다
+  const [todayStr, setTodayStr] = useState("");
+  useEffect(() => {
+    setTodayStr(localDateStr());
+  }, []);
 
   const check = () => {
-    const hash = dateHash(todayStr);
+    const hash = dateHash(todayStr || localDateStr());
     setResult(COLOR_FORTUNES[hash % COLOR_FORTUNES.length]);
   };
 

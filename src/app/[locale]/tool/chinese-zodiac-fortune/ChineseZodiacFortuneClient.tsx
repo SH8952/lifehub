@@ -39,7 +39,9 @@ export default function ChineseZodiacFortune({ initialLocale }: { initialLocale:
     // 1900 is Rat, so (year - 1900) mod 12 maps to ANIMALS index
     let idx = ((year - 1900) % 12 + 12) % 12;
     const animal = ANIMALS[idx][locale];
-    const today = new Date().toISOString().slice(0, 10);
+    // 사용자 기기의 로컬 날짜 기준 (UTC가 아니라 한국에서는 자정에 바뀐다)
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     let hash = 0;
     const seed = String(year) + today;
     for (let i = 0; i < seed.length; i++) {

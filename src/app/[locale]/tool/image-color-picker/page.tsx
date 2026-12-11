@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ImageColorPicker from "./ImageColorPickerClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function ImageColorPickerPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="image-color-picker" />
       <ImageColorPicker initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="image-color-picker" />
       <RelatedTools locale={locale} toolId="image-color-picker" />
     </>
   );

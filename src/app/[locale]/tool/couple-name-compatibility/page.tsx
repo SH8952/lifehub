@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import CoupleNameCompatibility from "./CoupleNameCompatibilityClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function CoupleNameCompatibilityPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="couple-name-compatibility" />
       <CoupleNameCompatibility initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="couple-name-compatibility" />
       <RelatedTools locale={locale} toolId="couple-name-compatibility" />
     </>
   );

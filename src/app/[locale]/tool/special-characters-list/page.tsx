@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import SpecialCharactersList from "./SpecialCharactersListClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -36,6 +37,7 @@ export default async function SpecialCharactersListPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="special-characters-list" />
       <SpecialCharactersList initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="special-characters-list" />
       <JaCommentary locale={locale} toolId="special-characters-list" />
       <RelatedTools locale={locale} toolId="special-characters-list" />
     </>

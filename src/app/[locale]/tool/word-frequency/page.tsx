@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import WordFrequency from "./WordFrequencyClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -36,6 +37,7 @@ export default async function WordFrequencyPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="word-frequency" />
       <WordFrequency initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="word-frequency" />
       <JaCommentary locale={locale} toolId="word-frequency" />
       <RelatedTools locale={locale} toolId="word-frequency" />
     </>
