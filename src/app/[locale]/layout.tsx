@@ -7,6 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { SITE_URL, pageAlternates, ogLocale } from "@/lib/seo";
 import LanguageDropdown from "@/components/LanguageDropdown";
 import { VisitorCounter } from "@/components/visitor-counter";
+import { DevViewportToggle } from "@/components/dev-viewport-toggle";
 import "@/app/globals.css";
 
 export function generateStaticParams() {
@@ -125,6 +126,8 @@ export default async function RootLayout({
               </a>
               <nav className="flex items-center gap-4 text-sm">
                 <LanguageDropdown />
+                {/* 개발자 전용(로컬 npm run dev 에서만 표시): 모바일 화면 미리보기 전환 버튼 (2026-12-11) */}
+                <DevViewportToggle className="-ml-2" />
               </nav>
             </div>
           </header>

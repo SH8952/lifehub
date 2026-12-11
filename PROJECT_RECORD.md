@@ -334,6 +334,13 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-11 (26) — 개발자 전용 모바일 미리보기 전환 버튼 추가 (로컬 전용)
+- 배경: 사용자 요청 — 형제 프로젝트(ExifLens·FlyDroneMap·firelic)에 이미 있는 로컬용 PC/모바일 전환 버튼을 lifehub에도 적용(모바일에서 불필요한 줄바꿈·UI 확인용). 클라우드 문서(`dev-viewport-toggle-footer-flydronemap-firelic-2026-12-01`, `exiflens-home-grid-mobile-2026-12-01`)를 확인했고, lifehub만 빠졌던 이유는 전용 대화방에서 따로 작업하기 위해서였음. 사용자가 사전 설명(이해 확인) 후 「헤더, 언어 설정 우측」으로 승인. 작업 전 백업: `_backups/dev-viewport_20261211_0657`(layout.tsx, PROJECT_RECORD.md, package.json).
+- 변경(파일 2개 + 기록): ① `src/components/dev-viewport-toggle.tsx` 신규(ExifLens 동일 컴포넌트 복사: 스마트폰 아이콘 버튼 → 현재 주소를 갤럭시 S24 울트라 412×915 iframe으로 열기, Esc/모니터 아이콘으로 PC 복귀, iframe 안에서는 버튼 숨김, `NODE_ENV !== "development"`이면 null). ② `src/app/[locale]/layout.tsx`: import 1줄 + 헤더 `<LanguageDropdown />` 바로 오른쪽에 `<DevViewportToggle className="-ml-2" />` 1줄(주석 포함 3줄 추가).
+- 안전 확인: `next.config.ts`의 X-Frame-Options가 이미 SAMEORIGIN이라 같은 주소 iframe 허용. 방문자 카운터 API는 개발 모드·localhost 접속을 집계하지 않아 숫자 영향 없음. 운영 빌드에서는 컴포넌트가 null.
+- 검증(로컬, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 운영 빌드의 `.next/static`·서버 번들·렌더 HTML에 버튼 문구 0건(client-reference-manifest의 파일 경로 메타데이터만 존재, 브라우저로 전송되지 않음). 개발 서버: PC 1280px에서 언어 버튼(1058~1156) 바로 오른쪽(x=1164)에 36×36 버튼 표시, 클릭 시 폭 412 iframe(안쪽 404+테두리) 열림·iframe 안 버튼 0개·가로 넘침 없음, Esc로 닫힘, 모바일 390px 헤더에서도 정상 표시, 콘솔 오류 0건.
+- 참고: iframe은 모바일 UA가 아니라 폭만 412px로 맞춘 화면이라 터치·hover 동작은 실제 휴대폰과 다를 수 있음. 도구 페이지·번역 파일은 변경하지 않음.
+
 ## 2026-12-11 (25) — 일본어 해설 12차(마지막): 운세·룰렛류 9개
 - 배경: 사용자 요청 「푸시완료.」→ 11차 보고에서 안내한 대로 12차 진행. 작업 전 백업: `_backups/ja12_before_20261211_0635`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 작업은 일본어 해설 파일 9개 추가·등록(page.tsx 각 2줄, ja-commentary/index.ts)이며 기존 기능 코드는 변경하지 않음.
 - 12차 대상 9개(일본어 해설 신규, 약 1,200~1,650자): nightmeal-roulette, daily-quote-generator, fortune-cookie, would-you-rather, daily-affirmation-generator, travel-destination-roulette, birthday-personality, compatibility, last-digit-fortune. 도구마다 제목 형식·표/목록/문단 구성·첫 문장 구조를 다르게 작성(all custom).
