@@ -1,4 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_URL, pageAlternates } from "@/lib/seo";
 import { BackLink } from "@/components/back-link";
 
@@ -223,6 +223,17 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const lang = locale as Locale;
   const c = content[lang] ?? content.ko;
+  // 홈에서 옮겨 온 질문형 소개 8개 항목(번역 파일 Home.aboutHeading1~8 / aboutBody1~8 재사용) — 마지막 「문의하기」 앞에 배치
+  const tHome = await getTranslations("Home");
+  const introSections: Section[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+    heading: tHome(`aboutHeading${n}`),
+    body: tHome(`aboutBody${n}`),
+  }));
+  const sections = [
+    ...c.sections.slice(0, -1),
+    ...introSections,
+    c.sections[c.sections.length - 1],
+  ];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -230,7 +241,7 @@ export default async function AboutPage({
       <h1 className="text-3xl font-bold tracking-tight">{c.title}</h1>
       <p className="mt-2 text-muted-foreground">{c.subtitle}</p>
       <div className="mt-8 space-y-8">
-        {c.sections.map((s, i) => (
+        {sections.map((s, i) => (
           <section key={i}>
             <h2 className="text-xl font-semibold">{s.heading}</h2>
             <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">

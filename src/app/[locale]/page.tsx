@@ -233,7 +233,11 @@ export default async function Home({
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
               {t("title")}
             </h1>
-            <p className="max-w-2xl text-base text-slate-600 sm:text-lg">
+            <p
+              className={`max-w-2xl text-base text-slate-600 sm:text-lg ${
+                locale === "ko" ? "break-keep text-balance" : ""
+              }`}
+            >
               {t("subtitle")}
             </p>
 
@@ -386,62 +390,25 @@ export default async function Home({
         </p>
       </section>
 
-      {/* About — 홈페이지 콘텐츠 깊이 보강용 짧은 소개 섹션 (2026-11-06, adpass.app 콘텐츠 품질 대응) */}
+      {/* About 요약 — 긴 소개(질문형 8개 항목)는 /about 페이지로 이동하고, 홈에는 요약과 링크만 둔다 (2026-12-11, 모바일 스크롤 길이 개선) */}
       <section className="border-t bg-muted/20 py-12">
-        <div className="mx-auto max-w-4xl px-4">
-          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="mx-auto max-w-2xl px-4 text-center">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             {t("aboutTitle")}
           </p>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading1")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody1")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading2")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody2")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading3")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody3")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading4")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody4")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading5")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody5")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading6")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody6")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading7")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody7")}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold">{t("aboutHeading8")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {t("aboutBody8")}
-              </p>
-            </div>
-          </div>
+          <p
+            className={`text-sm leading-relaxed text-muted-foreground sm:text-base ${
+              locale === "ko" ? "break-keep" : ""
+            }`}
+          >
+            {t("aboutSummary")}
+          </p>
+          <a
+            href={`/${locale}/about`}
+            className="mt-5 inline-block text-sm font-medium text-primary hover:underline"
+          >
+            {t("aboutLink")} →
+          </a>
         </div>
       </section>
     </div>

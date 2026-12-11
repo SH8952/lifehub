@@ -24,6 +24,8 @@
     "categoryStatusTitle": "Tools by Category",
     "toolsUnit": "tools",
     "aboutTitle": "About LifeHub",
+    "aboutSummary": "LifeHub is a free service that brings everyday calculators, converters, image and document tools, fun tools, and developer utilities together in one place. Most calculations run in your browser without sending data to a server.",
+    "aboutLink": "Read more about LifeHub",
     "aboutHeading1": "What Is LifeHub?",
     "aboutBody1": "LifeHub brings together practical calculators and conversion tools across 8 categories — Life & Health, Finance & Investment, Image & Media, Documents & PDF, Fun & Entertainment, Mini Games, Dev & IT, and General Utilities — all in one free service. No sign-up or installation is required; just search for a tool or browse by category and start using it right away.",
     "aboutHeading2": "How Is Your Privacy Handled?",

@@ -334,6 +334,13 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-11 (27) — 홈 소개 섹션 /about 이동(요약 카드로 대체) + 한국어 히어로 문구 어절 줄바꿈
+- 배경: 사용자가 모바일 화면(갤럭시 S24 울트라 412px 미리보기) 스크린샷으로 요청 — 홈 하단 「LIFEHUB 소개」 질문형 8개 항목이 세로로 길어 스크롤을 많이 차지 → 소개 페이지로 이동, 히어로 부제(「계산기, 체크리스트, 변환 도구까지…」)가 어절 중간에서 줄바꿈되는 문제(「실/행하세요」) 수정. 사전 설명(이해 확인·위험 요소 안내) 후 「너의 의견대로 진행」으로 승인(권장안: 홈에 요약 1~2줄 + 링크). 작업 전 백업: `_backups/home-about_20261211_0740`(홈 page.tsx, about page.tsx, messages 4개, PROJECT_RECORD.md).
+- 확인 사항: 소개 페이지는 신설하지 않고 기존 `/[locale]/about`(4개 언어, 푸터 「소개」 링크 대상)에 합침 — 새 URL·중복 페이지를 만들지 않기 위함. 홈 8개 항목은 기존 about 9개 항목과 내용이 달랐음.
+- 변경(파일 6개): ① `src/app/[locale]/page.tsx`: 홈 하단 소개 섹션을 요약 카드(제목 + 요약 문단 + 「LifeHub 소개 자세히 보기 →」 링크)로 교체, 히어로 부제 `<p>`에 한국어일 때만 `break-keep text-balance` 적용(일본어는 띄어쓰기가 없어 keep-all 시 줄이 넘칠 수 있고, 영어·스페인어는 원래 단어 단위). ② `src/app/[locale]/about/page.tsx`: `Home.aboutHeading1~8/aboutBody1~8` 번역 문구를 그대로 읽어 기존 9개 항목 중 마지막 「문의하기」 앞에 8개 항목 삽입(내용 중복·번역 삭제 없음). ③ `src/i18n/messages/{ko,en,ja,es}.json`: `Home.aboutSummary`, `Home.aboutLink` 2개씩 추가(기존 키는 모두 유지).
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과. 412px 기준 홈 세로 길이 ko 3,472→2,398px, en 3,793→2,583, ja 3,730→2,497, es 4,201→2,786. 4개 언어 가로 넘침 없음·콘솔 오류 0건. 한국어 히어로 부제 줄바꿈 「…변환 도구까지. / 브라우저에서 바로 실행하세요.」(어절 단위, 이전에는 「실/행하세요」). 링크가 `/{locale}/about`로 연결, `/about`은 4개 언어 모두 h2 17개(기존 9 + 이동 8), 처음 「LifeHub란」·마지막 「문의하기」, 가로 넘침 없음.
+- 참고: 홈 본문 분량이 줄어든 대신 요약 문단과 링크를 남겼고, /about 페이지의 본문 분량은 늘었음(ko 약 2,100자, en 약 4,300자, ja 약 2,400자, es 약 5,100자).
+
 ## 2026-12-11 (26) — 개발자 전용 모바일 미리보기 전환 버튼 추가 (로컬 전용)
 - 배경: 사용자 요청 — 형제 프로젝트(ExifLens·FlyDroneMap·firelic)에 이미 있는 로컬용 PC/모바일 전환 버튼을 lifehub에도 적용(모바일에서 불필요한 줄바꿈·UI 확인용). 클라우드 문서(`dev-viewport-toggle-footer-flydronemap-firelic-2026-12-01`, `exiflens-home-grid-mobile-2026-12-01`)를 확인했고, lifehub만 빠졌던 이유는 전용 대화방에서 따로 작업하기 위해서였음. 사용자가 사전 설명(이해 확인) 후 「헤더, 언어 설정 우측」으로 승인. 작업 전 백업: `_backups/dev-viewport_20261211_0657`(layout.tsx, PROJECT_RECORD.md, package.json).
 - 변경(파일 2개 + 기록): ① `src/components/dev-viewport-toggle.tsx` 신규(ExifLens 동일 컴포넌트 복사: 스마트폰 아이콘 버튼 → 현재 주소를 갤럭시 S24 울트라 412×915 iframe으로 열기, Esc/모니터 아이콘으로 PC 복귀, iframe 안에서는 버튼 숨김, `NODE_ENV !== "development"`이면 null). ② `src/app/[locale]/layout.tsx`: import 1줄 + 헤더 `<LanguageDropdown />` 바로 오른쪽에 `<DevViewportToggle className="-ml-2" />` 1줄(주석 포함 3줄 추가).
