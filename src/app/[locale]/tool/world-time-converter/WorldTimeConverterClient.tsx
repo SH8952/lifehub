@@ -6,23 +6,23 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Clock } from "lucide-react";
 import { data, type Locale } from "./data";
 
-const CITIES = [
-  { name: "서울 (Seoul)", tz: "Asia/Seoul" },
-  { name: "도쿄 (Tokyo)", tz: "Asia/Tokyo" },
-  { name: "베이징 (Beijing)", tz: "Asia/Shanghai" },
-  { name: "방콕 (Bangkok)", tz: "Asia/Bangkok" },
-  { name: "뉴델리 (New Delhi)", tz: "Asia/Kolkata" },
-  { name: "두바이 (Dubai)", tz: "Asia/Dubai" },
-  { name: "모스크바 (Moscow)", tz: "Europe/Moscow" },
-  { name: "런던 (London)", tz: "Europe/London" },
-  { name: "파리 (Paris)", tz: "Europe/Paris" },
-  { name: "베를린 (Berlin)", tz: "Europe/Berlin" },
-  { name: "뉴욕 (New York)", tz: "America/New_York" },
-  { name: "시카고 (Chicago)", tz: "America/Chicago" },
-  { name: "로스앤젤레스 (Los Angeles)", tz: "America/Los_Angeles" },
-  { name: "상파울루 (Sao Paulo)", tz: "America/Sao_Paulo" },
-  { name: "시드니 (Sydney)", tz: "Australia/Sydney" },
-  { name: "오클랜드 (Auckland)", tz: "Pacific/Auckland" },
+const CITIES: { tz: string; names: Record<Locale, string> }[] = [
+  { tz: "Asia/Seoul", names: { ko: "서울 (Seoul)", en: "Seoul", ja: "ソウル", es: "Seúl" } },
+  { tz: "Asia/Tokyo", names: { ko: "도쿄 (Tokyo)", en: "Tokyo", ja: "東京", es: "Tokio" } },
+  { tz: "Asia/Shanghai", names: { ko: "베이징 (Beijing)", en: "Beijing", ja: "北京", es: "Pekín" } },
+  { tz: "Asia/Bangkok", names: { ko: "방콕 (Bangkok)", en: "Bangkok", ja: "バンコク", es: "Bangkok" } },
+  { tz: "Asia/Kolkata", names: { ko: "뉴델리 (New Delhi)", en: "New Delhi", ja: "ニューデリー", es: "Nueva Delhi" } },
+  { tz: "Asia/Dubai", names: { ko: "두바이 (Dubai)", en: "Dubai", ja: "ドバイ", es: "Dubái" } },
+  { tz: "Europe/Moscow", names: { ko: "모스크바 (Moscow)", en: "Moscow", ja: "モスクワ", es: "Moscú" } },
+  { tz: "Europe/London", names: { ko: "런던 (London)", en: "London", ja: "ロンドン", es: "Londres" } },
+  { tz: "Europe/Paris", names: { ko: "파리 (Paris)", en: "Paris", ja: "パリ", es: "París" } },
+  { tz: "Europe/Berlin", names: { ko: "베를린 (Berlin)", en: "Berlin", ja: "ベルリン", es: "Berlín" } },
+  { tz: "America/New_York", names: { ko: "뉴욕 (New York)", en: "New York", ja: "ニューヨーク", es: "Nueva York" } },
+  { tz: "America/Chicago", names: { ko: "시카고 (Chicago)", en: "Chicago", ja: "シカゴ", es: "Chicago" } },
+  { tz: "America/Los_Angeles", names: { ko: "로스앤젤레스 (Los Angeles)", en: "Los Angeles", ja: "ロサンゼルス", es: "Los Ángeles" } },
+  { tz: "America/Sao_Paulo", names: { ko: "상파울루 (Sao Paulo)", en: "São Paulo", ja: "サンパウロ", es: "São Paulo" } },
+  { tz: "Australia/Sydney", names: { ko: "시드니 (Sydney)", en: "Sydney", ja: "シドニー", es: "Sídney" } },
+  { tz: "Pacific/Auckland", names: { ko: "오클랜드 (Auckland)", en: "Auckland", ja: "オークランド", es: "Auckland" } },
 ];
 
 function toLocalInputValue(d: Date) {
@@ -98,7 +98,7 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
               <select value={baseCityTz} onChange={(e) => setBaseCityTz(e.target.value)} className="w-full rounded-md border px-3 py-2 text-sm">
                 {CITIES.map((c) => (
                   <option key={c.tz} value={c.tz}>
-                    {c.name}
+                    {c.names[locale]}
                   </option>
                 ))}
               </select>
@@ -137,7 +137,7 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
               <div key={c.tz} className={`flex items-center justify-between rounded-lg border p-3 ${isBase ? "border-indigo-300 bg-indigo-50" : ""}`}>
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm font-medium">{c.name}</span>
+                  <span className="text-sm font-medium">{c.names[locale]}</span>
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-lg font-bold">{timeStr}</p>
