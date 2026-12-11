@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-11 (25) — 일본어 해설 12차(마지막): 운세·룰렛류 9개
+- 배경: 사용자 요청 「푸시완료.」→ 11차 보고에서 안내한 대로 12차 진행. 작업 전 백업: `_backups/ja12_before_20261211_0635`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 작업은 일본어 해설 파일 9개 추가·등록(page.tsx 각 2줄, ja-commentary/index.ts)이며 기존 기능 코드는 변경하지 않음.
+- 12차 대상 9개(일본어 해설 신규, 약 1,200~1,650자): nightmeal-roulette, daily-quote-generator, fortune-cookie, would-you-rather, daily-affirmation-generator, travel-destination-roulette, birthday-personality, compatibility, last-digit-fortune. 도구마다 제목 형식·표/목록/문단 구성·첫 문장 구조를 다르게 작성(all custom).
+- 출처(열어서 확인한 페이지만): fortune-cookie(Wikipedia Fortune cookie), would-you-rather(Wikipedia Would you rather), birthday-personality(Wikipedia Barnum effect), compatibility(Wikipedia Wuxing (Chinese philosophy)·Julian day). 나머지 5개는 출처 없이 도구 동작만 설명. (Wikipedia Wu Xing는 동음이의 페이지라 본문 페이지로 교체하여 인용)
+- 직접 실측한 사실: 야식 룰렛 11분류×6품=66품·디저트 선택 시 8회 모두 디저트 6품 내에서만 출력·결과 갱신은 버튼을 눌러야 함·회전 중 버튼 비활성, 명언 100회 클릭에서 20종 모두 출현·연속 중복 8회, 여행 룰렛 80회에서 15종 모두 출현, 버스데이 1990-01-01·2000-01-01 동일(자유인)·1990-01-02는 완벽주의자·366일이 12타입에 30~31일씩, 궁합 25조합 중 상생 10/동일 5/상극 10·1990-01-01(火)×1990-01-02(火) 75%·×01-03(土) 90%·1990-01-01×1992-05-05(金) 55%·1985-07-20(金)×1988-03-14(土) 90%·2026-12-01(土)×12-02(金) 90%·존재하지 않는 날짜 오류 메시지, 끝자리 운세 10종·2026-12-11 기준 숫자 10개가 8종 메시지로 분산(3과 7, 1과 5 동일).
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 9페이지: 390px 가로 넘침 없음, 콘솔 오류 0건, 출처 링크 수 일치(fortune-cookie 1·would-you-rather 1·birthday-personality 1·compatibility 2), 한국어 200.
+- 새로 발견한 사항(수정하지 않고 기록만): ① fortune-cookie: 페이지가 정적 생성(s-maxage=31536000)이라 메시지가 날짜마다 바뀌지 않고 배포(빌드) 시점의 날짜로 고정됨. FAQ의 「매일 새로운 운세」 문구와 불일치, 「포춘 쿠키 열기」 버튼은 같은 페이지 내 앵커 이동일 뿐 새로 뽑지 않음. ② nightmeal-roulette 일본어 데이터: Chinese 목록에 한글 항목 「짬뽕（海鮮麻辣麺）」「쟁반짜장」, 「冷麺」 중복 2회, Korean 목록 첫 항목이 「チャウプー（鍋料理）」, 「ブリト」「エルグレー」「胡瓜菓子」 등 어색한 번역. ③ birthday-personality: 날짜를 비우고 버튼을 누르면 이전 결과가 그대로 남음, 연도는 결과에 영향 없음(도구 설명대로). ④ last-digit-fortune: 날짜 해시 방식이라 서로 다른 숫자가 같은 메시지로 나오는 경우가 있음(설계 한계, 일본어 FAQ와는 모순 없음). ⑤ compatibility: 이름 입력은 결과 계산에 쓰이지 않고 표시용으로만 사용됨.
+- 남은 일본어 보강: 0개(얇은 페이지 일본어 해설 12차까지 완료). 별도 보류: 한국어 800자 미만 페이지 39개 보고.
+
 ## 2026-12-10 (24) — 일본어 해설 11차: 생활·금융·운동 계산 도구 11개
 - 배경: 사용자 요청 「푸시완료.」→ 10차 보고에서 안내한 대로 11차 진행. 작업 전 백업: `_backups/ja11_before_20261210_0924`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
 - 11차 대상 11개(일본어 해설 신규, 약 1,350~1,840자): quit-smoking-savings, recipe-serving-converter, break-even-point-calculator, tip-calculator, salary-raise-calculator, currency-exchange-fee-compare, car-insurance-estimator, running-pace-calculator, paint-amount-calculator, cooking-measurement-converter, golf-distance-handicap-calculator. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.

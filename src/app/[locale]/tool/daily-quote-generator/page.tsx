@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function DailyQuoteGeneratorPage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="daily-quote-generator" />
       <DailyQuoteGenerator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="daily-quote-generator" />
+      <JaCommentary locale={locale} toolId="daily-quote-generator" />
       <RelatedTools locale={locale} toolId="daily-quote-generator" />
     </>
   );

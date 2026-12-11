@@ -4,6 +4,7 @@ import { i18nData, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default async function NightmealRoulettePage({
       <ToolBreadcrumbJsonLd locale={locale} toolId="nightmeal-roulette" />
       <NightmealRoulette initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="nightmeal-roulette" />
+      <JaCommentary locale={locale} toolId="nightmeal-roulette" />
       <RelatedTools locale={locale} toolId="nightmeal-roulette" />
     </>
   );

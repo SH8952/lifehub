@@ -130,4 +130,13 @@ export const jaCommentaryLoaders: Record<string, Loader> = {
   "paint-amount-calculator": () => import("./tools/paint-amount-calculator"),
   "cooking-measurement-converter": () => import("./tools/cooking-measurement-converter"),
   "golf-distance-handicap-calculator": () => import("./tools/golf-distance-handicap-calculator"),
+  "nightmeal-roulette": () => import("./tools/nightmeal-roulette"),
+  "daily-quote-generator": () => import("./tools/daily-quote-generator"),
+  "fortune-cookie": () => import("./tools/fortune-cookie"),
+  "would-you-rather": () => import("./tools/would-you-rather"),
+  "daily-affirmation-generator": () => import("./tools/daily-affirmation-generator"),
+  "travel-destination-roulette": () => import("./tools/travel-destination-roulette"),
+  "birthday-personality": () => import("./tools/birthday-personality"),
+  "compatibility": () => import("./tools/compatibility"),
+  "last-digit-fortune": () => import("./tools/last-digit-fortune"),
 };

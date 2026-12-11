@@ -5,6 +5,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 type Locale = "ko" | "en" | "ja" | "es";
 
@@ -347,6 +348,7 @@ export default async function FortuneCookiePage({
 
     </div>
       <KoCommentary locale={locale} toolId="fortune-cookie" />
+      <JaCommentary locale={locale} toolId="fortune-cookie" />
       <RelatedTools locale={locale} toolId="fortune-cookie" />
     </>
   );
