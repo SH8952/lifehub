@@ -17,6 +17,8 @@ import {
   categoryToolsMap,
   allTools,
   totalToolsCount,
+  KO_ONLY_TOOL_IDS,
+  toolsForLocale,
   nameKeyMap,
   descKeyMap,
 } from "@/lib/tools-data";
@@ -208,7 +210,7 @@ export default async function Home({
   // 카테고리별 도구 수 (우측 위젯 + 좌측 스포트라이트에 사용, 실제 데이터 기반)
   const categoryStats = categories.map((c) => ({
     ...c,
-    count: (categoryToolsMap[c.id] ?? []).length,
+    count: toolsForLocale(c.id, locale).length,
   }));
   const maxCategoryCount = Math.max(...categoryStats.map((c) => c.count), 1);
   const toolsUnit = t("toolsUnit");
@@ -328,7 +330,7 @@ export default async function Home({
             {t("categories")}
           </p>
           <p className="text-xs text-muted-foreground">
-            {t("statsToolsLabel")} {totalToolsCount}{toolsUnit} · {t("statsLanguagesLabel")} {languageCount} · {t("statsCategoriesLabel")} {categoryCount}
+            {t("statsToolsLabel")} {locale === "ko" ? totalToolsCount + KO_ONLY_TOOL_IDS.length : totalToolsCount}{toolsUnit} · {t("statsLanguagesLabel")} {languageCount} · {t("statsCategoriesLabel")} {categoryCount}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">

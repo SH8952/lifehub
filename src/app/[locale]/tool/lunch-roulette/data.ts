@@ -162,7 +162,7 @@ export const i18nData: Record<Locale, Data> = {
     faq: [
       { q: "다른 카테고리도 추가될 수 있나요?", a: "네, 인기 카테고리를 수시로 업데이트하고 있습니다. 문의 페이지를 통해 원하는 카테고리를 알려주세요!" },
       { q: "룰렛은 몇 번이나 돌릴 수 있나요?", a: "무제한으로 돌릴 수 있습니다. 마음에 드는 메뉴가 나올 때까지 도전해보세요." },
-      { q: "회식을 위한 메뉴 추천도 가능한가요?", a: "기본 메뉴 외에 '회식' 카테고리를 추가로 준비 중입니다." },
+      { q: "회식을 위한 메뉴 추천도 가능한가요?", a: "별도의 '회식' 카테고리는 없지만, '전체'를 고르거나 여럿이 먹기 좋은 카테고리를 골라 룰렛을 돌리면 함께 먹을 메뉴를 정하는 데 쓸 수 있습니다. 원하는 카테고리는 문의 페이지로 알려 주세요." },
     ],
     spinning: "룰렛 돌리는 중...",
   },
@@ -184,7 +184,7 @@ export const i18nData: Record<Locale, Data> = {
     faq: [
       { q: "Can more categories be added?", a: "Yes, we regularly update popular categories. Let us know what category you'd like to see!" },
       { q: "How many times can I spin the roulette?", a: "Unlimited spins! Keep trying until you find a menu you like." },
-      { q: "Can this recommend menus for group dining?", a: "We're preparing a 'group dining' category in addition to basic menus." },
+      { q: "Can this recommend menus for group dining?", a: "There is no separate 'group dining' category, but you can pick 'All' or a category that suits sharing and spin the roulette to choose a menu for the whole group. If you would like a dedicated category, let us know through the contact page." },
     ],
     spinning: "Spinning the roulette...",
   },
@@ -206,7 +206,7 @@ export const i18nData: Record<Locale, Data> = {
     faq: [
       { q: "別のカテゴリも追加されますか？", a: "はい、人気カテゴリを更新しています。ご希望のカテゴリがあればお知らせください！" },
       { q: "ルーレットは何回でも回せますか？", a: "はい、無制限に回せます。気に入るメニューが出るまでチャレンジしてください。" },
-      { q: "会食のメニュー推薦もできますか？", a: "基本メニューに加えて「会食」カテゴリを準備中です。" },
+      { q: "会食のメニュー推薦もできますか？", a: "専用の「会食」カテゴリはありませんが、「すべて」や皆で食べやすいカテゴリを選んでルーレットを回せば、みんなで食べるメニュー選びに使えます。ご希望のカテゴリはお問い合わせページからお知らせください。" },
     ],
     spinning: "ルーレットを回しています...",
   },
@@ -228,7 +228,7 @@ export const i18nData: Record<Locale, Data> = {
     faq: [
       { q: "¿Se añadirán más categorías?", a: "¡Sí! Actualizamos categorías populares regularmente. ¡Dinos qué categoría te gustaría ver!" },
       { q: "¿Cuántas veces puedo girar la ruleta?", a: "¡Ilimitado! Sigue intentando hasta encontrar un menú que te guste." },
-      { q: "¿Puede recomendar menús para comidas grupales?", a: "Estamos preparando una categoría de 'comidas grupales' además de los menús básicos." },
+      { q: "¿Puede recomendar menús para comidas grupales?", a: "No hay una categoría específica de 'comidas grupales', pero puedes elegir 'Todos' o una categoría adecuada para compartir y girar la ruleta para decidir el menú de todo el grupo. Si quieres una categoría propia, avísanos desde la página de contacto." },
     ],
     spinning: "Girando la ruleta...",
   },

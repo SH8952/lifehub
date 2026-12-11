@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock } from "lucide-react";
 import { data, type Locale } from "./data";
@@ -36,7 +36,13 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
   const d = data[locale];
 
   const [baseCityTz, setBaseCityTz] = useState("Asia/Seoul");
-  const [inputValue, setInputValue] = useState(() => toLocalInputValue(new Date()));
+  // 서버 렌더(빌드 시점 시각)와 접속 시점 시각이 달라 하이드레이션 오류(#418)가
+  // 나지 않도록, 초기값은 비워 두고 마운트 후에 현재 시각을 채운다.
+  const [inputValue, setInputValue] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setInputValue((prev) => prev || toLocalInputValue(new Date())), 0);
+    return () => clearTimeout(id);
+  }, []);
 
   // interpret the naive input datetime as being in baseCityTz
   const utcMs = useMemo(() => {
@@ -123,8 +129,9 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
         <div className="grid gap-3 sm:grid-cols-2">
           {CITIES.map((c) => {
             const dateObj = new Date(utcMs);
-            const dateStr = new Intl.DateTimeFormat("en-CA", { timeZone: c.tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(dateObj);
-            const timeStr = new Intl.DateTimeFormat("en-GB", { timeZone: c.tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(dateObj);
+            const hasValue = inputValue.includes("T") && Number.isFinite(utcMs);
+            const dateStr = hasValue ? new Intl.DateTimeFormat("en-CA", { timeZone: c.tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(dateObj) : "\u00A0";
+            const timeStr = hasValue ? new Intl.DateTimeFormat("en-GB", { timeZone: c.tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(dateObj) : "--:--";
             const isBase = c.tz === baseCityTz;
             return (
               <div key={c.tz} className={`flex items-center justify-between rounded-lg border p-3 ${isBase ? "border-indigo-300 bg-indigo-50" : ""}`}>

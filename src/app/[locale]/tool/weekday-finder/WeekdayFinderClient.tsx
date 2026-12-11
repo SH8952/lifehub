@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { data, type Locale } from "./data";
 
@@ -36,9 +36,18 @@ export default function WeekdayFinder({ initialLocale }: { initialLocale: Locale
   const t = useTranslations("Tools");
   const d = data[locale];
 
-  const [dateStr, setDateStr] = useState(() => toYMD(new Date()));
+  // 서버 렌더(빌드 시점 날짜)와 접속 시점 날짜가 달라 하이드레이션 오류(#418)가
+  // 나지 않도록, 초기값은 비워 두고 마운트 후에 오늘 날짜를 채운다.
+  const [dateStr, setDateStr] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setDateStr((prev) => prev || toYMD(new Date())), 0);
+    return () => clearTimeout(id);
+  }, []);
 
   const result = useMemo(() => {
+    if (!dateStr) {
+      return { weekdayName: "-", isWeekend: false, weekNumber: "-" as number | string, dayOfYear: "-" as number | string };
+    }
     const dt = new Date(dateStr + "T00:00:00");
     const weekday = dt.getDay();
     return {
@@ -82,7 +91,7 @@ export default function WeekdayFinder({ initialLocale }: { initialLocale: Locale
             <p className="text-sm font-medium text-indigo-600">{d.resultLabel}</p>
             <p className="mt-2 text-4xl font-bold text-indigo-800">{result.weekdayName}</p>
             <p className={`mt-2 text-sm font-semibold ${result.isWeekend ? "text-red-600" : "text-green-700"}`}>
-              {result.isWeekend ? d.isWeekend : d.isWeekday}
+              {dateStr ? (result.isWeekend ? d.isWeekend : d.isWeekday) : "\u00A0"}
             </p>
           </div>
 

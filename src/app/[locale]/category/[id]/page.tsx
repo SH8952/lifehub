@@ -5,6 +5,7 @@ import { SITE_URL, pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 import { Card, CardContent } from "@/components/ui/card";
 import { categoryToolsMap, toolsForLocale } from "@/lib/tools-data";
 import { BackLink } from "@/components/back-link";
+import { categoryIntro } from "@/lib/category-intro";
 
 // 날짜별 도구 순서 순환(홈페이지 "오늘의 도구"와 같은 방식, UTC 기준 하루 단위).
 // 정적 생성 페이지이므로 1시간마다 재계산되도록 revalidate를 둡니다.
@@ -125,6 +126,16 @@ export default async function CategoryPage({
           </div>
         </div>
       </div>
+
+      {categoryIntro[id] && (
+        <p
+          className={`mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base ${
+            locale === "ko" ? "break-keep" : ""
+          }`}
+        >
+          {categoryIntro[id][(locale as "ko" | "en" | "ja" | "es") in categoryIntro[id] ? (locale as "ko" | "en" | "ja" | "es") : "ko"]}
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {tools.map((tool) => (
