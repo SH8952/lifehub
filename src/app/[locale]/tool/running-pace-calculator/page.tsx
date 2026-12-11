@@ -4,6 +4,7 @@ import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -25,6 +26,7 @@ export default async function RunningPaceCalculatorPage({ params }: { params: Pr
       <ToolBreadcrumbJsonLd locale={locale} toolId="running-pace-calculator" />
       <RunningPaceCalculator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="running-pace-calculator" />
+      <JaCommentary locale={locale} toolId="running-pace-calculator" />
       <RelatedTools locale={locale} toolId="running-pace-calculator" />
     </>
   );

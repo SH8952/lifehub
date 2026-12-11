@@ -6,6 +6,7 @@ import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import JaCommentary from "@/components/JaCommentary";
 
 export async function generateMetadata({
   params,
@@ -104,6 +105,7 @@ export default async function TipCalculatorPage({
 
     </div>
       <KoCommentary locale={locale} toolId="tip-calculator" />
+      <JaCommentary locale={locale} toolId="tip-calculator" />
       <RelatedTools locale={locale} toolId="tip-calculator" />
     </>
   );

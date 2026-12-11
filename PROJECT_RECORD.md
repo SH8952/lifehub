@@ -334,6 +334,15 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-10 (24) — 일본어 해설 11차: 생활·금융·운동 계산 도구 11개
+- 배경: 사용자 요청 「푸시완료.」→ 10차 보고에서 안내한 대로 11차 진행. 작업 전 백업: `_backups/ja11_before_20261210_0924`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
+- 11차 대상 11개(일본어 해설 신규, 약 1,350~1,840자): quit-smoking-savings, recipe-serving-converter, break-even-point-calculator, tip-calculator, salary-raise-calculator, currency-exchange-fee-compare, car-insurance-estimator, running-pace-calculator, paint-amount-calculator, cooking-measurement-converter, golf-distance-handicap-calculator. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.
+- 출처(열어서 확인한 페이지만): break-even-point-calculator(Wikipedia Break-even (economics)), tip-calculator(Wikipedia Tip (gratuity)), currency-exchange-fee-compare(Wikipedia Bid–ask spread), running-pace-calculator(Wikipedia Peter Riegel: 지수 1.06·3.5~230분·1977년), paint-amount-calculator(Wikipedia Pyeong: 3.3058㎡), cooking-measurement-converter(Wikipedia Cooking weights and measures: 컵 용량이 나라별로 다름), golf-distance-handicap-calculator(Wikipedia World Handicap System: 슬로프 113·최근 20라운드 중 상위 8라운드 평균). 나머지 4개(금연 절약, 레시피 인분, 연봉 인상, 자동차 보험)는 출처 없이 동작 설명만. Wikipedia 페이지에서 수식 자체는 추출되지 않아 수식은 도구 동작으로만 서술하고, 확인되지 않은 「일본 컵 200ml」 등은 쓰지 않음.
+- 직접 실측한 사실: 금연 0/30/365일 전·미래 날짜 오류, 레시피 3가지 배율(×2/×0.67/×0.25), 손익분기 6가지 입력(1,000개/1,667개/경고 등), 팁 4가지 계산·4가지 입력 오류, 연봉 5가지 입력, 환전 기본값(수수료 17,500/1,750, 외화 727.78/739.44), 자동차 보험 7가지 입력과 경계값(65세·경력 10/11년), 달리기 페이스 5가지 기록과 예상 시간, 페인트 7가지 조합(6 L·7.5 L·6.7 L 등), 요리 계량 7재료×1컵 외 9가지 환산, 골프 4가지 헤드 스피드·5가지 핸디캡 입력.
+- 검증(로컬 빌드, 라이브 사이트 미사용): tsc 오류 0건, 전체 빌드 통과, 일본어 11페이지: 390px 가로 넘침 없음, 콘솔 오류 0건, 출처 링크 수 일치, 한국어 200.
+- 새로 발견한 사항(수정하지 않고 기록만): ① quit-smoking-savings: 지출액에 음수를 넣으면 음수 절약액이 표시되고, 시작일이 비어 있으면 아무 반응 없이 이전 결과가 남음. ② break-even-point-calculator: 고정비에 음수를 넣으면 「-0 個」로 표시. ③ salary-raise-calculator: 현재 연봉 0에 목표 연봉을 넣으면 환산 인상률이 「Infinity%」로 표시. ④ tip-calculator: 결과가 소수 둘째 자리까지만 표시되고 천 단위 구분·통화 기호가 없음. ⑤ currency-exchange-fee-compare: 금액 단위가 KRW로 고정(일본어 화면에도 「KRW」·「ウォン」으로 표시). ⑥ golf-distance-handicap-calculator: 간이 핸디캡 추정값이 차이값과 같은 숫자(별도 보정 없음). (앞 차수에서 기록한 미수정 사항도 그대로 남아 있음)
+- 남은 일본어 보강: 약 9개 (12차 9 예정).
+
 ## 2026-12-10 (23) — 일본어 해설 10차: 텍스트·계산 도구 9개
 - 배경: 사용자 요청 「푸시완료.」→ 9차 보고에서 안내한 대로 10차 진행(직전에 「푸시 권한없음」 수정 요청이 있었고, 9차 푸시 스크립트의 실행 권한이 풀려 있던 것을 복구함: 파일 내용을 고친 뒤 권한을 주어야 했는데 순서가 반대였음. 이후 스크립트는 모든 수정 후 마지막에 권한 부여). 작업 전 백업: `_backups/ja10_before_20261210_0652`(src, PROJECT_RECORD.md, package.json, package-lock.json). 이번 차수는 도구 코드·동작 변경 없이 일본어 해설 추가만(패키지 변경 없음).
 - 10차 대상 9개(일본어 해설 신규, 약 1,340~1,710자): special-characters-list, regex-tester, text-diff, word-frequency, tire-pressure-size-calculator, sleep-cycle-calculator, beverage-abv-coffee-ratio-calculator, clothing-shoe-size-converter, exercise-calorie-calculator. 도구마다 실제로 입력해 본 값으로 서술하고, 제목·표·목록·문단 구성과 첫 문장 구조를 다르게 작성.
