@@ -6,6 +6,7 @@ import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({
   params,
@@ -105,6 +106,7 @@ export default async function SalaryNetCalculatorPage({
 
     </div>
       <KoCommentary locale={locale} toolId="salary-net-calculator" />
+      <EnCommentary locale={locale} toolId="salary-net-calculator" />
       <RelatedTools locale={locale} toolId="salary-net-calculator" />
     </>
   );

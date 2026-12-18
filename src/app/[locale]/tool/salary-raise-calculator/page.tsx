@@ -5,6 +5,7 @@ import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({
   params,
@@ -39,6 +40,7 @@ export default async function SalaryRaiseCalculatorPage({
       <SalaryRaiseCalculator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="salary-raise-calculator" />
       <JaCommentary locale={locale} toolId="salary-raise-calculator" />
+      <EnCommentary locale={locale} toolId="salary-raise-calculator" />
       <RelatedTools locale={locale} toolId="salary-raise-calculator" />
     </>
   );

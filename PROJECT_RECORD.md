@@ -334,6 +334,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-19 (32) — 영어 도구 해설 블록 신설 + 노출·순위 있는 영어 페이지 10개 보강(정밀 점검 2번 시범)
+- 배경: 12/17 서치 콘솔 보고서에서 노출의 64.7%가 영어 페이지인데, 영어·스페인어에는 한국어·일본어와 달리 도구별 해설 블록 시스템이 없어 본문이 사용법·FAQ 수준(약 250단어)이던 것이 원인으로 확인됨. 맥북 복구(12/19) 후 사용자가 「노출·순위 있는 페이지부터」·「영어 시범 10개 먼저」를 선택. 작업 전 백업: `_backups/en_commentary_before_20261218_1641`.
+- 신설: `src/components/EnCommentary.tsx`(JaCommentary 구조 복제·영어 제목 후보·`locale === "en"`에서만 렌더, 서버 컴포넌트, 클라이언트 JS 없음) + `src/lib/en-commentary/index.ts`(도구 id → 데이터 로더) + `src/lib/en-commentary/tools/*.ts`. 한국어·일본어·스페인어 페이지, 기존 도구 화면·라우팅·메타데이터는 변경 없음.
+- 적용 10개(영어 전용 해설 신규 작성, 번역 아님): card-installment-calculator, weight-loss-goal-calculator, salary-raise-calculator, beverage-abv-coffee-ratio-calculator, subnet-calculator, salary-net-calculator(한국 급여 기준·KRW임을 명시), running-pace-calculator, credit-score-checklist(점수 계산기가 아닌 습관 체크리스트·한국 신용평가 관행 명시), birthday-compatibility, percentage-calculator. 각 page.tsx에 import 1줄 + `<EnCommentary />` 1줄만 추가.
+- 사실 검증: 해설에 쓴 모든 계산 예시(체중 감량 표, 연봉 인상·목표 환산, 술 희석, 커피 비율, 리겔 예측, 서브넷, 월 실수령 36M/60M·구간 경계 3,199,999/3,200,000·부양가족 효과, 카드 할부, 생일 궁합 점수 4건)를 실제 코드 로직으로 Node에서 재계산해 일치 확인. 외부 자료는 이미 열어 확인한 것(CDC, Wikipedia ABV·Coffee preparation·Riegel·Percentage, RFC 4632·3021)과 이번에 연 CFPB 「What is a credit score?」만 인용.
+- 검증: eslint 통과, `tsc` 신규 오류 0(기존 html2canvas-pro 2건만), localhost(webpack dev)에서 en 10개 페이지 200·해설 섹션 렌더 확인(영어 본문 약 250 → 515~788단어), ko·ja·es 페이지 정상. 해설 제목·순서·표시 형태는 도구 id 해시로 페이지마다 달라짐.
+- 남은 일: 영어 시범 결과(서치 콘솔 반영 후 노출·크롤 변화) 확인 뒤 영어 나머지 도구·스페인어 해설 시스템 확장 여부 결정. 일본어 해설 없는 페이지(salary-net, couple-name-compatibility 등)는 별도.
+
 ## 2026-12-12 (31) — 항목 (30)에서 발견한 2가지 문제 수정(세계 시간대 변환기 도시 이름·영어/스페인어 홈 통계)
 - 배경: (30)에서 「확인 대기」로 남긴 두 건에 대해 사용자가 수정 요청. 작업 전 백업: `_backups/cityunit_before_20261211_1528`.
 - 세계 시간대 변환기: 도시 이름이 모든 언어에서 한글이던 것을 언어별 이름으로 분리(ko는 기존 표기 유지, en 영문, ja 가타카나·한자, es 스페인어 표기). 일본어·영어·스페인어 페이지의 한글 문자 수가 0이 됨. 파일: `world-time-converter/WorldTimeConverterClient.tsx`.

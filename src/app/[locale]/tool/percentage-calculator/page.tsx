@@ -5,6 +5,7 @@ import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
 import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({
   params,
@@ -40,6 +41,7 @@ export default async function PercentageCalculatorPage({
       <RelatedTools locale={locale} toolId="percentage-calculator" />
       <KoCommentary locale={locale} toolId="percentage-calculator" />
       <JaCommentary locale={locale} toolId="percentage-calculator" />
+      <EnCommentary locale={locale} toolId="percentage-calculator" />
     </>
   );
 }

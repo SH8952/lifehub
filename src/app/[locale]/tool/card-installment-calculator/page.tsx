@@ -5,6 +5,7 @@ import CardInstallmentCalculatorClient from "./CardInstallmentCalculatorClient";
 import { i18n, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({
   params,
@@ -103,6 +104,7 @@ export default async function CardInstallmentCalculatorPage({
       <p className="mt-4 text-sm text-muted-foreground">{d.footer}</p>
 
     </div>
+      <EnCommentary locale={locale} toolId="card-installment-calculator" />
       <RelatedTools locale={locale} toolId="card-installment-calculator" />
     </>
   );

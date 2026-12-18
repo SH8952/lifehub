@@ -5,6 +5,7 @@ import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import KoCommentary from "@/components/KoCommentary";
 import JaCommentary from "@/components/JaCommentary";
 import RelatedTools from "@/components/RelatedTools";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -27,6 +28,7 @@ export default async function BeverageAbvCoffeeRatioCalculatorPage({ params }: {
       <BeverageAbvCoffeeRatioCalculator initialLocale={locale as Locale} />
       <KoCommentary locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
       <JaCommentary locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
+      <EnCommentary locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
       <RelatedTools locale={locale} toolId="beverage-abv-coffee-ratio-calculator" />
     </>
   );

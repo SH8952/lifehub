@@ -3,6 +3,7 @@ import CreditScoreChecklist from "./CreditScoreChecklistClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
 import RelatedTools from "@/components/RelatedTools";
+import EnCommentary from "@/components/EnCommentary";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function CreditScoreChecklistPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="credit-score-checklist" />
       <CreditScoreChecklist initialLocale={locale as Locale} />
+      <EnCommentary locale={locale} toolId="credit-score-checklist" />
       <RelatedTools locale={locale} toolId="credit-score-checklist" />
     </>
   );
