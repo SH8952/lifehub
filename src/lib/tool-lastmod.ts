@@ -217,7 +217,7 @@ export const toolLastmod: Record<string, string> = {
   "tire-pressure-size-calculator": "2026-12-11",
   "tojung-fortune": "2026-11-26",
   "trait-mindset-card-maker": "2026-12-11",
-  "travel-destination-roulette": "2026-12-09",
+  "travel-destination-roulette": "2026-12-19",
   "trend-slang-quiz": "2026-12-09",
   "truth-game-questions": "2026-12-11",
   "unicode-info": "2026-12-09",

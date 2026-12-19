@@ -29,19 +29,92 @@ const THEMES: Record<Locale, ThemeInfo>[] = [
   { ko: { name: "조용한 도서관·북카페 투어", reason: "책과 함께 느린 하루를 보내고 싶습니다." }, en: { name: "Quiet Library & Book Cafe Tour", reason: "A wish to spend a slow day with books." }, ja: { name: "静かな図書館・ブックカフェ巡り", reason: "本と一緒にゆっくりした一日を過ごしたいです。" }, es: { name: "Tour de Biblioteca y Cafés Literarios Tranquilos", reason: "Un deseo de pasar un día lento con libros." } },
 ];
 
+// 한국어 전용 조건 선택(계절·동행·예산). 각 테마의 분위기를 기준으로 붙인 가벼운 분류이며 THEMES와 같은 순서입니다.
+const SEASONS = ["봄", "여름", "가을", "겨울"];
+const COMPANIONS = ["혼자", "연인·부부", "친구", "가족"];
+const BUDGETS = ["알뜰", "보통", "여유"];
+
+interface KoTag {
+  s: string[];
+  c: string[];
+  b: string[];
+}
+
+const ALL_S = SEASONS;
+const ALL_C = COMPANIONS;
+const ALL_B = BUDGETS;
+
+const KO_TAGS: KoTag[] = [
+  { s: ["봄", "여름", "가을"], c: ["혼자", "연인·부부", "친구"], b: ["알뜰", "보통"] }, // 한적한 바닷가 마을
+  { s: ALL_S, c: ["혼자", "연인·부부", "친구"], b: ["보통", "여유"] }, // 활기찬 대도시 탐방
+  { s: ["겨울"], c: ["연인·부부", "친구", "가족"], b: ["보통", "여유"] }, // 눈 덮인 산속 마을
+  { s: ["봄", "가을", "겨울"], c: ["혼자", "연인·부부", "가족"], b: ["알뜰", "보통"] }, // 전통이 살아있는 고즈넉한 마을
+  { s: ["여름", "겨울"], c: ["연인·부부", "친구", "가족"], b: ["보통", "여유"] }, // 이국적인 열대 섬
+  { s: ALL_S, c: ALL_C, b: ALL_B }, // 미식 여행
+  { s: ["봄", "여름", "가을"], c: ["연인·부부", "친구", "가족"], b: ["알뜰", "보통"] }, // 캠핑
+  { s: ["봄", "가을", "겨울"], c: ["혼자", "연인·부부", "친구"], b: ["보통", "여유"] }, // 예술과 건축이 가득한 도시
+  { s: ["봄", "가을", "겨울"], c: ["혼자", "연인·부부", "가족"], b: ["보통", "여유"] }, // 온천과 휴식
+  { s: ["가을", "겨울"], c: ["혼자", "연인·부부", "친구"], b: ["보통", "여유"] }, // 오로라나 별이 가득한 하늘
+  { s: ["봄", "여름", "가을"], c: ["혼자", "친구"], b: ["알뜰", "보통"] }, // 배낭여행
+  { s: ["봄", "여름", "가을"], c: ["친구", "가족"], b: ["보통", "여유"] }, // 가족과 함께하는 테마파크
+  { s: ["봄", "여름", "가을"], c: ["연인·부부", "친구", "가족"], b: ["여유"] }, // 섬과 섬을 잇는 크루즈
+  { s: ALL_S, c: ["혼자", "연인·부부", "친구"], b: ALL_B }, // 포토 스팟 탐방
+  { s: ALL_S, c: ["혼자", "연인·부부", "친구"], b: ["알뜰", "보통"] }, // 조용한 도서관·북카페 투어
+];
+
+interface SpinResult {
+  info: ThemeInfo;
+  idx: number;
+  dropped: string[];
+}
+
 export default function TravelDestinationRoulette({ initialLocale }: { initialLocale: Locale }) {
   const locale: Locale = initialLocale;
   const t = useTranslations("Tools");
   const d = data[locale];
 
-  const [result, setResult] = useState<ThemeInfo | null>(null);
+  const [result, setResult] = useState<SpinResult | null>(null);
   const [spinning, setSpinning] = useState(false);
+  const [season, setSeason] = useState("");
+  const [companion, setCompanion] = useState("");
+  const [budget, setBudget] = useState("");
+  const filters = d.filters;
 
   const spin = () => {
     setSpinning(true);
     setTimeout(() => {
-      const idx = Math.floor(Math.random() * THEMES.length);
-      setResult(THEMES[idx][locale]);
+      let candidates = THEMES.map((_, i) => i);
+      let dropped: string[] = [];
+      if (filters) {
+        const matches = (i: number, useC: boolean, useB: boolean) => {
+          const tag = KO_TAGS[i];
+          return (
+            (!season || tag.s.includes(season)) &&
+            (!useC || !companion || tag.c.includes(companion)) &&
+            (!useB || !budget || tag.b.includes(budget))
+          );
+        };
+        // 조건에 맞는 테마가 없으면 예산 → 동행 → 계절 순으로 조건을 뺀다.
+        const steps: { useC: boolean; useB: boolean; useS: boolean; drop: string[] }[] = [
+          { useS: true, useC: true, useB: true, drop: [] },
+          { useS: true, useC: true, useB: false, drop: [budget ? filters.budgetLabel : ""] },
+          { useS: true, useC: false, useB: false, drop: [budget ? filters.budgetLabel : "", companion ? filters.companionLabel : ""] },
+          { useS: false, useC: false, useB: false, drop: [budget ? filters.budgetLabel : "", companion ? filters.companionLabel : "", season ? filters.seasonLabel : ""] },
+        ];
+        for (const st of steps) {
+          const found = candidates.filter((i) => {
+            if (!st.useS) return true;
+            return matches(i, st.useC, st.useB);
+          });
+          if (found.length > 0) {
+            candidates = found;
+            dropped = st.drop.filter(Boolean);
+            break;
+          }
+        }
+      }
+      const idx = candidates[Math.floor(Math.random() * candidates.length)];
+      setResult({ info: THEMES[idx][locale], idx, dropped });
       setSpinning(false);
     }, 400);
   };
@@ -70,6 +143,56 @@ export default function TravelDestinationRoulette({ initialLocale }: { initialLo
 
       <Card>
         <CardContent className="space-y-5 p-6">
+          {filters && (
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium">{filters.seasonLabel}</span>
+                <select
+                  value={season}
+                  onChange={(e) => setSeason(e.target.value)}
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">{filters.any}</option>
+                  {SEASONS.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium">{filters.companionLabel}</span>
+                <select
+                  value={companion}
+                  onChange={(e) => setCompanion(e.target.value)}
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">{filters.any}</option>
+                  {COMPANIONS.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium">{filters.budgetLabel}</span>
+                <select
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">{filters.any}</option>
+                  {BUDGETS.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+
           <button
             onClick={spin}
             disabled={spinning}
@@ -81,10 +204,21 @@ export default function TravelDestinationRoulette({ initialLocale }: { initialLo
 
           {result && !spinning && (
             <div className="space-y-3 rounded-lg bg-indigo-50 p-6 text-center">
+              {filters && result.dropped.length > 0 && (
+                <p className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                  {filters.relaxedNote.replace("{list}", result.dropped.join("·"))}
+                </p>
+              )}
               <p className="text-sm text-indigo-600">{d.themeLabel}</p>
-              <p className="text-2xl font-bold text-indigo-800">{result.name}</p>
+              <p className="text-2xl font-bold text-indigo-800">{result.info.name}</p>
               <p className="text-sm text-indigo-600">{d.reasonLabel}</p>
-              <p className="text-base text-indigo-900">{result.reason}</p>
+              <p className="text-base text-indigo-900">{result.info.reason}</p>
+              {filters && (
+                <p className="text-sm text-indigo-700">
+                  {filters.tagsLabel}: {filters.seasonLabel} {KO_TAGS[result.idx].s.join("·")} / {filters.companionLabel}{" "}
+                  {KO_TAGS[result.idx].c.join("·")} / {filters.budgetLabel} {KO_TAGS[result.idx].b.join("·")}
+                </p>
+              )}
             </div>
           )}
         </CardContent>
