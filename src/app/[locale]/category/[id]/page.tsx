@@ -11,6 +11,30 @@ import { categoryIntro } from "@/lib/category-intro";
 // 정적 생성 페이지이므로 1시간마다 재계산되도록 revalidate를 둡니다.
 export const revalidate = 3600;
 
+// 소개 문단에서 문장 단위로 앞부분을 모아 검색 설명(meta description)으로 만든다.
+// 첫 문장은 항상 넣고, 다음 문장은 길이 한도 안에 들어올 때만 이어 붙인다(문장 중간에서 자르지 않음).
+// 첫 문장만으로 너무 짧으면(한도의 절반 미만) 한도의 1.6배까지는 다음 문장을 더 붙이고,
+// 첫 문장이 한도보다 훨씬 길면 단어 경계에서 잘라 말줄임표를 붙인다.
+function metaDescriptionFromIntro(intro: string | undefined, locale: string): string | undefined {
+  if (!intro) return undefined;
+  const limit = locale === "ko" || locale === "ja" ? 120 : 160;
+  const sentences = intro.match(/[^.。]+[.。]/g)?.map((x) => x.trim()) ?? [intro.trim()];
+  const sep = locale === "ja" ? "" : " ";
+  let out = sentences[0];
+  for (let i = 1; i < sentences.length; i++) {
+    const next = `${out}${sep}${sentences[i]}`;
+    if (next.length > limit * 1.6) break;
+    if (next.length > limit && out.length >= limit * 0.5) break;
+    out = next;
+  }
+  if (out.length > limit + 20) {
+    const head = out.slice(0, limit);
+    const lastBreak = Math.max(head.lastIndexOf(", "), head.lastIndexOf(" "));
+    out = (lastBreak > limit * 0.6 ? head.slice(0, lastBreak) : head).replace(/[,\s]+$/, "") + "…";
+  }
+  return out;
+}
+
 export function generateStaticParams() {
   return Object.keys(categoryToolsMap).map((id) => ({ id }));
 }
@@ -38,15 +62,23 @@ export async function generateMetadata({
     es: "descriptionEs",
   } as const)[locale as "en" | "ko" | "ja" | "es"] ?? "description";
 
-  const title = `${category[nameKey]} | LifeHub`;
-  const description = category[descKey];
+  // 레이아웃의 title.template(`%s | LifeHub`)가 브랜드명을 붙이므로 여기서는 카테고리 이름만 둔다.
+  // (예전에는 `... | LifeHub`를 직접 붙여 제목이 "... | LifeHub | LifeHub"로 나왔다.)
+  const title = category[nameKey];
+  // 공유 카드(og:title)는 layout 템플릿이 적용되지 않으므로 브랜드명을 직접 붙인다.
+  const ogTitle = `${category[nameKey]} | LifeHub`;
+  // 카테고리 한 줄 설명(홈 카드용, 12~24자)은 검색 설명으로는 너무 짧아서,
+  // 화면에 이미 보이는 소개 문단의 앞부분(문장 단위)을 설명으로 쓴다. 소개가 없으면 한 줄 설명을 쓴다.
+  const description =
+    metaDescriptionFromIntro(categoryIntro[id]?.[locale as "en" | "ko" | "ja" | "es"], locale) ??
+    category[descKey];
 
   return {
     title,
     description,
     alternates: pageAlternates(locale, `/category/${id}`),
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: `${SITE_URL}/${locale}/category/${id}`,
     },

@@ -354,12 +354,26 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-28 (40) — 주간 제안 남은 5건 순차 진행(네이버 H1 정정 확인 + 허브 제목·설명 + mini-games 소개 + world-time-converter 해설 + Bing 사이트맵 재제출)
+- 배경: 사용자가 「남은 작업은 순차대로 진행」 지시(위 (39) 말미의 1~5번 승인으로 해석). 백업: `_backups/lifehub_src_before_hubmeta_20261228_120028/`(수정 파일 6개 원본 + PROJECT_RECORD).
+- ① 네이버 H1 중복: **코드 수정 없음.** `src/lib/demoteH1.ts`와 3개 도구(markdown-preview·markdown-to-pdf·html-to-pdf)의 h1→h2 처리는 11/26(`739bddc`)에 이미 반영. 라이브 원본 HTML h1=1, localhost에서 `ko/tool/markdown-preview` h1=1 확인. 네이버 진단 목록(11/23~24 갱신)은 수정 전 기록이라 재수집 후 해소 예상.
+- ② 카테고리 허브 제목·설명(`src/app/[locale]/category/[id]/page.tsx`): 제목에서 직접 붙이던 `| LifeHub`를 제거해 레이아웃 템플릿(`%s | LifeHub`)만 적용 → 「미니 게임 | LifeHub」(og:title은 브랜드 직접 표기 유지). 설명(meta description)은 홈 카드용 12~24자 문구 대신 화면 소개 문단(`category-intro.ts`)의 앞 문장들을 문장 단위로 사용(ko·ja 120자·en·es 160자 기준, 첫 문장이 한도+20자 초과 시 단어 경계에서 자르고 말줄임, 너무 짧으면 1.6배까지 다음 문장 추가). 7개 허브×4개 언어 설명 길이 74~162자. 홈 카드 문구(`categories`)는 변경 없음.
+- ③ `mini-games` 한국어 소개(`category-intro.ts`): 12개 한국어 게임 이름·설명(tools-data 기준)에 맞춰 대결형 5종·피하기/달리기형 3종·퍼즐/타이밍/액션형 4종 안내를 추가. en·ja·es 문구는 변경 없음. localhost에서 `ko/category/mini-games` 본문 796 → 1,022자.
+- ④ `world-time-converter` 한국어 해설: `src/lib/ko-commentary/tools/world-time-converter.ts` 신규 + `index.ts` 등록 + **페이지(`tool/world-time-converter/page.tsx`)에 `KoCommentary` 연결**(이 페이지만 연결이 빠져 있었음). 내용: 동작 방식(16개 도시·24시간제·서머타임 자동), 서울 기준 환산 예시 7줄(겨울/여름·날짜 변경), 주의 5개(전환 시기 차이, 서머타임 없는 도시, 「지금」 버튼 동작, 전환 시각 근처, 목록 밖 도시 대체), 활용 3개, 출처 1개(timeanddate 2027 서머타임표, 열어서 확인). localhost 본문 1,600 → 3,888자·h1 1·h2 8, en·ja·es 페이지 변화 없음.
+- ⑤ Bing 웹마스터: `https://lifehub-weld.vercel.app/sitemap.xml` 재제출(마지막 제출 2026-12-28, 상태 「처리 중」, 기존 948 → 갱신 대기). 탭 정리 완료.
+- 검증(로컬, 라이브 미사용): tsc 새 오류 0(기존 `html2canvas-pro` 2건 유지), eslint 통과, localhost(3111)에서 허브 4개 언어 제목·설명·h1 1 확인, world-time-converter 4개 언어 200·ko 해설 렌더·본문 키워드 확인. 참고: 이 Mac에 `html2canvas-pro`가 없어 `ja/tool/html-to-pdf`는 localhost에서 500(기존 환경 문제, 라이브 무관).
+- 개발 환경 메모: 개발 서버가 `.next/dev` 캐시를 지울 수 있도록 이번 세션에서 폴더 삭제 권한을 승인받아 `.next/dev`만 삭제함(소스 삭제 없음). 개발 서버는 호출이 끝나면 함께 종료되므로 한 번의 호출 안에서 시작·점검·종료해야 함.
+- 부수 발견(미수정, 승인 필요): ① `html-to-pdf` 기본 HTML이 한국어 고정이라 ja·en·es에서도 한국어 샘플 표시 ② `world-time-converter`의 「지금」 버튼은 기기 시각을 기준 도시 시각으로 해석(기준 도시가 서울이 아니면 현재 시각과 어긋남 — 해설에 주의로 안내).
+- 프로젝트 문서: `claude/lifehub-weekly-followup-light-checks-2026-12-28.md`(4·5 섹션 정정·보강, 후속 작업 결과 추가).
+- 푸시: 파일 6개(`PROJECT_RECORD.md`, 허브 `page.tsx`, `world-time-converter/page.tsx`, `category-intro.ts`, `ko-commentary/index.ts`, `ko-commentary/tools/world-time-converter.ts`) — `push-lifehub-weekly-followups-1228.command`.
+
 ## 2026-12-28 (39) — 주간 제안 4·5 후속: 네이버 H1 중복 원인 확인 + Bing 웹마스터 등록 현황 확인(읽기 전용)
 - 배경: 사용자가 네이버 서치어드바이저 「H1 요소 2개 이상 발견」 주소 목록 캡처를 전달하고, 콘텐츠 확산 링크(naver.com 3개)는 본인이 올린 것이 아님을 확인, Bing 웹마스터 권한 허용 의사 표명. 사이트 코드·설정은 수정하지 않음.
 - 네이버 H1 3건: `/ja/tool/html-to-pdf`, `/ko/tool/markdown-…`, `/es/tool/markdown-t…`(갱신 11/23~11/24, 최근 30일 3건 유지). 서버가 내려주는 HTML의 H1은 페이지당 1개(제목)로 정상. 원인은 도구 화면의 기본 샘플 미리보기: `markdown-preview`/`markdown-to-pdf`는 기본 입력 `# 제목`이 `<h1>`로 렌더링되고, `html-to-pdf`는 `DEFAULT_HTML`에 `<h1>`이 들어 있어, 자바스크립트를 실행하는 네이버 크롤러가 제목 H1 + 미리보기 H1 = 2개로 판단. 같은 구조의 `markdown-preview`·`markdown-to-pdf`·`html-to-pdf` 4개 언어 12페이지가 대상(지금 3건만 잡혔고 나머지는 크롤 대기 추정).
 - 부수 발견(미수정): `html-to-pdf`의 기본 HTML이 한국어로 고정되어 일본어·영어·스페인어 페이지에서도 한국어 샘플이 보임.
 - 콘텐츠 확산 링크: naver.com 링크 3개는 사용자가 올린 글이 아님 → 출처 불명(제3자 언급). 조치 없음.
 - Bing 웹마스터: 이미 `lifehub-weld.vercel.app`이 등록돼 있음(사이트맵 `/sitemap.xml` 10/31 제출·성공 948 URL, `/rss.xml` 900 URL, 오류 0). 총 클릭 0, 노출 120(11월 초 최대). 사이트 탐색기 색인 URL은 「데이터 없음」. 권장 사항: 「크롤링 용량 제한」(높음), 외부 도메인 링크 부족, 메타 설명 짧음. 사이트맵 최신 제출일이 10/31이라 현재 983 URL 반영 여부는 재제출로 확인 가능.
+- **정정(같은 날 후속 확인, (40) 참조)**: 위 H1 원인 설명(미리보기 샘플의 `<h1>`)은 맞지만 이 수정은 **11/26 커밋 `739bddc`(demoteH1ToH2)로 이미 적용**돼 있었음. 네이버 목록의 갱신일(11/23~24)이 수정 이전이라 오래된 진단이 남아 있는 것이며, 코드 수정은 필요 없고 네이버 재수집만 남음.
 - 열었던 Chrome 탭 정리 완료.
 - 프로젝트 문서: `claude/lifehub-weekly-followup-light-checks-2026-12-28.md`(4·5 섹션 보강).
 - 푸시: `PROJECT_RECORD.md` 1개(기존 `push-record-followup-1228.command`에 함께 포함).

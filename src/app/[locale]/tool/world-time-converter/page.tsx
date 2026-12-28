@@ -2,6 +2,7 @@ import { SITE_URL, pageAlternates } from "@/lib/seo";
 import WorldTimeConverter from "./WorldTimeConverterClient";
 import { data, type Locale } from "./data";
 import ToolBreadcrumbJsonLd from "@/components/ToolBreadcrumbJsonLd";
+import KoCommentary from "@/components/KoCommentary";
 import RelatedTools from "@/components/RelatedTools";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function WorldTimeConverterPage({
     <>
       <ToolBreadcrumbJsonLd locale={locale} toolId="world-time-converter" />
       <WorldTimeConverter initialLocale={locale as Locale} />
+      <KoCommentary locale={locale} toolId="world-time-converter" />
       <RelatedTools locale={locale} toolId="world-time-converter" />
     </>
   );

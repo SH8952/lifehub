@@ -209,4 +209,5 @@ export const koCommentaryLoaders: Record<string, Loader> = {
   "case-converter": () => import("./tools/case-converter"),
   "snow-fight": () => import("./tools/snow-fight"),
   "trait-mindset-card-maker": () => import("./tools/trait-mindset-card-maker"),
+  "world-time-converter": () => import("./tools/world-time-converter"),
 };
