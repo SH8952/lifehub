@@ -10,6 +10,8 @@ export interface i18nData {
   subtitle: string;
   htmlLabel: string;
   htmlPlaceholder: string;
+  /** 처음 화면에 채워 두는 예시 HTML(언어별). */
+  defaultHtml: string;
   previewLabel: string;
   pageFormatLabel: string;
   download: string;
@@ -28,6 +30,7 @@ export const data: Record<Locale, i18nData> = {
     subtitle: "HTML 코드를 실제 렌더링한 모습 그대로 PDF로 변환하세요 (브라우저에서 100% 처리)",
     htmlLabel: "HTML 소스",
     htmlPlaceholder: "<h1>제목</h1>\n<p>본문 내용을 입력하세요.</p>",
+    defaultHtml: "<h1>제목을 입력하세요</h1>\n<p>여기에 본문 내용을 작성합니다.</p>\n<ul>\n  <li>목록 항목 1</li>\n  <li>목록 항목 2</li>\n</ul>",
     previewLabel: "미리보기 (이 화면 그대로 PDF에 저장됩니다)",
     pageFormatLabel: "용지 크기",
     download: "PDF 다운로드",
@@ -62,6 +65,7 @@ export const data: Record<Locale, i18nData> = {
     subtitle: "Convert HTML exactly as it renders into a PDF (100% processed in your browser)",
     htmlLabel: "HTML Source",
     htmlPlaceholder: "<h1>Title</h1>\n<p>Type your content here.</p>",
+    defaultHtml: "<h1>Enter a title</h1>\n<p>Write your body text here.</p>\n<ul>\n  <li>List item 1</li>\n  <li>List item 2</li>\n</ul>",
     previewLabel: "Preview (this is exactly what gets saved to the PDF)",
     pageFormatLabel: "Page Size",
     download: "Download PDF",
@@ -96,6 +100,7 @@ export const data: Record<Locale, i18nData> = {
     subtitle: "HTMLを実際に表示された見た目のままPDFに変換します（ブラウザで100%処理）",
     htmlLabel: "HTMLソース",
     htmlPlaceholder: "<h1>タイトル</h1>\n<p>ここに内容を入力してください。</p>",
+    defaultHtml: "<h1>タイトルを入力してください</h1>\n<p>ここに本文を入力します。</p>\n<ul>\n  <li>リスト項目 1</li>\n  <li>リスト項目 2</li>\n</ul>",
     previewLabel: "プレビュー（この画面のままPDFとして保存されます）",
     pageFormatLabel: "用紙サイズ",
     download: "PDFをダウンロード",
@@ -130,6 +135,7 @@ export const data: Record<Locale, i18nData> = {
     subtitle: "Convierte HTML exactamente como se renderiza en un PDF (100% procesado en tu navegador)",
     htmlLabel: "Código HTML",
     htmlPlaceholder: "<h1>Titulo</h1>\n<p>Escribe tu contenido aquí.</p>",
+    defaultHtml: "<h1>Escribe un título</h1>\n<p>Escribe aquí el texto principal.</p>\n<ul>\n  <li>Elemento de lista 1</li>\n  <li>Elemento de lista 2</li>\n</ul>",
     previewLabel: "Vista previa (esto es exactamente lo que se guardara en el PDF)",
     pageFormatLabel: "Tamaño de Página",
     download: "Descargar PDF",

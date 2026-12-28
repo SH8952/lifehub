@@ -354,6 +354,14 @@ freeimgfix.com의 생활/건강 카테고리 화면을 참고해 정리한 목�
 
 모든 변경 사항은 한국어로 기록합니다.
 
+## 2026-12-28 (41) — 부수 발견 2건 수정(html-to-pdf 기본 HTML 언어별 대응 + world-time-converter 「지금」 버튼)
+- 배경: (40)에서 발견만 하고 보류한 2건에 사용자가 「수정이 필요한 작업은 마저 진행」 승인. 백업: `_backups/lifehub_src_before_nowbtn_htmlpdf_20261228_123617/`(수정 파일 4개 + PROJECT_RECORD).
+- `html-to-pdf`: 기본 예시 HTML이 한국어 고정이라 ja·en·es에서도 한국어 샘플이 보이던 문제. `data.ts`에 언어별 `defaultHtml` 필드를 추가하고 `HtmlToPdfClient.tsx`의 `DEFAULT_HTML` 상수를 제거해 `d.defaultHtml`을 초기값·h1 강등 비교에 사용. 한국어 값은 기존 상수와 글자까지 동일(검증), 나머지 3개 언어는 각 언어 샘플(h1 1개 포함 → 기존 `demoteH1ToH2` 그대로 적용).
+- `world-time-converter`: 「지금 시각으로」 버튼과 첫 화면 기본값이 기기 시각을 기준 도시 시각으로 해석하던 문제. `toLocalInputValue`를 `toZonedInputValue(date, tz)`(Intl, `hourCycle: "h23"`)로 교체해 버튼은 선택한 기준 도시의 현재 시각, 첫 화면은 기본 기준 도시(서울)의 현재 시각을 넣음. 서울 기준으로 쓰는 한국 사용자 동작은 동일. 한국어 해설의 해당 주의 문구를 새 동작에 맞게 교체.
+- 검증(로컬, 라이브 미사용): tsc 새 오류 0(기존 `html2canvas-pro` 2건), eslint 통과, 함수 단위 테스트 10건 통과(서울·뉴욕·LA·콜카타, 자정 24시 표기 방지, 미국 서머타임 시작 직후, 런던 BST, 시드니 AEDT/AEST, 오클랜드), localhost에서 world-time-converter 4개 언어 200·h1 1·ko 새 문구 표시·옛 문구 0. `html-to-pdf`는 이 Mac에 `html2canvas-pro`가 없어 localhost가 500이라 렌더 확인은 불가 → 푸시 후 라이브에서 읽기 전용으로 확인하기로 함.
+- 프로젝트 문서: `claude/lifehub-weekly-followup-light-checks-2026-12-28.md`(「함께 발견한 점」 처리 결과 추가).
+- 푸시: 파일 5개(`PROJECT_RECORD.md`, `html-to-pdf/data.ts`, `HtmlToPdfClient.tsx`, `WorldTimeConverterClient.tsx`, 해설 `world-time-converter.ts`) — `push-lifehub-nowbtn-htmlpdf-1228.command`.
+
 ## 2026-12-28 (40) — 주간 제안 남은 5건 순차 진행(네이버 H1 정정 확인 + 허브 제목·설명 + mini-games 소개 + world-time-converter 해설 + Bing 사이트맵 재제출)
 - 배경: 사용자가 「남은 작업은 순차대로 진행」 지시(위 (39) 말미의 1~5번 승인으로 해석). 백업: `_backups/lifehub_src_before_hubmeta_20261228_120028/`(수정 파일 6개 원본 + PROJECT_RECORD).
 - ① 네이버 H1 중복: **코드 수정 없음.** `src/lib/demoteH1.ts`와 3개 도구(markdown-preview·markdown-to-pdf·html-to-pdf)의 h1→h2 처리는 11/26(`739bddc`)에 이미 반영. 라이브 원본 HTML h1=1, localhost에서 `ko/tool/markdown-preview` h1=1 확인. 네이버 진단 목록(11/23~24 갱신)은 수정 전 기록이라 재수집 후 해소 예상.

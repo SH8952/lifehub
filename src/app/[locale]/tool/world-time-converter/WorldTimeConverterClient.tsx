@@ -25,9 +25,18 @@ const CITIES: { tz: string; names: Record<Locale, string> }[] = [
   { tz: "Pacific/Auckland", names: { ko: "오클랜드 (Auckland)", en: "Auckland", ja: "オークランド", es: "Auckland" } },
 ];
 
-function toLocalInputValue(d: Date) {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const DEFAULT_BASE_TZ = "Asia/Seoul";
+
+// 지정한 도시(시간대)의 현재 시각을 datetime-local 입력값("YYYY-MM-DDTHH:mm")으로 만든다.
+// 입력칸의 값은 기준 도시의 현지 시각으로 해석되므로, 기기 시각이 아니라 기준 도시 시각을 넣어야 한다.
+function toZonedInputValue(d: Date, tz: string) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
 }
 
 export default function WorldTimeConverter({ initialLocale }: { initialLocale: Locale }) {
@@ -35,12 +44,12 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
   const t = useTranslations("Tools");
   const d = data[locale];
 
-  const [baseCityTz, setBaseCityTz] = useState("Asia/Seoul");
+  const [baseCityTz, setBaseCityTz] = useState(DEFAULT_BASE_TZ);
   // 서버 렌더(빌드 시점 시각)와 접속 시점 시각이 달라 하이드레이션 오류(#418)가
   // 나지 않도록, 초기값은 비워 두고 마운트 후에 현재 시각을 채운다.
   const [inputValue, setInputValue] = useState("");
   useEffect(() => {
-    const id = setTimeout(() => setInputValue((prev) => prev || toLocalInputValue(new Date())), 0);
+    const id = setTimeout(() => setInputValue((prev) => prev || toZonedInputValue(new Date(), DEFAULT_BASE_TZ)), 0);
     return () => clearTimeout(id);
   }, []);
 
@@ -114,7 +123,7 @@ export default function WorldTimeConverter({ initialLocale }: { initialLocale: L
             </div>
             <div className="flex items-end sm:col-span-1">
               <button
-                onClick={() => setInputValue(toLocalInputValue(new Date()))}
+                onClick={() => setInputValue(toZonedInputValue(new Date(), baseCityTz))}
                 className="w-full rounded-md border px-3 py-2 text-sm hover:bg-muted"
               >
                 {d.nowButton}
